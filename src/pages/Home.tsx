@@ -200,7 +200,8 @@ export default function Home() {
           title: cat.categoryName ?? "Service",
           desc: cat.description ?? "Professional AC service by certified technicians.",
           fromPrice: fromPriceByCategory[cat.serviceCategoryId] ?? null,
-          imageUrl: imageByCategory[cat.serviceCategoryId] ?? null,
+          // Prefer the admin-set category image; fall back to a representative service image.
+          imageUrl: cat.imageUrl?.trim() || imageByCategory[cat.serviceCategoryId] || null,
         }))
       : STATIC_CATEGORIES.map((c) => ({ categoryId: undefined as number | undefined, fromPrice: null as number | null, imageUrl: null as string | null, ...c }));
 

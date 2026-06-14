@@ -3,6 +3,7 @@ export interface ServiceCategoryLookupResponse {
   serviceCategoryId: number;
   categoryName: string;        // backend field: CategoryName (not serviceCategoryName)
   description?: string;
+  imageUrl?: string;           // admin-set per-category image (tblServiceCategory.ImageUrl)
 }
 
 /** Individual service — GET /api/booking-lookups/services */
