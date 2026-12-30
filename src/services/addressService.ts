@@ -6,22 +6,24 @@ import type {
   ZoneLookupResponse,
 } from '../types/address';
 
+const toAddress = (a: CustomerAddressResponse & { customerAddressId: number }): CustomerAddressResponse => ({ ...a, addressId: a.customerAddressId });
+
 export const AddressService = {
   async getMyAddresses(): Promise<CustomerAddressResponse[]> {
-    return apiClient.get('/api/customers/me/addresses');
+    return (await apiClient.get('/api/customers/me/addresses')).map(toAddress);
   },
 
   async createAddress(
     data: CreateCustomerAddressRequest,
   ): Promise<CustomerAddressResponse> {
-    return apiClient.post('/api/customers/me/addresses', data);
+    return toAddress(await apiClient.post('/api/customers/me/addresses', data));
   },
 
   async updateAddress(
     addressId: number,
     data: UpdateCustomerAddressRequest,
   ): Promise<CustomerAddressResponse> {
-    return apiClient.put(`/api/customers/me/addresses/${addressId}`, data);
+    return toAddress(await apiClient.put(`/api/customers/me/addresses/${addressId}`, data));
   },
 
   async deleteAddress(addressId: number): Promise<void> {

@@ -38,9 +38,9 @@ export default function NotFound() {
         <div className="mt-24 pt-12 border-t border-brand-navy/5">
           <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/20 mb-6">Popular Destinations</p>
           <div className="flex flex-wrap justify-center gap-8">
-            {["Services", "AMC Plans", "About Us", "Blog"].map((link) => (
-              <Link key={link} to={`/${link.toLowerCase().replace(' ', '-')}`} className="text-sm font-serif text-brand-navy/40 hover:text-brand-gold transition-colors">
-                {link}
+            {[["Services", "/services"], ["AMC Plans", "/amc"], ["About Us", "/about"], ["Pricing", "/pricing"]].map(([label, path]) => (
+              <Link key={path} to={path} className="text-sm font-serif text-brand-navy/40 hover:text-brand-gold transition-colors">
+                {label}
               </Link>
             ))}
           </div>

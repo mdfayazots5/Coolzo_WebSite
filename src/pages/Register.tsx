@@ -36,6 +36,11 @@ export default function Register() {
     // Strip all non-digit characters so "+91 98765 43210" → "919876543210".
     // The backend validator requires ^[0-9]{10,32}$.
     const sanitizedMobile = formData.mobile.replace(/\D/g, "");
+    if (sanitizedMobile.length < 10 || sanitizedMobile.length > 13) {
+      setError("Enter a mobile number of 10 to 13 digits.");
+      setIsCreating(false);
+      return;
+    }
     try {
       await createAccount(formData.fullName, sanitizedMobile);
       // Store sanitized number — the OTP verify step uses formData.mobile
@@ -148,6 +153,7 @@ export default function Register() {
                         id="reg-name"
                         required
                         type="text"
+                        maxLength={128}
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                         placeholder="John Doe"
@@ -167,6 +173,7 @@ export default function Register() {
                         id="reg-mobile"
                         required
                         type="tel"
+                        maxLength={16}
                         value={formData.mobile}
                         onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                         placeholder="+91 98765 43210"

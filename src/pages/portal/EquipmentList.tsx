@@ -46,6 +46,7 @@ export default function EquipmentList() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form, setForm] = useState<EquipmentForm>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState('');
   const [searchTerm, setSearchTerm] = useState("");
 
   const loadEquipment = useCallback(async () => {
@@ -68,6 +69,7 @@ export default function EquipmentList() {
   );
 
   const openAdd = () => {
+    setFormError('');
     setForm(emptyForm);
     setIsModalOpen(true);
   };
@@ -75,6 +77,7 @@ export default function EquipmentList() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setFormError('');
     try {
       const payload: CreateCustomerEquipmentRequest = {
         brand: form.brand,
@@ -87,8 +90,8 @@ export default function EquipmentList() {
       await EquipmentService.createEquipment(payload);
       setIsModalOpen(false);
       await loadEquipment();
-    } catch {
-      /* silent — user can retry */
+    } catch (err) {
+      setFormError((err as { message?: string })?.message ?? 'The equipment could not be saved.');
     } finally {
       setSaving(false);
     }
@@ -314,6 +317,8 @@ export default function EquipmentList() {
                     className="w-full bg-brand-navy/5 border border-transparent rounded-lg px-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
                   />
                 </div>
+
+                {formError && <p role="alert" className="text-sm text-red-600">{formError}</p>}
 
                 <div className="pt-8">
                   <button

@@ -36,6 +36,17 @@ function processQueue(error: unknown, token: string | null): void {
   failedQueue = [];
 }
 
+// ─── Ending a session ─────────────────────────────────────────────────────────
+// Public pages stay open for a visitor whose old sign-in has expired; only the
+// signed-in area sends them to the "Session Expired" page.
+function endSession(): void {
+  tokenStorage.clear();
+  window.dispatchEvent(new Event('coolzo:signed-out'));
+  if (window.location.pathname.startsWith('/portal')) {
+    window.location.href = '/session-expired';
+  }
+}
+
 // ─── Request Interceptor ─────────────────────────────────────────────────────
 
 apiClient.interceptors.request.use(
@@ -85,13 +96,13 @@ apiClient.interceptors.response.use(
     }
 
     // ── 401 Handling + Token Refresh ────────────────────────────────────────
-    if (error.response?.status === 401 && !originalRequest._retry) {
+    const isSignInCall = /\/api\/auth\/(login|otp|forgot-password|reset-password)/.test(originalRequest.url ?? '');
+    if (error.response?.status === 401 && !originalRequest._retry && !isSignInCall) {
       const refreshToken = tokenStorage.getRefreshToken();
 
       if (!refreshToken) {
-        // No refresh token — redirect to session expired
-        tokenStorage.clear();
-        window.location.href = '/session-expired';
+        // No refresh token
+        endSession();
         return Promise.reject(error);
       }
 
@@ -138,8 +149,7 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
-        tokenStorage.clear();
-        window.location.href = '/session-expired';
+        endSession();
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -148,7 +158,14 @@ apiClient.interceptors.response.use(
 
     // ── Extract structured error from ApiResponse ────────────────────────────
     const apiError = error.response?.data;
-    const message = apiError?.message ?? error.message ?? 'An unexpected error occurred.';
+    // field messages say more than the summary; they come as a list, or keyed by field name
+    const details: string[] = (Array.isArray(apiError?.errors)
+      ? apiError.errors.map((e: { message?: string }) => e?.message)
+      : Object.values(apiError?.errors ?? {}).flat()
+    ).filter(Boolean) as string[];
+    const message = details.length
+      ? [...new Set(details)].join(' ')
+      : apiError?.message ?? apiError?.title ?? error.message ?? 'An unexpected error occurred.';
     const fieldErrors: Record<string, string> = {};
 
     if (Array.isArray(apiError?.errors)) {

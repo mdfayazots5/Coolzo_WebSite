@@ -49,6 +49,7 @@ export default function EquipmentDetail() {
     name: "", type: "", brand: "", capacity: "", location: "", serialNumber: "",
   });
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -73,6 +74,7 @@ export default function EquipmentDetail() {
   useEffect(() => { loadEquipment(); }, [loadEquipment]);
 
   const openEdit = (eq: CustomerEquipmentResponse) => {
+    setFormError("");
     setEditForm({
       name: eq.name,
       type: eq.type,
@@ -87,6 +89,7 @@ export default function EquipmentDetail() {
   const handleSave = async () => {
     if (!equipment) return;
     setSaving(true);
+    setFormError("");
     try {
       const payload: UpdateCustomerEquipmentRequest = {
         name: editForm.name,
@@ -95,12 +98,14 @@ export default function EquipmentDetail() {
         capacity: editForm.capacity,
         location: editForm.location || undefined,
         serialNumber: editForm.serialNumber || undefined,
+        purchaseDate: equipment.purchaseDate,
+        lastServiceDate: equipment.lastServiceDate,
       };
       const updated = await EquipmentService.updateEquipment(equipmentId, payload);
       setEquipment(updated);
       setShowEdit(false);
-    } catch {
-      /* silent — user can retry */
+    } catch (err) {
+      setFormError((err as { message?: string })?.message ?? 'The changes could not be saved.');
     } finally {
       setSaving(false);
     }
@@ -108,12 +113,13 @@ export default function EquipmentDetail() {
 
   const handleDelete = async () => {
     setDeleting(true);
+    setFormError("");
     try {
       await EquipmentService.deleteEquipment(equipmentId);
       navigate("/portal/equipment");
-    } catch {
+    } catch (err) {
       setDeleting(false);
-      setShowDeleteConfirm(false);
+      setFormError((err as { message?: string })?.message ?? 'The equipment could not be removed.');
     }
   };
 
@@ -186,6 +192,7 @@ export default function EquipmentDetail() {
                   </div>
                 ))}
               </div>
+              {formError && <p role="alert" className="mt-6 text-sm text-red-600">{formError}</p>}
               <div className="flex gap-4 mt-8">
                 <button
                   onClick={() => setShowEdit(false)}
@@ -228,6 +235,7 @@ export default function EquipmentDetail() {
               <p className="text-sm text-brand-navy/50 mb-8 leading-relaxed">
                 This will permanently remove <strong>{equipment.brand} {equipment.name}</strong> from your equipment list.
               </p>
+              {formError && <p role="alert" className="mb-4 text-sm text-red-600">{formError}</p>}
               <div className="flex gap-4">
                 <button
                   onClick={() => setShowDeleteConfirm(false)}
@@ -264,7 +272,7 @@ export default function EquipmentDetail() {
             <Settings size={14} /> Edit Details
           </button>
           <button
-            onClick={() => setShowDeleteConfirm(true)}
+            onClick={() => { setFormError(""); setShowDeleteConfirm(true); }}
             className="p-2 border border-red-100 rounded-lg text-red-400 hover:bg-red-50 transition-colors"
           >
             <Trash2 size={16} />

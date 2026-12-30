@@ -13,7 +13,6 @@ import {
   AlertCircle,
   CheckCircle2,
   ArrowRight,
-  Info,
   ChevronRight,
   Loader2,
 } from "lucide-react";
@@ -60,6 +59,7 @@ export default function BookingDetail() {
 
   const [booking, setBooking] = useState<BookingDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [actionError, setActionError] = useState('');
 
   const loadBooking = useCallback(async () => {
     try {
@@ -73,6 +73,20 @@ export default function BookingDetail() {
   }, [bookingId]);
 
   useEffect(() => { loadBooking(); }, [loadBooking]);
+
+  const downloadReport = async () => {
+    setActionError('');
+    try {
+      const url = URL.createObjectURL(await BookingService.downloadServiceReportPdf(bookingId));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `service-report-${booking?.bookingReference ?? bookingId}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : 'The service report is not available yet.');
+    }
+  };
 
   if (loading) {
     return (
@@ -123,14 +137,14 @@ export default function BookingDetail() {
         </Link>
         <div className="flex gap-4">
           {isActive && (
-            <button className="px-6 py-2 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all">
-              Reschedule
-            </button>
+            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Reschedule booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all">
+              Request Reschedule
+            </Link>
           )}
           {isActive && (
-            <button className="px-6 py-2 border border-red-100 rounded-lg text-[9px] uppercase tracking-widest font-bold text-red-500 hover:bg-red-500 hover:text-white transition-all">
-              Cancel Job
-            </button>
+            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Cancel booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-red-100 rounded-lg text-[9px] uppercase tracking-widest font-bold text-red-500 hover:bg-red-500 hover:text-white transition-all">
+              Request Cancellation
+            </Link>
           )}
         </div>
       </div>
@@ -236,12 +250,9 @@ export default function BookingDetail() {
               </div>
               {booking.technicianPhone && (
                 <div className="flex gap-3">
-                  <button aria-label="Call technician" className="p-4 bg-white/10 hover:bg-white/20 rounded-lg transition-all">
-                    <Phone size={20} aria-hidden="true" />
-                  </button>
-                  <button className="px-8 py-4 bg-brand-gold text-brand-navy rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all">
-                    Contact Technician
-                  </button>
+                  <a href={`tel:${booking.technicianPhone}`} className="px-8 py-4 bg-brand-gold text-brand-navy rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all flex items-center gap-3">
+                    <Phone size={16} aria-hidden="true" /> Call Technician
+                  </a>
                 </div>
               )}
             </div>
@@ -315,20 +326,14 @@ export default function BookingDetail() {
           <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
             <h3 className="text-lg font-serif text-brand-navy mb-6">Support & Files</h3>
             <div className="space-y-3">
-              <button className="w-full flex items-center justify-between p-4 bg-brand-navy/5 rounded-lg group hover:bg-brand-navy hover:text-white transition-all">
+              <button type="button" onClick={downloadReport} className="w-full flex items-center justify-between p-4 bg-brand-navy/5 rounded-lg group hover:bg-brand-navy hover:text-white transition-all">
                 <div className="flex items-center gap-3">
                   <Download size={18} className="text-brand-gold" />
                   <span className="text-[10px] uppercase tracking-widest font-bold">Service Report</span>
                 </div>
                 <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
-              <button className="w-full flex items-center justify-between p-4 bg-brand-navy/5 rounded-lg group hover:bg-brand-navy hover:text-white transition-all">
-                <div className="flex items-center gap-3">
-                  <Info size={18} className="text-brand-gold" />
-                  <span className="text-[10px] uppercase tracking-widest font-bold">Warranty Details</span>
-                </div>
-                <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-              </button>
+              {actionError && <p role="alert" className="text-xs text-red-600">{actionError}</p>}
               <Link
                 to="/portal/support/new"
                 className="w-full flex items-center justify-between p-4 bg-brand-navy/5 rounded-lg group hover:bg-brand-navy hover:text-white transition-all"

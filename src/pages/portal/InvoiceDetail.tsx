@@ -38,6 +38,7 @@ export default function InvoiceDetail() {
   const [isPaying, setIsPaying] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [selectedMethod, setSelectedMethod] = useState("upi");
+  const [actionError, setActionError] = useState("");
 
   const loadInvoice = useCallback(async () => {
     try {
@@ -55,6 +56,7 @@ export default function InvoiceDetail() {
   const handlePayment = async () => {
     if (!invoice) return;
     setIsPaying(true);
+    setActionError("");
     try {
       const result = await PaymentService.collectPayment(invoiceId, selectedMethod);
       if (result.redirectUrl) {
@@ -63,8 +65,8 @@ export default function InvoiceDetail() {
         setPaymentSuccess(true);
         await loadInvoice();
       }
-    } catch {
-      /* silent — button re-enables so user can retry */
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "The payment could not be made. Please try again.");
     } finally {
       setIsPaying(false);
     }
@@ -72,6 +74,7 @@ export default function InvoiceDetail() {
 
   const handleDownload = async () => {
     if (!invoice) return;
+    setActionError("");
     try {
       const blob = await InvoiceService.downloadInvoicePdf(invoiceId);
       const url = URL.createObjectURL(blob);
@@ -80,8 +83,8 @@ export default function InvoiceDetail() {
       a.download = `${invoice.invoiceNumber}.pdf`;
       a.click();
       URL.revokeObjectURL(url);
-    } catch {
-      /* silent */
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "The invoice could not be downloaded. Please try again.");
     }
   };
 
@@ -175,6 +178,12 @@ export default function InvoiceDetail() {
           </button>
         </div>
       </div>
+
+      {actionError && (
+        <div role="alert" className="mb-6 p-4 rounded-lg border border-red-200 bg-red-50 text-sm text-red-700">
+          {actionError}
+        </div>
+      )}
 
       <div className="grid lg:grid-cols-3 gap-12">
         {/* Invoice Body */}

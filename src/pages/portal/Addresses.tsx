@@ -43,6 +43,8 @@ export default function Addresses() {
   const [isZoneValid, setIsZoneValid] = useState<boolean | null>(null);
   const [zoneName, setZoneName] = useState('');
   const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState('');
+  const [actionError, setActionError] = useState('');
   const [menuOpenId, setMenuOpenId] = useState<number | null>(null);
   const pinTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -82,6 +84,7 @@ export default function Addresses() {
 
   const openAdd = () => {
     setEditId(null);
+    setFormError('');
     setForm(emptyForm);
     setIsZoneValid(null);
     setZoneName('');
@@ -90,6 +93,7 @@ export default function Addresses() {
 
   const openEdit = (addr: CustomerAddressResponse) => {
     setEditId(addr.addressId);
+    setFormError('');
     setForm({
       label: addr.addressLabel,
       line1: addr.addressLine1,
@@ -107,6 +111,7 @@ export default function Addresses() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
+    setFormError('');
     try {
       const payload: CreateCustomerAddressRequest = {
         addressLabel: form.label,
@@ -117,35 +122,39 @@ export default function Addresses() {
         zoneId: form.zoneId,
       };
       if (editId !== null) {
-        await AddressService.updateAddress(editId, payload);
+        const current = addresses.find((a) => a.addressId === editId);
+        await AddressService.updateAddress(editId, { ...current, ...payload });
       } else {
         await AddressService.createAddress(payload);
       }
       setIsModalOpen(false);
       await loadAddresses();
-    } catch {
-      /* silent — user can retry */
+    } catch (err) {
+      setFormError((err as { message?: string })?.message ?? 'The address could not be saved.');
     } finally {
       setSaving(false);
     }
   };
 
   const handleSetDefault = async (addressId: number) => {
+    setActionError('');
     try {
-      await AddressService.updateAddress(addressId, { isDefault: true });
+      const current = addresses.find((a) => a.addressId === addressId);
+      await AddressService.updateAddress(addressId, { ...current, isDefault: true });
       await loadAddresses();
-    } catch {
-      /* silent */
+    } catch (err) {
+      setActionError((err as { message?: string })?.message ?? 'The default address could not be changed.');
     }
   };
 
   const handleDelete = async (addressId: number) => {
     setMenuOpenId(null);
+    setActionError('');
     try {
       await AddressService.deleteAddress(addressId);
       await loadAddresses();
-    } catch {
-      /* silent */
+    } catch (err) {
+      setActionError((err as { message?: string })?.message ?? 'The address could not be deleted.');
     }
   };
 
@@ -163,6 +172,8 @@ export default function Addresses() {
           <Plus size={16} /> Add New Address
         </button>
       </div>
+
+      {actionError && <p role="alert" className="mb-6 text-sm text-red-600">{actionError}</p>}
 
       {loading ? (
         <div className="flex justify-center py-24">
@@ -401,6 +412,8 @@ export default function Addresses() {
                     </span>
                   </motion.div>
                 )}
+
+                {formError && <p role="alert" className="text-sm text-red-600">{formError}</p>}
 
                 <div className="pt-8">
                   <button

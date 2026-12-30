@@ -24,7 +24,7 @@ export default function NewTicket() {
   const [categories, setCategories] = useState<SupportTicketLookupItem[]>([]);
   const [priorities, setPriorities] = useState<SupportTicketLookupItem[]>([]);
   const [form, setForm] = useState<TicketForm>({
-    subject: '',
+    subject: new URLSearchParams(window.location.search).get('subject') ?? '',
     categoryId: '',
     priorityId: '',
     description: '',

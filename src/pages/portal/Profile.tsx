@@ -26,6 +26,7 @@ export default function Profile() {
   const [isEditing, setIsEditing]         = useState(false);
   const [isSubmitting, setIsSubmitting]   = useState(false);
   const [toast, setToast]                 = useState<string | null>(null);
+  const [saveError, setSaveError]         = useState("");
 
   const [formData, setFormData] = useState({
     displayName: "",
@@ -57,6 +58,7 @@ export default function Profile() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSaveError("");
     try {
       await ProfileService.updateMyProfile({
         customerName: formData.displayName,
@@ -65,8 +67,8 @@ export default function Profile() {
       });
       setIsEditing(false);
       showToast("Profile updated successfully");
-    } catch {
-      /* silent — user can retry */
+    } catch (err) {
+      setSaveError((err as { message?: string })?.message ?? 'Your profile could not be saved.');
     } finally {
       setIsSubmitting(false);
     }
@@ -163,7 +165,7 @@ export default function Profile() {
           {!isEditing && (
             <button
               type="button"
-              onClick={() => setIsEditing(true)}
+              onClick={() => { setSaveError(""); setIsEditing(true); }}
               className="text-xs font-semibold text-brand-navy/50 hover:text-brand-navy transition-colors px-3 py-1.5 rounded-lg hover:bg-slate-50 shrink-0"
             >
               Edit
@@ -249,6 +251,11 @@ export default function Profile() {
             </div>
 
           </div>
+
+          {saveError && <p role="alert" className="text-sm text-red-600">{saveError}</p>}
+          {isEditing && (!formData.displayName.trim() || !formData.email.trim()) && (
+            <p role="alert" className="text-sm text-red-600">Enter your full name and email address to save.</p>
+          )}
 
           {/* Save / Cancel — only when editing */}
           {isEditing && (

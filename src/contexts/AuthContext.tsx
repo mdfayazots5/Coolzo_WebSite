@@ -47,6 +47,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
+  useEffect(() => {
+    const signedOut = () => setUser(null);
+    window.addEventListener('coolzo:signed-out', signedOut);
+    return () => window.removeEventListener('coolzo:signed-out', signedOut);
+  }, []);
+
   const loginEmail = useCallback(async (email: string, password: string): Promise<CurrentUserResponse> => {
     const currentUser = await AuthService.loginEmail(email, password);
     setUser(currentUser);

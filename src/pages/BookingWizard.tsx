@@ -1846,7 +1846,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           className="mt-0.5 w-4 h-4 accent-brand-gold shrink-0 cursor-pointer"
         />
         <span className="text-xs text-brand-navy/50 leading-relaxed group-hover:text-brand-navy/70 transition-colors">
-          I agree to CoolElite's{" "}
+          I agree to Coolzo's{" "}
           <Link to="/terms" className="text-brand-gold font-semibold hover:underline">Terms of Service</Link>{" "}
           and{" "}
           <Link to="/terms" className="text-brand-gold font-semibold hover:underline">Cancellation Policy</Link>.

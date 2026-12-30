@@ -137,17 +137,20 @@ export default function Contact() {
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div className="space-y-1.5">
                         <label htmlFor="c-name" className={labelClass}>Full Name *</label>
-                        <input id="c-name" required type="text" value={form.name} onChange={(e) => set("name", e.target.value)} className={inputClass} />
+                        <input id="c-name" required type="text" maxLength={128} value={form.name} onChange={(e) => set("name", e.target.value)} className={inputClass} />
                       </div>
                       <div className="space-y-1.5">
                         <label htmlFor="c-phone" className={labelClass}>Phone *</label>
                         <input id="c-phone" required type="tel" inputMode="numeric" maxLength={10} value={form.mobile}
-                          onChange={(e) => set("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))} className={inputClass} />
+                          onChange={(e) => set("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))} aria-describedby="c-phone-help" className={inputClass} />
+                        <p id="c-phone-help" className={`text-[11px] ${form.mobile && !mobileValid ? "text-red-300" : "text-white/40"}`}>
+                          10-digit mobile number starting with 2 to 9.
+                        </p>
                       </div>
                     </div>
                     <div className="space-y-1.5">
                       <label htmlFor="c-email" className={labelClass}>Email</label>
-                      <input id="c-email" type="email" value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass} />
+                      <input id="c-email" type="email" maxLength={128} value={form.email} onChange={(e) => set("email", e.target.value)} className={inputClass} />
                     </div>
                     <div className="space-y-1.5">
                       <label htmlFor="c-subject" className={labelClass}>Subject</label>
@@ -157,13 +160,17 @@ export default function Contact() {
                     </div>
                     <div className="space-y-1.5">
                       <label htmlFor="c-message" className={labelClass}>Message</label>
-                      <textarea id="c-message" rows={4} value={form.message} onChange={(e) => set("message", e.target.value)} className={`${inputClass} resize-none`} />
+                      <textarea id="c-message" rows={4} maxLength={480} value={form.message} onChange={(e) => set("message", e.target.value)} className={`${inputClass} resize-none`} />
+                      <p className="text-[11px] text-white/40 text-right">{form.message.length} / 480</p>
                     </div>
                     {status === "error" && <p className="text-sm text-red-300">{errorMsg}</p>}
                     <button type="submit" disabled={!canSubmit}
                       className="w-full bg-brand-gold text-brand-navy py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-white transition-all shadow-xl min-h-[44px] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                       {status === "submitting" ? <><Loader2 size={15} className="animate-spin" /> Sending…</> : "Submit Inquiry"}
                     </button>
+                    {!canSubmit && status !== "submitting" && (
+                      <p className="text-[11px] text-white/50 text-center">Enter your name and a valid mobile number to submit.</p>
+                    )}
                     <p className="text-[11px] text-white/30 text-center">We'll only use your details to respond to this inquiry.</p>
                   </form>
                 </>
