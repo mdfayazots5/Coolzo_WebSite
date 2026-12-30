@@ -4,7 +4,7 @@ import SnapshotImage from "../components/SnapshotImage";
 
 export default function About() {
   return (
-    <div className="pt-32 pb-24 bg-brand-cream min-h-screen">
+    <div className="pt-32 pb-24 bg-brand-cream min-h-screen overflow-x-clip">
       <div className="container mx-auto px-6">
         {/* Story */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-16 lg:mb-32">
@@ -20,20 +20,6 @@ export default function About() {
             <p className="text-brand-navy/60 text-lg font-light leading-relaxed mb-12">
               We set out to bridge the gap between architectural excellence and technical maintenance. Today, Coolzo is the trusted climate partner for Hyderabad's most modern homes, offices, and private residences.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 border-t border-brand-navy/5 pt-12">
-              <div>
-                <p className="text-3xl font-serif text-brand-navy">8+</p>
-                <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold-deep">Years in Service</p>
-              </div>
-              <div>
-                <p className="text-3xl font-serif text-brand-navy">20+</p>
-                <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold-deep">Hyderabad Zones</p>
-              </div>
-              <div>
-                <p className="text-3xl font-serif text-brand-navy">25k+</p>
-                <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold-deep">Services Done</p>
-              </div>
-            </div>
           </motion.div>
           <div className="relative">
             <div className="absolute -top-10 -right-10 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl" />
