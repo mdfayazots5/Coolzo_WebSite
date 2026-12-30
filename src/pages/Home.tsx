@@ -128,18 +128,18 @@ export default function Home() {
   const bookingPath = user ? "/portal/book" : "/book";
   const homeBanners = getBanners("Home");
 
-  // Trust-strip figures are admin-editable CMS blocks (title = value, body = label); the literals
-  // here are the fallback until an admin publishes that block.
-  const stat = (key: string, value: string, label: string) => {
+  // Trust-strip figures are admin-editable CMS blocks (title = value, body = label). No figure is
+  // built in: a claim appears only once an admin publishes its block.
+  const stat = (key: string) => {
     const block = getBlock(key);
-    return { value: block?.title?.trim() || value, label: block?.content?.trim() || label };
+    const value = block?.title?.trim();
+    const label = block?.content?.trim();
+    return value && label ? { value, label } : null;
   };
-  const ratingStat = stat("home.stat.rating", "4.9/5", "across Hyderabad");
-  const trustStats = [
-    stat("home.stat.zones", "20+", "Zones Covered"),
-    stat("home.stat.technicians", "500+", "Certified Technicians"),
-    stat("home.stat.response", "4 hr", "Emergency Response"),
-  ];
+  const ratingStat = stat("home.stat.rating");
+  const trustStats = ["home.stat.zones", "home.stat.technicians", "home.stat.response"]
+    .map(stat)
+    .filter((item) => item !== null);
 
   // Admin-editable CMS content blocks (published snapshot). Each block carries a `title`
   // (heading) + `content` (body); fallbacks below are the built-in copy shown until an
@@ -272,17 +272,20 @@ export default function Home() {
       </section>
 
       {/* ── Trust strip ────────────────────────────────────────────────────── */}
+      {(ratingStat || trustStats.length > 0) && (
       <Section as="div" surface="white" spacing="compact" className="border-b border-brand-navy/5">
         <Container>
           {/* Mobile-first: rating centered on top, then 3 equal stat columns under a divider.
               From sm: rating on the left, stats spread to the right on one row. */}
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
-            <div className="flex items-center justify-center gap-3 sm:justify-start">
-              <div className="flex items-center gap-1 text-brand-gold">
-                {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className="fill-brand-gold" />)}
+            {ratingStat && (
+              <div className="flex items-center justify-center gap-3 sm:justify-start">
+                <div className="flex items-center gap-1 text-brand-gold">
+                  {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className="fill-brand-gold" />)}
+                </div>
+                <p className="text-[11px] uppercase tracking-widest font-bold text-brand-navy">{ratingStat.value} {ratingStat.label}</p>
               </div>
-              <p className="text-[11px] uppercase tracking-widest font-bold text-brand-navy">{ratingStat.value} {ratingStat.label}</p>
-            </div>
+            )}
             <div className="grid grid-cols-3 gap-3 border-t border-brand-navy/5 pt-5 sm:flex sm:gap-12 sm:border-t-0 sm:pt-0">
               {trustStats.map((item) => (
                 <div key={item.label} className="text-center">
@@ -294,6 +297,7 @@ export default function Home() {
           </div>
         </Container>
       </Section>
+      )}
 
       {/* ── Promo banners (admin-published CMS, displayArea="Home") ────────────
           Renders only when banners are published; absent otherwise (graceful empty). */}
@@ -399,8 +403,7 @@ export default function Home() {
               <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Service coverage</span>
               <h2 className="font-serif text-brand-navy mb-6">Serving across Hyderabad</h2>
               <p className="text-brand-navy/60 text-base mb-8 leading-relaxed font-light">
-                From Gachibowli to Secunderabad, our technicians reach all major zones — with a 4-hour
-                response promise for emergencies.
+                From Gachibowli to Secunderabad, our technicians reach all major zones.
               </p>
               <div className="grid grid-cols-2 gap-3">
                 {displayZones.map((zone) => (

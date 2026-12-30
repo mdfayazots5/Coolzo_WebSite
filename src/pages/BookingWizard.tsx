@@ -552,7 +552,6 @@ export default function BookingWizard() {
         <div className={`mt-5 items-center justify-center gap-6 flex-wrap ${step === TOTAL_STEPS ? "hidden" : "flex"}`}>
           {[
             { icon: <ShieldCheck size={13} />, label: "Verified Technicians" },
-            { icon: <Star size={13} />,        label: "4.9★ Rated Service" },
             { icon: <Clock size={13} />,        label: "On-Time Guarantee" },
           ].map(({ icon, label }) => (
             <div key={label} className="flex items-center gap-1.5 text-brand-navy/40">
