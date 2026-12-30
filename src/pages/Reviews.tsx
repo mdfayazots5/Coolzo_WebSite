@@ -38,8 +38,7 @@ export default function Reviews() {
     try {
       // A general review (no bookingId) is accepted for any signed-in customer; the backend
       // only enforces completion when a bookingId is supplied.
-      const created = await ReviewService.submitReview({ rating, comment: comment.trim() });
-      setReviews((prev) => [created, ...prev]); // surface the new review at the top (latest)
+      await ReviewService.submitReview({ rating, comment: comment.trim() });
       setJustSubmitted(true);
       setRating(0);
       setComment("");
@@ -71,7 +70,7 @@ export default function Reviews() {
   return (
     <div className="pb-20 bg-brand-cream min-h-screen">
       {/* Banner (CMS image: reviews.banner) — item 14 */}
-      <section className="relative h-[34vh] min-h-[260px] overflow-hidden bg-brand-navy">
+      <section className="relative h-[34vh] min-h-[360px] lg:min-h-[260px] overflow-hidden bg-brand-navy">
         <SnapshotImage
           slotKey="reviews.banner"
           fallbackSrc="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2069&auto=format&fit=crop"
@@ -115,7 +114,7 @@ export default function Reviews() {
                   <CheckCircle2 size={32} className="text-brand-gold" />
                 </div>
                 <h2 className="text-xl font-serif text-brand-navy mb-2">Thank you for your review!</h2>
-                <p className="text-brand-navy/50 text-sm mb-6">It's now live at the top of the list below.</p>
+                <p className="text-brand-navy/50 text-sm mb-6">It will appear here once our team has checked it.</p>
                 <button
                   type="button"
                   onClick={() => setJustSubmitted(false)}

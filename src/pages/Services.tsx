@@ -87,7 +87,7 @@ export default function Services() {
   return (
     <div className="pb-20 bg-brand-cream min-h-screen">
       {/* Banner (CMS image: services.banner) */}
-      <section className="relative h-[34vh] min-h-[260px] overflow-hidden bg-brand-navy">
+      <section className="relative h-[34vh] min-h-[360px] lg:min-h-[260px] overflow-hidden bg-brand-navy">
         <SnapshotImage
           slotKey="services.banner"
           fallbackSrc="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop"

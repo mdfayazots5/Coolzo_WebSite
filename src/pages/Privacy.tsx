@@ -9,7 +9,7 @@ export default function Privacy() {
   const cmsBody = getBlock("legal.privacy")?.content?.trim() || "";
 
   return (
-    <div className="max-w-4xl mx-auto py-24 px-6">
+    <div className="max-w-4xl mx-auto pt-28 pb-24 lg:pt-24 px-6">
       <Link to="/" className="inline-flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors mb-12">
         <ChevronLeft size={14} /> Back to Home
       </Link>

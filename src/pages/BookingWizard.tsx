@@ -388,7 +388,7 @@ export default function BookingWizard() {
             mobileNumber: data.guestMobile,
           } as GuestBookingCreateRequest, idempotencyKey);
 
-      navigate(isLoggedIn ? "/portal/booking-confirmation" : "/booking-confirmation", { state: { booking: result } });
+      navigate(`${isLoggedIn ? "/portal/booking-confirmation" : "/booking-confirmation"}?id=${result.bookingId}`, { state: { booking: result } });
     } catch (err) {
       setSubmitError(describeBookingError(err));
       isSubmittingRef.current = false;
@@ -399,7 +399,7 @@ export default function BookingWizard() {
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-slate-50 pt-20 pb-16">
+    <div className="min-h-screen bg-slate-50 pt-28 lg:pt-20 pb-16">
       <h1 className="sr-only">Book a Service</h1>
       <div className="container mx-auto px-4 sm:px-6 max-w-2xl">
 
@@ -548,8 +548,8 @@ export default function BookingWizard() {
           </div>
         </div>
 
-        {/* Trust strip */}
-        <div className="mt-5 flex items-center justify-center gap-6 flex-wrap">
+        {/* Trust strip. The last step has its own badges under the consent box, so none are repeated here. */}
+        <div className={`mt-5 items-center justify-center gap-6 flex-wrap ${step === TOTAL_STEPS ? "hidden" : "flex"}`}>
           {[
             { icon: <ShieldCheck size={13} />, label: "Verified Technicians" },
             { icon: <Star size={13} />,        label: "4.9★ Rated Service" },

@@ -68,7 +68,7 @@ export default function RouteTitle() {
 
   useEffect(() => {
     const section = sectionFor(pathname);
-    document.title = section ? `${BRAND} — ${section}` : BRAND;
+    document.title = section ? `${BRAND} — ${section}` : `${BRAND} — AC Service & Repair`;
   }, [pathname]);
 
   return null;

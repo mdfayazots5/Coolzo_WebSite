@@ -21,6 +21,7 @@ import { useContent } from "../contexts/ContentContext";
 import Section from "../components/Section";
 import Container from "../components/Container";
 import SnapshotImage from "../components/SnapshotImage";
+import { ReviewService, type ReviewResponse } from "../services/reviewService";
 import type { SnapshotBanner } from "../services/snapshotService";
 
 const fadeIn = {
@@ -149,6 +150,14 @@ export default function Home() {
   const [services, setServices] = useState<ServiceLookupResponse[]>([]);
   const [zones, setZones] = useState<string[]>([]);
   const [loadingCats, setLoadingCats] = useState(true);
+  const [reviews, setReviews] = useState<ReviewResponse[]>([]);
+
+  // Latest published reviews. The section stays hidden when there are none.
+  useEffect(() => {
+    ReviewService.getReviews()
+      .then((result) => setReviews((result.items ?? []).slice(0, 3)))
+      .catch(() => setReviews([]));
+  }, []);
 
   useEffect(() => {
     Promise.allSettled([
@@ -461,6 +470,34 @@ export default function Home() {
           </div>
         </Container>
       </Section>
+
+      {/* ── Latest reviews ─────────────────────────────────────────────────── */}
+      {reviews.length > 0 && (
+        <Section spacing="default">
+          <Container>
+            <div className="text-center mb-10">
+              <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Customer reviews</span>
+              <h2 className="font-serif text-brand-navy">What customers say</h2>
+            </div>
+            <div className="flex flex-wrap justify-center gap-6">
+              {reviews.map((review) => (
+                <figure key={review.reviewId} className="w-full md:max-w-sm bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm">
+                  <div className="flex gap-1 text-brand-gold mb-3" aria-label={`${review.rating} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className={i <= review.rating ? "fill-brand-gold" : "opacity-30"} />)}
+                  </div>
+                  <blockquote className="text-brand-navy/70 text-sm leading-relaxed mb-4 line-clamp-4 break-words">{review.comment}</blockquote>
+                  <figcaption className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">{review.customerName}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="text-center mt-8">
+              <Link to="/reviews" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold inline-flex items-center min-h-[44px]">
+                Read all reviews
+              </Link>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* ── Final CTA ──────────────────────────────────────────────────────── */}
       <Section spacing="default">

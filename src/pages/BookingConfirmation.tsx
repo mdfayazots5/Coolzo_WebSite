@@ -63,10 +63,16 @@ export default function BookingConfirmation() {
   const location = useLocation();
   const state = location.state as ConfirmationState | null;
   const [copied, setCopied] = useState(false);
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const isLoggedIn = !!user;
 
-  if (!state?.booking) return <Navigate to="/" />;
+  // Opened from a saved or shared address: a signed-in customer goes to the booking itself,
+  // which is loaded from the server.
+  if (!state?.booking) {
+    const bookingId = Number(new URLSearchParams(location.search).get("id"));
+    if (bookingId > 0 && loading) return null;
+    return <Navigate to={bookingId > 0 && user ? `/portal/bookings/${bookingId}` : "/"} replace />;
+  }
 
   const { booking } = state;
 

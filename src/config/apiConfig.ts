@@ -9,6 +9,7 @@ export const apiConfig = {
   BASE_URL: apiBaseUrl || '',
   // Public CDN origin the static snapshot is served from (e.g. the Cloudflare R2 public base URL).
   // When unset, falls back to the API origin so local/dev (FileSystem storage) keeps working.
-  SNAPSHOT_BASE_URL: snapshotBaseUrl || apiBaseUrl || '',
+  // Set only where the published snapshot file is hosted (the storage bucket). The API does not serve it.
+  SNAPSHOT_BASE_URL: snapshotBaseUrl || '',
   TIMEOUT: 10000,
 };

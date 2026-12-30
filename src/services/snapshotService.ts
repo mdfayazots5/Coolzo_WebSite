@@ -114,15 +114,18 @@ async function fetchSnapshotViaApi(): Promise<ContentSnapshot | null> {
 export async function fetchSnapshot(): Promise<ContentSnapshot | null> {
   let snapshot: ContentSnapshot | null = null;
 
-  try {
-    const response = await fetch(`${apiConfig.SNAPSHOT_BASE_URL}${SNAPSHOT_PATH}?t=${Date.now()}`, {
-      cache: 'no-cache',
-    });
-    if (response.ok) {
-      snapshot = (await response.json()) as ContentSnapshot;
+  // Without a configured file host, go straight to the API: asking it for the static file returns 404.
+  if (apiConfig.SNAPSHOT_BASE_URL) {
+    try {
+      const response = await fetch(`${apiConfig.SNAPSHOT_BASE_URL}${SNAPSHOT_PATH}?t=${Date.now()}`, {
+        cache: 'no-cache',
+      });
+      if (response.ok) {
+        snapshot = (await response.json()) as ContentSnapshot;
+      }
+    } catch {
+      snapshot = null;
     }
-  } catch {
-    snapshot = null;
   }
 
   if (!snapshot) {
