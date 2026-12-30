@@ -14,14 +14,19 @@ export interface CreateTicketRequest {
   links?: { linkedEntityType: string; linkedEntityId: string }[];
 }
 
+// The server sends lookups as { value, label } and a list row's state as status.
+const toLookup = (items: any): SupportTicketLookupItem[] =>
+  (items ?? []).map((item: any) => ({ id: item.value, name: item.label }));
+
 export const TicketService = {
   async getMyTickets(
     pageNumber = 1,
     pageSize = 10,
   ): Promise<PagedResult<SupportTicketListItemResponse>> {
-    return apiClient.get('/api/support-tickets/my-tickets', {
+    const page: any = await apiClient.get('/api/support-tickets/my-tickets', {
       params: { pageNumber, pageSize },
     });
+    return { ...page, items: (page.items ?? []).map((t: any) => ({ ...t, currentStatus: t.status })) };
   },
 
   async getTicketById(ticketId: number): Promise<SupportTicketDetailResponse> {
@@ -30,7 +35,7 @@ export const TicketService = {
 
   async createTicket(data: CreateTicketRequest): Promise<SupportTicketDetailResponse> {
     // CustomerId is intentionally omitted — backend resolves it from the JWT
-    return apiClient.post('/api/support-tickets', data);
+    return apiClient.post('/api/support-tickets', { ...data, links: data.links ?? [] });
   },
 
   async addReply(ticketId: number, message: string): Promise<void> {
@@ -46,10 +51,10 @@ export const TicketService = {
   },
 
   async getCategories(): Promise<SupportTicketLookupItem[]> {
-    return apiClient.get('/api/support-ticket-lookups/categories');
+    return toLookup(await apiClient.get('/api/support-ticket-lookups/categories'));
   },
 
   async getPriorities(): Promise<SupportTicketLookupItem[]> {
-    return apiClient.get('/api/support-ticket-lookups/priorities');
+    return toLookup(await apiClient.get('/api/support-ticket-lookups/priorities'));
   },
 };

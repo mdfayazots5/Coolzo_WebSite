@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { BookingService } from "../../services/bookingService";
 import type { BookingDetailResponse } from "../../types/booking";
+import EstimateCard from '../../components/portal/EstimateCard';
 
 const STATUS_STEPS = [
   'Booked', 'Assigned', 'En Route', 'Arrived', 'In Progress', 'Completed',
@@ -59,7 +60,6 @@ export default function BookingDetail() {
 
   const [booking, setBooking] = useState<BookingDetailResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [estimateStatus, setEstimateStatus] = useState<'pending' | 'approved' | 'declined'>('pending');
 
   const loadBooking = useCallback(async () => {
     try {
@@ -266,45 +266,7 @@ export default function BookingDetail() {
             </div>
           )}
 
-          {/* Estimate Block — shown only when status suggests pending estimate */}
-          {booking.currentStatus?.toLowerCase().includes('estimate') && (
-            <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
-              <div className="flex justify-between items-center mb-8">
-                <h3 className="text-xl font-serif text-brand-navy">Service Estimate</h3>
-                <span className={`text-[9px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full ${
-                  estimateStatus === 'pending' ? 'bg-brand-gold/10 text-brand-gold' :
-                  estimateStatus === 'approved' ? 'bg-green-50 text-green-600' : 'bg-red-50 text-red-500'
-                }`}>
-                  {estimateStatus === 'pending' ? 'Awaiting Approval' :
-                   estimateStatus === 'approved' ? 'Approved' : 'Declined'}
-                </span>
-              </div>
-              <div className="pt-4 border-t border-brand-navy/5 flex justify-between items-end mb-8">
-                <span className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                  Total Estimate
-                </span>
-                <span className="text-2xl font-serif text-brand-navy">
-                  ₹{(booking.totalAmount ?? 0).toLocaleString('en-IN')}
-                </span>
-              </div>
-              {estimateStatus === 'pending' && (
-                <div className="flex gap-4">
-                  <button
-                    onClick={() => setEstimateStatus('approved')}
-                    className="flex-grow bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all"
-                  >
-                    Approve & Start Work
-                  </button>
-                  <button
-                    onClick={() => setEstimateStatus('declined')}
-                    className="px-8 border border-brand-navy/10 text-brand-navy/40 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all"
-                  >
-                    Decline
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+          {booking.quotationId ? <EstimateCard quotationId={booking.quotationId} /> : null}
 
           {/* Equipment & Address */}
           <div className="grid md:grid-cols-2 gap-8">

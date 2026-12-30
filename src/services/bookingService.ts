@@ -1,4 +1,5 @@
 import apiClient from './apiClient';
+import { toBookingDetail, toBookingListItem } from './apiMappers';
 import type { PagedResult } from '../types/common';
 import type {
   BookingListItemResponse,
@@ -18,17 +19,18 @@ export const BookingService = {
     pageNumber = 1,
     pageSize = 10,
   ): Promise<PagedResult<BookingListItemResponse>> {
-    return apiClient.get('/api/bookings/my-bookings', {
+    const page: any = await apiClient.get('/api/bookings/my-bookings', {
       params: { pageNumber, pageSize },
     });
+    return { ...page, items: (page.items ?? []).map(toBookingListItem) };
   },
 
   async getBookingById(bookingId: number): Promise<BookingDetailResponse> {
-    return apiClient.get(`/api/bookings/${bookingId}`);
+    return toBookingDetail(await apiClient.get(`/api/bookings/${bookingId}`));
   },
 
   async getCustomerBookingById(bookingId: number): Promise<BookingDetailResponse> {
-    return apiClient.get(`/api/customer-bookings/${bookingId}`);
+    return toBookingDetail(await apiClient.get(`/api/customer-bookings/${bookingId}`));
   },
 
   async createCustomerBooking(

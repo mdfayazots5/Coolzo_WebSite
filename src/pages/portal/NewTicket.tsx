@@ -30,6 +30,7 @@ export default function NewTicket() {
     description: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [createdTicketId, setCreatedTicketId] = useState<number | null>(null);
   const [createdTicketNumber, setCreatedTicketNumber] = useState('');
 
@@ -55,6 +56,7 @@ export default function NewTicket() {
     e.preventDefault();
     if (!form.subject.trim() || !form.description.trim() || form.categoryId === '' || form.priorityId === '') return;
     setIsSubmitting(true);
+    setSubmitError('');
     try {
       const ticket = await TicketService.createTicket({
         subject: form.subject,
@@ -65,7 +67,7 @@ export default function NewTicket() {
       setCreatedTicketId(ticket.supportTicketId);
       setCreatedTicketNumber(ticket.ticketNumber);
     } catch {
-      /* silent — button re-enables so user can retry */
+      setSubmitError('Your ticket was not sent. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -231,6 +233,7 @@ export default function NewTicket() {
               <AlertCircle size={18} className="text-brand-gold" />
               <p className="text-[10px] uppercase tracking-widest font-bold">Expected response time: 4 Hours</p>
             </div>
+            {submitError && <p role="alert" className="text-sm text-red-600">{submitError}</p>}
             <button
               type="submit"
               disabled={isSubmitting}

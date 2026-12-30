@@ -16,6 +16,7 @@ export interface BookingListItemResponse {
 
 /** Full booking detail — from GET /api/bookings/{id} or GET /api/customer-bookings/{id} */
 export interface BookingDetailResponse {
+  quotationId?: number;
   bookingId: number;
   bookingReference: string;
   serviceId: number;
