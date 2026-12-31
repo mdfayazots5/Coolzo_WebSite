@@ -207,6 +207,7 @@ export default function NewTicket() {
               id="ticket-description"
               required
               placeholder="Please provide as much detail as possible to help us resolve your issue faster."
+              maxLength={1024}
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               className="w-full bg-brand-navy/5 border border-transparent rounded-lg px-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors h-48 resize-none"

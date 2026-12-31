@@ -269,6 +269,7 @@ export default function TicketDetail() {
         <div className="p-4 sm:p-6 border-t border-brand-navy/5 bg-white">
           <form onSubmit={handleSendMessage} className="relative">
             <textarea
+              maxLength={1024}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={isResolved ? "This ticket is resolved" : "Type your reply..."}
