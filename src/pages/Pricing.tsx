@@ -5,6 +5,7 @@ import { CatalogService } from "../services/catalogService";
 import type { ServiceLookupResponse, ServiceCategoryLookupResponse } from "../types/catalog";
 import { useAuth } from "../contexts/AuthContext";
 import Container from "../components/Container";
+import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 
 export default function Pricing() {
@@ -34,22 +35,20 @@ export default function Pricing() {
   }, [categories, services]);
 
   return (
-    <div className="pt-28 pb-20 bg-brand-cream min-h-screen">
+    <div className="pt-32 lg:pt-28 pb-20 bg-brand-cream min-h-screen">
       <Container>
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Transparent pricing</span>
-          <h1 className="font-serif text-brand-navy mb-4">Clear prices, no surprises</h1>
-          <p className="text-brand-navy/50 text-base md:text-lg font-light leading-relaxed">
-            Starting prices for our services. Final charges are confirmed on-site before any work — plus applicable GST.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Transparent pricing"
+          title="Clear prices, no surprises"
+          intro="Starting prices for our services. Final charges are confirmed on-site before any work — plus applicable GST."
+        />
 
         {loading ? (
           <div className="py-20 flex justify-center"><Loader2 className="animate-spin text-brand-gold" size={36} /></div>
         ) : grouped.length === 0 ? (
           <div className="py-16 text-center">
             <ShieldCheck size={40} className="text-brand-navy/20 mx-auto mb-4" />
-            <p className="text-brand-navy/40 text-sm max-w-sm mx-auto">
+            <p className="text-brand-navy/70 text-base max-w-sm mx-auto">
               Our price list is being updated. Please WhatsApp us for a quote in the meantime.
             </p>
           </div>
@@ -60,7 +59,7 @@ export default function Pricing() {
                 <h2 className="text-xl font-serif text-brand-navy mb-4 pb-3 border-b border-brand-navy/10">{category.categoryName}</h2>
                 <div className="bg-white rounded-xl border border-brand-navy/5 shadow-sm divide-y divide-brand-navy/5">
                   {items.map((s) => (
-                    <div key={s.serviceId} className="flex items-center justify-between gap-4 p-5">
+                    <div key={s.serviceId} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-5">
                       <div className="flex items-center gap-4 min-w-0">
                         {/* Per-service thumbnail (item 13) — helps the user connect the price to the service.
                             Omitted gracefully when the service has no published image. */}
@@ -77,22 +76,23 @@ export default function Pricing() {
                           <Link to={`/services/${s.serviceId}`} className="text-base font-semibold text-brand-navy hover:text-brand-gold transition-colors">
                             {s.serviceName}
                           </Link>
-                          {s.summary && <p className="text-brand-navy/50 text-sm mt-0.5 line-clamp-1">{s.summary}</p>}
+                          {s.summary && <p className="text-brand-navy/70 text-base mt-0.5 line-clamp-3 sm:line-clamp-2">{s.summary}</p>}
                         </div>
                       </div>
-                      <div className="flex items-center gap-4 shrink-0">
-                        <div className="text-right">
-                          <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/30">From</p>
+                      <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                        <div className="sm:text-right">
+                          <p className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">From</p>
                           <p className="text-lg font-serif text-brand-navy">
                             {s.basePrice != null ? `₹${s.basePrice.toLocaleString()}` : "On inspection"}
                           </p>
                         </div>
+                        {/* Annual plans lead to the AMC page, as on Home and Services. */}
                         <Link
-                          to={bookingPath}
+                          to={/amc|maint/i.test(category.categoryName) ? "/amc" : bookingPath}
                           state={{ serviceId: s.serviceId }}
-                          className="hidden sm:inline-flex items-center gap-1.5 bg-brand-navy text-white px-4 py-2.5 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px]"
+                          className="inline-flex items-center justify-center gap-1.5 bg-brand-navy text-white px-4 py-2.5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px]"
                         >
-                          Book <ArrowRight size={12} />
+                          {/amc|maint/i.test(category.categoryName) ? "View plans" : "Book"} <ArrowRight size={12} />
                         </Link>
                       </div>
                     </div>

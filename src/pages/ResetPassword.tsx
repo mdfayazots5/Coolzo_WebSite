@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Lock, ArrowRight, ShieldCheck, CheckCircle2, Eye, EyeOff, AlertCircle } from "lucide-react";
+import { Lock, ArrowRight, CheckCircle2, Eye, EyeOff, AlertCircle } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AuthService } from "../services/authService";
+import AccountLinks from "../components/AccountLinks";
 
 export default function ResetPassword() {
   const [submitted, setSubmitted] = useState(false);
@@ -57,12 +58,12 @@ export default function ResetPassword() {
         className="w-full max-w-md relative z-10"
       >
         {/* Logo */}
-        <div className="text-center mb-12">
-          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-4 block">
+        <div className="text-center mb-8">
+          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-2 block">
             Coolzo
           </Link>
-          <p className="text-white/40 text-[10px] uppercase tracking-[0.4em] font-bold">
-            The Gold Standard of Climate
+          <p className="text-white/75 text-sm">
+            Modern AC service solutions
           </p>
         </div>
 
@@ -77,9 +78,9 @@ export default function ResetPassword() {
                 exit={{ opacity: 0, x: 10 }}
               >
                 <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy mb-4">
-                  New Password.
+                  New password
                 </h1>
-                <p className="text-brand-navy/50 text-sm leading-relaxed mb-10">
+                <p className="text-brand-navy/70 text-sm leading-relaxed mb-10">
                   Please choose a strong, unique password to secure your Coolzo account.
                 </p>
 
@@ -92,7 +93,7 @@ export default function ResetPassword() {
 
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="space-y-2">
-                    <label htmlFor="reset-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="reset-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/70">
                       New Password
                     </label>
                     <div className="relative">
@@ -117,7 +118,7 @@ export default function ResetPassword() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="reset-confirm-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="reset-confirm-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/70">
                       Confirm Password
                     </label>
                     <div className="relative">
@@ -153,7 +154,7 @@ export default function ResetPassword() {
                   <CheckCircle2 size={40} className="text-green-600" />
                 </div>
                 <h3 className="text-3xl font-serif text-brand-navy mb-4">Success.</h3>
-                <p className="text-brand-navy/50 text-sm leading-relaxed mb-10">
+                <p className="text-brand-navy/70 text-sm leading-relaxed mb-10">
                   Your password has been successfully reset. Redirecting you to login in 3
                   seconds...
                 </p>
@@ -168,13 +169,7 @@ export default function ResetPassword() {
           </AnimatePresence>
         </div>
 
-        {/* Trust Footer */}
-        <div className="mt-12 text-center">
-          <div className="flex items-center justify-center gap-2 text-white/30 text-[9px] uppercase tracking-widest font-bold">
-            <ShieldCheck size={14} />
-            Secure Authentication Protocol Active
-          </div>
-        </div>
+        <AccountLinks />
       </motion.div>
     </div>
   );

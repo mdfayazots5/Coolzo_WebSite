@@ -21,7 +21,6 @@ import BookingWizard from "./pages/BookingWizard";
 import BookingConfirmation from "./pages/BookingConfirmation";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import PortalLayout from "./components/PortalLayout";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -113,7 +112,8 @@ export default function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+        {/* Customers sign in with a one-time code, so there is no password to ask a link for. */}
+        <Route path="/forgot-password" element={<Navigate to="/login" replace />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/session-expired" element={<SessionExpired />} />
         <Route path="/maintenance" element={<Maintenance />} />

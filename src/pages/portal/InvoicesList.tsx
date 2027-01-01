@@ -14,6 +14,7 @@ import {
 import { Link } from "react-router-dom";
 import { InvoiceService } from "../../services/invoiceService";
 import type { InvoiceListItemResponse } from "../../types/invoice";
+import PageHeader from "./PageHeader";
 
 type InvoiceStatus = "All" | "Unpaid" | "Paid" | "Overdue";
 
@@ -57,6 +58,8 @@ export default function InvoicesList() {
 
   useEffect(() => { fetchInvoices(page); }, [page]);
 
+  const hasRecords = invoices.length > 0 || page > 1;
+
   const filtered = invoices.filter((inv) => {
     const matchTab = activeTab === 'All' || inv.status?.toLowerCase() === activeTab.toLowerCase();
     const matchSearch =
@@ -86,30 +89,26 @@ export default function InvoicesList() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">My Invoices</h1>
-          <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">
-            Financial self-service portal
-          </p>
-        </div>
-
-        <div className="flex bg-white p-1 rounded-xl border border-brand-navy/5 shadow-sm overflow-x-auto no-scrollbar">
-          {(["All", "Unpaid", "Paid", "Overdue"] as InvoiceStatus[]).map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-4 sm:px-6 py-3 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all whitespace-nowrap ${
-                activeTab === tab
-                  ? "bg-brand-navy text-white shadow-lg"
-                  : "text-brand-navy/40 hover:text-brand-navy"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </div>
+      <PageHeader title="My Invoices" subtitle="View, download and pay your invoices">
+        {hasRecords && (
+          <div className="flex bg-white p-1 rounded-xl border border-brand-navy/10 shadow-sm overflow-x-auto no-scrollbar">
+            {(["All", "Unpaid", "Paid", "Overdue"] as InvoiceStatus[]).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                aria-pressed={activeTab === tab}
+                className={`flex-1 px-3 sm:px-6 min-h-[44px] rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
+                  activeTab === tab
+                    ? "bg-brand-navy text-white shadow-lg"
+                    : "text-brand-navy hover:bg-brand-navy/5"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        )}
+      </PageHeader>
 
       {/* Outstanding Banner */}
       {totalOutstanding > 0 && (
@@ -123,36 +122,39 @@ export default function InvoicesList() {
               <AlertCircle size={24} />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-bold text-amber-600 mb-1">
-                Outstanding Balance
+              <p className="text-sm font-semibold text-amber-800 mb-1">
+                Outstanding balance
               </p>
               <p className="text-2xl sm:text-3xl font-serif text-brand-navy">
                 ₹{totalOutstanding.toLocaleString('en-IN')}
               </p>
             </div>
           </div>
-          <button className="w-full md:w-auto bg-brand-navy text-white px-10 py-5 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl">
-            Pay All Outstanding
+          <button className="w-full md:w-auto bg-brand-navy text-white px-10 py-4 rounded-lg text-sm font-semibold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl">
+            Pay all outstanding
           </button>
         </motion.div>
       )}
 
       {/* Search */}
-      <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
-        <div className="flex-grow relative">
-          <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" />
-          <input
-            type="text"
-            placeholder="Search by Invoice # or Booking Ref..."
-            className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+      {hasRecords && (
+        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
+          <div className="flex-grow relative">
+            <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
+            <input
+              type="text"
+              placeholder="Search by invoice or booking number"
+              aria-label="Search by invoice or booking number"
+              className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <button className="px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
+            <Calendar size={16} /> Date range
+          </button>
         </div>
-        <button className="px-8 py-4 border border-brand-navy/10 rounded-lg flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy/5 transition-all">
-          <Calendar size={16} /> Date Range
-        </button>
-      </div>
+      )}
 
       {/* Loading */}
       {loading && (
@@ -167,7 +169,7 @@ export default function InvoicesList() {
           <p className="text-red-600 text-sm mb-4">{error}</p>
           <button
             onClick={() => fetchInvoices(page)}
-            className="text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold transition-colors"
+            className="min-h-[44px] px-4 text-sm font-semibold text-brand-navy hover:text-brand-gold transition-colors"
           >
             Retry
           </button>
@@ -193,14 +195,14 @@ export default function InvoicesList() {
                         <FileText size={20} />
                       </div>
                       <div>
-                        <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">
+                        <p className="text-xs font-semibold text-[#6B7080] mb-1">
                           {invoice.invoiceNumber}
                         </p>
                         <h3 className="text-base sm:text-lg font-serif text-brand-navy">
                           {invoice.serviceName ?? 'Service Invoice'}
                         </h3>
                         {invoice.bookingReference && (
-                          <p className="text-[9px] uppercase tracking-widest text-brand-navy/20 mt-1">
+                          <p className="text-xs text-[#6B7080] mt-1">
                             Ref: {invoice.bookingReference}
                           </p>
                         )}
@@ -214,8 +216,8 @@ export default function InvoicesList() {
                           <p className="text-sm font-bold text-brand-navy">
                             {formatDate(invoice.invoiceDate)}
                           </p>
-                          <p className="text-[10px] uppercase tracking-widest text-brand-navy/40">
-                            Issue Date
+                          <p className="text-xs text-[#6B7080]">
+                            Issue date
                           </p>
                         </div>
                       </div>
@@ -224,13 +226,13 @@ export default function InvoicesList() {
                         <p className="text-lg font-serif text-brand-navy">
                           ₹{(invoice.totalAmount ?? 0).toLocaleString('en-IN')}
                         </p>
-                        <p className="text-[9px] uppercase tracking-widest text-brand-navy/40">
-                          Net Payable
+                        <p className="text-xs text-[#6B7080]">
+                          Net payable
                         </p>
                       </div>
 
                       <div className="flex items-center justify-between lg:justify-end gap-6 lg:w-1/3 col-span-2 lg:col-auto">
-                        <span className={`text-[9px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full ${statusColor(invoice.status)}`}>
+                        <span className={`text-xs font-semibold px-4 py-1.5 rounded-full ${statusColor(invoice.status)}`}>
                           {invoice.status}
                         </span>
                         <div className="flex items-center gap-2">
@@ -267,18 +269,18 @@ export default function InvoicesList() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-center py-24 bg-white rounded-xl border border-brand-navy/5 border-dashed"
+                className="text-center px-6 py-12 sm:py-24 bg-white rounded-xl border border-brand-navy/5 border-dashed"
               >
                 <div className="w-24 h-24 bg-brand-navy/5 rounded-full flex items-center justify-center mx-auto mb-8">
                   <FileText size={40} className="text-brand-navy/20" />
                 </div>
                 <h3 className="text-2xl font-serif text-brand-navy mb-4">No invoices yet.</h3>
-                <p className="text-brand-navy/40 text-sm mb-10 max-w-xs mx-auto">
+                <p className="text-[#6B7080] text-sm mb-10 max-w-xs mx-auto">
                   Invoices appear after a service is completed.
                 </p>
                 <Link
                   to="/book"
-                  className="inline-flex items-center gap-3 bg-brand-navy text-white px-10 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all"
+                  className="inline-flex items-center gap-3 bg-brand-navy text-white px-10 py-4 rounded-lg text-sm font-semibold hover:bg-brand-gold transition-all"
                 >
                   Book a Service <ArrowRight size={14} />
                 </Link>
@@ -294,17 +296,17 @@ export default function InvoicesList() {
           <button
             disabled={page === 1}
             onClick={() => setPage((p) => p - 1)}
-            className="px-6 h-10 rounded-lg border border-brand-navy/5 flex items-center justify-center text-brand-navy/40 hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 h-11 rounded-lg border border-brand-navy/20 flex items-center justify-center text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Prev
           </button>
-          <span className="px-4 h-10 flex items-center text-sm text-brand-navy/40">
+          <span className="px-4 h-11 flex items-center text-sm text-[#6B7080]">
             Page {page}
           </span>
           <button
             disabled={!hasNext}
             onClick={() => setPage((p) => p + 1)}
-            className="px-6 h-10 rounded-lg border border-brand-navy/5 flex items-center justify-center text-brand-navy/40 hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 h-11 rounded-lg border border-brand-navy/20 flex items-center justify-center text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Next
           </button>

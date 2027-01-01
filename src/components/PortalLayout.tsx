@@ -22,9 +22,9 @@ export default function PortalLayout() {
   const navItems = [
     { name: "Home",       path: "/portal",           icon: Home       },
     { name: "Bookings",   path: "/portal/bookings",  icon: Calendar   },
-    { name: "Plans",      path: "/portal/amc",       icon: ShieldCheck},
-    { name: "Appliances", path: "/portal/equipment", icon: Package    },
-    { name: "Billing",    path: "/portal/invoices",  icon: FileText   },
+    { name: "AMC plans",  path: "/portal/amc",       icon: ShieldCheck},
+    { name: "AC units",   path: "/portal/equipment", icon: Package    },
+    { name: "Invoices",   path: "/portal/invoices",  icon: FileText   },
   ];
 
   const userInitial = user?.fullName
@@ -96,7 +96,7 @@ export default function PortalLayout() {
             <Link
               to="/portal/book"
               aria-label="Book Service"
-              className="flex items-center justify-center gap-1.5 bg-brand-navy text-white rounded-lg text-sm font-medium transition-colors hover:bg-brand-gold hover:text-brand-navy h-9 px-3 sm:px-4"
+              className="flex items-center justify-center gap-1.5 bg-brand-navy text-white rounded-lg text-sm font-medium transition-colors hover:bg-brand-gold hover:text-brand-navy h-11 px-3 sm:px-4"
             >
               <Plus size={16} strokeWidth={2.5} className="shrink-0" />
               <span>Book Service</span>
@@ -116,7 +116,7 @@ export default function PortalLayout() {
             <Link
               to="/portal/profile"
               aria-label="My Profile"
-              className="w-9 h-9 rounded-full bg-brand-navy flex items-center justify-center text-white font-semibold text-xs hover:ring-2 hover:ring-brand-gold/40 hover:ring-offset-1 transition-all"
+              className="w-11 h-11 rounded-full bg-brand-navy flex items-center justify-center text-white font-semibold text-xs hover:ring-2 hover:ring-brand-gold/40 hover:ring-offset-1 transition-all"
             >
               {userInitial}
             </Link>
@@ -158,7 +158,7 @@ export default function PortalLayout() {
                 key={item.path}
                 to={item.path}
                 aria-current={active ? "page" : undefined}
-                className="relative flex flex-col items-center gap-1.5 px-3 py-1 min-w-[52px] min-h-[52px] justify-center transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 rounded-xl"
+                className="relative flex flex-col items-center gap-1.5 px-1 py-1 flex-1 min-w-[52px] min-h-[52px] justify-center transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/60 rounded-xl"
               >
                 {/* Active bar — thin gold line at very top of each item */}
                 <span
@@ -185,19 +185,19 @@ export default function PortalLayout() {
                     size={19}
                     strokeWidth={active ? 2.25 : 1.5}
                     style={{
-                      color: active ? "var(--color-brand-navy)" : "rgba(255,255,255,0.45)",
+                      color: active ? "var(--color-brand-navy)" : "rgba(255,255,255,0.75)",
                     }}
                   />
                 </div>
 
                 {/* Label — gold on active, muted white on inactive */}
                 <span
-                  className="text-[9px] font-semibold tracking-widest uppercase transition-colors duration-200 leading-none"
+                  className="text-xs font-semibold whitespace-nowrap transition-colors duration-200 leading-none"
                   style={{
-                    color: active ? "var(--color-brand-gold)" : "rgba(255,255,255,0.38)",
+                    color: active ? "var(--color-brand-gold)" : "rgba(255,255,255,0.8)",
                   }}
                 >
-                  {item.name.split(" ")[0]}
+                  {item.name}
                 </span>
               </Link>
             );

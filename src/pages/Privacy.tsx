@@ -10,14 +10,14 @@ export default function Privacy() {
 
   return (
     <div className="max-w-4xl mx-auto pt-28 pb-24 lg:pt-24 px-6">
-      <Link to="/" className="inline-flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors mb-12">
+      <Link to="/" className="inline-flex items-center gap-2 text-brand-navy/70 hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors mb-12">
         <ChevronLeft size={14} /> Back to Home
       </Link>
       
       <div className="mb-12 lg:mb-16">
         <Lock size={48} className="text-brand-gold mb-6" />
         <h1 className="text-3xl sm:text-5xl font-serif text-brand-navy mb-4">Privacy Policy</h1>
-        <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Last Updated: April 2026</p>
+        <p className="text-brand-navy/70 text-xs uppercase tracking-[0.3em] font-bold">Last Updated: April 2026</p>
       </div>
 
       {cmsBody ? (
@@ -66,7 +66,7 @@ export default function Privacy() {
 
       <div className="mt-16 lg:mt-24 p-8 sm:p-12 bg-brand-navy/5 rounded-xl border border-brand-navy/5 text-center">
         <h3 className="text-2xl font-serif text-brand-navy mb-6">Data Protection Officer</h3>
-        <p className="text-brand-navy/40 text-sm mb-10 max-w-md mx-auto">
+        <p className="text-brand-navy/70 text-base mb-10 max-w-md mx-auto">
           For any privacy-related inquiries, please contact our Data Protection Officer at privacy@coolzo.com.
         </p>
       </div>

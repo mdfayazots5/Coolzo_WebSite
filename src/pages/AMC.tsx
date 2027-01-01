@@ -6,6 +6,7 @@ import { CatalogService } from "../services/catalogService";
 import type { ServiceLookupResponse } from "../types/catalog";
 import { useAuth } from "../contexts/AuthContext";
 import Container from "../components/Container";
+import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import Grid from "../components/Grid";
 import SnapshotImage from "../components/SnapshotImage";
@@ -46,16 +47,14 @@ export default function AMC() {
   const popularIndex = plans.length > 1 ? plans.length - 1 : 0; // comprehensive (last) = most popular
 
   return (
-    <div className="pt-28 pb-20 bg-brand-cream min-h-screen">
+    <div className="pt-32 lg:pt-28 pb-20 bg-brand-cream min-h-screen">
       <Container>
         {/* Hero */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Annual Maintenance</span>
-          <h1 className="font-serif text-brand-navy mb-4">Keep your AC running all year</h1>
-          <p className="text-brand-navy/50 text-base md:text-lg font-light leading-relaxed">
-            An AMC plan means scheduled servicing, priority support, and fewer breakdowns — for a fixed yearly price.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="Annual maintenance"
+          title="Keep your AC running all year"
+          intro="An AMC plan means scheduled servicing, priority support, and fewer breakdowns — for a fixed yearly price."
+        />
 
         {/* AMC banner (CMS: amc.banner) — admin-published; falls back gracefully when unset. */}
         <div className="relative max-w-5xl mx-auto mb-4 overflow-hidden rounded-2xl shadow-lg">
@@ -78,7 +77,7 @@ export default function AMC() {
             <div className="py-16 text-center">
               <ShieldCheck size={44} className="text-brand-navy/20 mx-auto mb-5" />
               <h2 className="text-2xl font-serif text-brand-navy mb-3">Plans coming soon</h2>
-              <p className="text-brand-navy/40 text-sm max-w-sm mx-auto">
+              <p className="text-brand-navy/70 text-sm max-w-sm mx-auto">
                 Our AMC plans are being finalised. Please WhatsApp us for a personalised quote in the meantime.
               </p>
             </div>
@@ -98,7 +97,7 @@ export default function AMC() {
                     }`}
                   >
                     {isPopular && (
-                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-gold text-brand-navy px-4 py-1 rounded-lg text-[9px] uppercase tracking-widest font-bold">
+                      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brand-gold text-brand-navy px-4 py-1 rounded-lg text-xs uppercase tracking-widest font-bold">
                         Most Popular
                       </div>
                     )}
@@ -107,9 +106,9 @@ export default function AMC() {
                       <span className="text-3xl font-serif text-brand-navy">
                         {plan.basePrice != null ? `₹${plan.basePrice.toLocaleString()}` : "Custom"}
                       </span>
-                      {plan.basePrice != null && <span className="text-brand-navy/40 text-xs uppercase tracking-widest font-bold">/year</span>}
+                      {plan.basePrice != null && <span className="text-brand-navy/70 text-xs uppercase tracking-widest font-bold">/year</span>}
                     </div>
-                    <p className="text-brand-navy/50 text-sm leading-relaxed mb-6">
+                    <p className="text-brand-navy/70 text-base leading-relaxed mb-6">
                       {plan.summary ?? "Comprehensive annual maintenance for your AC."}
                     </p>
                     <div className="space-y-3 mb-8 flex-grow">
@@ -123,11 +122,11 @@ export default function AMC() {
                     <Link
                       to={bookingPath}
                       state={{ serviceId: plan.serviceId }}
-                      className={`w-full py-3.5 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all text-center min-h-[44px] flex items-center justify-center ${
+                      className={`w-full py-3.5 rounded-lg text-xs uppercase tracking-widest font-bold transition-all text-center min-h-[44px] flex items-center justify-center ${
                         isPopular ? "bg-brand-gold text-brand-navy hover:bg-brand-navy hover:text-white" : "bg-brand-navy text-white hover:bg-brand-gold hover:text-brand-navy"
                       }`}
                     >
-                      Enroll now
+                      Enrol
                     </Link>
                   </motion.div>
                 );
@@ -142,9 +141,9 @@ export default function AMC() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-              <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Why AMC</span>
+              <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">Why AMC</span>
               <h2 className="font-serif text-brand-navy mb-5">Proactive care, not reactive repairs</h2>
-              <p className="text-brand-navy/55 text-base leading-relaxed font-light mb-8">
+              <p className="text-brand-navy/70 text-base leading-relaxed font-light mb-8">
                 An Annual Maintenance Contract keeps your AC serviced on schedule so small issues are caught early —
                 meaning cooler air, lower bills, and fewer emergency breakdowns when you need it most.
               </p>
@@ -152,12 +151,12 @@ export default function AMC() {
                 <div>
                   <ShieldCheck className="text-brand-gold mb-3" size={22} />
                   <h3 className="text-base font-serif text-brand-navy mb-1">Fewer breakdowns</h3>
-                  <p className="text-brand-navy/45 text-xs leading-relaxed">Issues fixed before they become failures.</p>
+                  <p className="text-brand-navy/70 text-base leading-relaxed">Issues fixed before they become failures.</p>
                 </div>
                 <div>
                   <Clock className="text-brand-gold mb-3" size={22} />
                   <h3 className="text-base font-serif text-brand-navy mb-1">Priority access</h3>
-                  <p className="text-brand-navy/45 text-xs leading-relaxed">Members skip the queue, even in peak summer.</p>
+                  <p className="text-brand-navy/70 text-base leading-relaxed">Members skip the queue, even in peak summer.</p>
                 </div>
               </div>
             </div>
@@ -168,7 +167,7 @@ export default function AMC() {
               <p className="text-white/80 text-xl font-serif italic leading-relaxed mb-5">
                 "Regular servicing under AMC keeps an AC efficient and extends its life — the simplest way to avoid summer breakdowns."
               </p>
-              <p className="text-brand-gold text-[10px] uppercase tracking-widest font-bold">Coolzo Service Promise</p>
+              <p className="text-brand-gold text-xs uppercase tracking-widest font-bold">Coolzo Service Promise</p>
             </div>
           </div>
         </Container>

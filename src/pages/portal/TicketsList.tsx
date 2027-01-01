@@ -14,6 +14,7 @@ import {
 import { Link } from "react-router-dom";
 import { TicketService } from "../../services/ticketService";
 import type { SupportTicketListItemResponse } from "../../types/ticket";
+import PageHeader from "./PageHeader";
 
 type TicketStatus = "All" | "Open" | "Resolved";
 
@@ -72,6 +73,8 @@ export default function TicketsList() {
 
   useEffect(() => { fetchTickets(page); }, [page]);
 
+  const hasRecords = tickets.length > 0 || page > 1;
+
   const filtered = tickets.filter((t) => {
     const s = t.currentStatus?.toLowerCase() ?? '';
     const matchTab =
@@ -86,53 +89,54 @@ export default function TicketsList() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">Support Tickets</h1>
-          <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Professional Help & Technical Support</p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
-          <div className="flex bg-white p-1 rounded-xl border border-brand-navy/5 shadow-sm overflow-x-auto no-scrollbar scroll-smooth flex-grow sm:flex-grow-0">
-            {["All", "Open", "Resolved"].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab as TicketStatus)}
-                className={`px-4 sm:px-6 py-3 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all whitespace-nowrap ${
-                  activeTab === tab
-                    ? "bg-brand-navy text-white shadow-lg"
-                    : "text-brand-navy/40 hover:text-brand-navy"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+      <PageHeader title="Support Tickets" subtitle="Get help and track your requests">
+        {hasRecords && (
+          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+            <div className="flex bg-white p-1 rounded-xl border border-brand-navy/10 shadow-sm overflow-x-auto no-scrollbar scroll-smooth flex-grow sm:flex-grow-0">
+              {["All", "Open", "Resolved"].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab as TicketStatus)}
+                  aria-pressed={activeTab === tab}
+                  className={`flex-1 px-4 sm:px-6 min-h-[44px] rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${
+                    activeTab === tab
+                      ? "bg-brand-navy text-white shadow-lg"
+                      : "text-brand-navy hover:bg-brand-navy/5"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+            <Link
+              to="/portal/support/new"
+              className="flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-3 min-h-[44px] rounded-lg text-sm font-semibold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl whitespace-nowrap"
+            >
+              <Plus size={16} /> Raise New Ticket
+            </Link>
           </div>
-          <Link
-            to="/portal/support/new"
-            className="flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl whitespace-nowrap"
-          >
-            <Plus size={16} /> Raise New Ticket
-          </Link>
-        </div>
-      </div>
+        )}
+      </PageHeader>
 
       {/* Search and Filters */}
-      <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
-        <div className="flex-grow relative">
-          <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" />
-          <input
-            type="text"
-            placeholder="Search by Ticket # or Subject..."
-            className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+      {hasRecords && (
+        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
+          <div className="flex-grow relative">
+            <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
+            <input
+              type="text"
+              placeholder="Search by ticket number or subject"
+              aria-label="Search by ticket number or subject"
+              className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <button className="px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
+            <Filter size={16} /> Category
+          </button>
         </div>
-        <button className="px-8 py-4 border border-brand-navy/10 rounded-lg flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy/5 transition-all">
-          <Filter size={16} /> Category
-        </button>
-      </div>
+      )}
 
       {/* Loading */}
       {loading && (
@@ -147,7 +151,7 @@ export default function TicketsList() {
           <p className="text-red-600 text-sm mb-4">{error}</p>
           <button
             onClick={() => fetchTickets(page)}
-            className="text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold transition-colors"
+            className="min-h-[44px] px-4 text-sm font-semibold text-brand-navy hover:text-brand-gold transition-colors"
           >
             Retry
           </button>
@@ -179,7 +183,7 @@ export default function TicketsList() {
                       </div>
                       <div>
                         <div className="flex items-center gap-3 mb-1">
-                          <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                          <p className="text-xs font-semibold text-[#6B7080]">
                             {ticket.ticketNumber}
                           </p>
                           {ticket.hasUnreadReplies && (
@@ -200,7 +204,7 @@ export default function TicketsList() {
                           <p className="text-sm font-bold text-brand-navy">
                             {formatDate(ticket.dateCreated)}
                           </p>
-                          <p className="text-[10px] uppercase tracking-widest text-brand-navy/40">Created Date</p>
+                          <p className="text-xs text-[#6B7080]">Created date</p>
                         </div>
                       </div>
 
@@ -210,13 +214,13 @@ export default function TicketsList() {
                           <p className="text-sm font-bold text-brand-navy">
                             {formatActivity(ticket.lastReplyAt)}
                           </p>
-                          <p className="text-[10px] uppercase tracking-widest text-brand-navy/40">Last Activity</p>
+                          <p className="text-xs text-[#6B7080]">Last activity</p>
                         </div>
                       </div>
 
                       {/* Status & Actions */}
                       <div className="flex items-center justify-between lg:justify-end gap-6 lg:w-1/3 col-span-2 lg:col-auto">
-                        <span className={`text-[9px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full ${statusColor(ticket.currentStatus)}`}>
+                        <span className={`text-xs font-semibold px-4 py-1.5 rounded-full ${statusColor(ticket.currentStatus)}`}>
                           {ticket.currentStatus}
                         </span>
 
@@ -236,18 +240,18 @@ export default function TicketsList() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-center py-24 bg-white rounded-xl border border-brand-navy/5 border-dashed"
+                className="text-center px-6 py-12 sm:py-24 bg-white rounded-xl border border-brand-navy/5 border-dashed"
               >
                 <div className="w-24 h-24 bg-brand-navy/5 rounded-full flex items-center justify-center mx-auto mb-8">
                   <HelpCircle size={40} className="text-brand-navy/20" />
                 </div>
                 <h3 className="text-2xl font-serif text-brand-navy mb-4">No support tickets.</h3>
-                <p className="text-brand-navy/40 text-sm mb-10 max-w-xs mx-auto">
+                <p className="text-[#6B7080] text-sm mb-10 max-w-xs mx-auto">
                   We hope everything is going smoothly! If you need help, we're just a ticket away.
                 </p>
                 <Link
                   to="/portal/support/new"
-                  className="inline-flex items-center gap-3 bg-brand-navy text-white px-10 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all"
+                  className="inline-flex items-center gap-3 bg-brand-navy text-white px-10 py-4 rounded-lg text-sm font-semibold hover:bg-brand-gold transition-all"
                 >
                   Raise New Ticket <ArrowRight size={14} />
                 </Link>
@@ -263,17 +267,17 @@ export default function TicketsList() {
           <button
             disabled={page === 1}
             onClick={() => setPage((p) => p - 1)}
-            className="px-6 h-10 rounded-lg border border-brand-navy/5 flex items-center justify-center text-brand-navy/40 hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 h-11 rounded-lg border border-brand-navy/20 flex items-center justify-center text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Prev
           </button>
-          <span className="px-4 h-10 flex items-center text-sm text-brand-navy/40">
+          <span className="px-4 h-11 flex items-center text-sm text-[#6B7080]">
             Page {page}
           </span>
           <button
             disabled={!hasNext}
             onClick={() => setPage((p) => p + 1)}
-            className="px-6 h-10 rounded-lg border border-brand-navy/5 flex items-center justify-center text-brand-navy/40 hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+            className="px-6 h-11 rounded-lg border border-brand-navy/20 flex items-center justify-center text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed"
           >
             Next
           </button>

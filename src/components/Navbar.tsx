@@ -19,7 +19,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Services", path: "/services" },
-    { name: "AMC Plans", path: "/amc" },
+    { name: "AMC Plans", short: "AMC", path: "/amc" },
     { name: "Pricing", path: "/pricing" },
     { name: "Reviews", path: "/reviews" },
     { name: "Contact", path: "/contact" },
@@ -86,7 +86,18 @@ export default function Navbar() {
             Book Service
           </Link>
 
-          {/* Login / Portal CTA — tablet+ (md). Mobile gets it in the scroll strip below. */}
+          {/* Login / Portal on phones: always in the top row, beside the logo. */}
+          {!loading && (
+            <Link
+              to={user ? "/portal" : "/login"}
+              className="md:hidden inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-bold bg-brand-gold text-brand-navy min-h-[44px]"
+            >
+              {user ? <LayoutDashboard size={14} /> : <LogIn size={14} />}
+              {user ? "Portal" : "Login"}
+            </Link>
+          )}
+
+          {/* Login / Portal CTA — tablet+ (md). */}
           {!loading && (
             <Link
               to={user ? "/portal" : "/login"}
@@ -113,7 +124,7 @@ export default function Navbar() {
       {/* Mobile nav (replaces the old hamburger "More" menu, item 12): an always-visible, borderless
           horizontal-scroll strip of tappable chips — no divider line, just scroll-and-tap. Hidden on lg+. */}
       <div className="lg:hidden mt-2">
-        <div className="container mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6">
+        <div className="container mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6">
           {navLinks.map((link) => {
             const active = isActive(link.path);
             return (
@@ -121,7 +132,7 @@ export default function Navbar() {
                 key={link.path}
                 to={link.path}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold transition-colors min-h-[40px] flex items-center ${
+                className={`whitespace-nowrap flex-1 justify-center px-2 sm:px-4 py-2 rounded-full text-[10px] uppercase tracking-wide sm:tracking-widest font-bold transition-colors min-h-[44px] flex items-center ${
                   active
                     ? "bg-brand-navy text-white"
                     : solidBg
@@ -129,28 +140,12 @@ export default function Navbar() {
                       : "bg-white/15 text-white hover:bg-white/25"
                 }`}
               >
-                {link.name}
+                <span className="sm:hidden">{link.short ?? link.name}</span>
+                <span className="hidden sm:inline">{link.name}</span>
               </Link>
             );
           })}
 
-          {/* Portal / Login kept reachable on mobile (the old hamburger menu used to host it). */}
-          {!loading && (
-            <Link
-              to={user ? "/portal" : "/login"}
-              className="whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] uppercase tracking-widest font-bold bg-brand-gold text-brand-navy min-h-[40px]"
-            >
-              {user ? (
-                <>
-                  <LayoutDashboard size={12} /> Portal
-                </>
-              ) : (
-                <>
-                  <LogIn size={12} /> Login
-                </>
-              )}
-            </Link>
-          )}
         </div>
       </div>
     </nav>

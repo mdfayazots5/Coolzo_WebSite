@@ -10,9 +10,12 @@ import {
   ArrowRight,
   MapPin,
   Loader2,
+  AirVent,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { EquipmentService } from "../../services/equipmentService";
+import PageHeader from "./PageHeader";
+import { equipmentLabels } from "./equipmentLabels";
 import type { CustomerEquipmentResponse, CreateCustomerEquipmentRequest } from "../../types/equipment";
 
 interface EquipmentForm {
@@ -25,7 +28,7 @@ interface EquipmentForm {
 }
 
 const emptyForm: EquipmentForm = {
-  brand: 'Samsung',
+  brand: '',
   name: '',
   type: 'Split',
   capacity: '1.5 Ton',
@@ -62,10 +65,10 @@ export default function EquipmentList() {
 
   useEffect(() => { loadEquipment(); }, []);
 
+  const hasUnits = equipment.length > 0;
+
   const filteredEquipment = equipment.filter((eq) =>
-    eq.brand?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    eq.location?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    eq.name?.toLowerCase().includes(searchTerm.toLowerCase()),
+    [eq.brand, eq.location, eq.name, eq.type].join(' ').toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   const openAdd = () => {
@@ -99,32 +102,33 @@ export default function EquipmentList() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-12">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">My Equipment</h1>
-          <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Manage your home's cooling assets</p>
-        </div>
-        <button
-          onClick={openAdd}
-          className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl"
-        >
-          <Plus size={16} /> Add New Equipment
-        </button>
-      </div>
+      <PageHeader title="My AC units" subtitle="The air conditioners we look after for you">
+        {hasUnits && (
+          <button
+            onClick={openAdd}
+            className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-3 min-h-[44px] rounded-lg text-sm font-semibold hover:bg-brand-gold transition-all shadow-xl"
+          >
+            <Plus size={16} /> Add AC unit
+          </button>
+        )}
+      </PageHeader>
 
       {/* Search */}
-      <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-12 max-w-md">
-        <div className="relative">
-          <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" />
-          <input
-            type="text"
-            placeholder="Search by brand or location..."
-            className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
+      {hasUnits && (
+        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-12 max-w-md">
+          <div className="relative">
+            <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
+            <input
+              type="text"
+              placeholder="Search by brand or room..."
+              aria-label="Search AC units by brand or room"
+              className="w-full bg-brand-navy/5 border border-transparent rounded-lg pl-14 pr-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Loading */}
       {loading && (
@@ -137,7 +141,9 @@ export default function EquipmentList() {
       {!loading && (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence mode="popLayout">
-            {filteredEquipment.map((eq) => (
+            {filteredEquipment.map((eq) => {
+              const unit = equipmentLabels(eq);
+              return (
               <motion.div
                 key={eq.equipmentId}
                 layout
@@ -149,63 +155,64 @@ export default function EquipmentList() {
                 <div className="p-8">
                   <div className="flex justify-between items-start mb-8">
                     <div className="w-14 h-14 bg-brand-navy text-white rounded-xl flex items-center justify-center text-2xl font-serif">
-                      {eq.brand?.charAt(0) ?? 'A'}
+                      {unit.brand ? unit.brand.charAt(0) : <AirVent size={26} />}
                     </div>
-                    <span className="bg-brand-navy/5 text-brand-navy/40 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
-                      {eq.type} • {eq.capacity}
+                    <span className="bg-brand-navy/5 text-brand-navy px-3 py-1 rounded-full text-xs font-semibold">
+                      {[unit.typeLabel, eq.capacity].filter(Boolean).join(' • ')}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-serif text-brand-navy mb-1">{eq.brand}</h3>
-                  <p className="text-sm text-brand-navy/40 mb-6">{eq.name}</p>
+                  <h3 className="text-2xl font-serif text-brand-navy mb-1">{unit.title}</h3>
+                  <p className="text-sm text-[#6B7080] mb-6">{unit.name}</p>
 
                   <div className="space-y-4 mb-8">
                     {eq.location && (
-                      <div className="flex items-center gap-3 text-xs text-brand-navy/60">
+                      <div className="flex items-center gap-3 text-sm text-[#6B7080]">
                         <MapPin size={14} className="text-brand-gold" />
                         <span>{eq.location}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-3 text-xs text-brand-navy/60">
+                    <div className="flex items-center gap-3 text-sm text-[#6B7080]">
                       <Calendar size={14} className="text-brand-gold" />
-                      <span>Last Service: {formatDate(eq.lastServiceDate)}</span>
+                      <span>Last service: {formatDate(eq.lastServiceDate)}</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <Link
                       to={`/portal/equipment/${eq.equipmentId}`}
-                      className="text-center py-3 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
+                      className="flex items-center justify-center min-h-[44px] border border-brand-navy/20 rounded-lg text-sm font-semibold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
                     >
-                      View History
+                      View history
                     </Link>
                     <Link
                       to="/book"
-                      className="text-center py-3 bg-brand-navy/5 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-gold transition-all"
+                      className="flex items-center justify-center min-h-[44px] bg-brand-navy/5 rounded-lg text-sm font-semibold text-brand-navy hover:bg-brand-gold transition-all"
                     >
-                      Book Service
+                      Book service
                     </Link>
                   </div>
                 </div>
                 <div className="h-1 bg-brand-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
               </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
+        </div>
+      )}
 
-          {/* Add New Placeholder */}
+      {!loading && !hasUnits && (
+        <div className="text-center px-6 py-12 sm:py-20 bg-white rounded-xl border border-brand-navy/10 border-dashed">
+          <AirVent size={40} className="mx-auto mb-5 text-brand-navy/40" />
+          <h3 className="text-2xl font-serif text-brand-navy mb-3">No AC units yet.</h3>
+          <p className="text-sm text-[#6B7080] mb-8 max-w-xs mx-auto">
+            Add your AC so our technician arrives with the right parts and tools.
+          </p>
           <button
             onClick={openAdd}
-            className="bg-brand-navy/5 border-2 border-dashed border-brand-navy/10 rounded-lg p-8 flex flex-col items-center justify-center text-center group hover:border-brand-gold transition-all"
+            className="inline-flex items-center gap-3 bg-brand-navy text-white px-8 py-3 min-h-[44px] rounded-lg text-sm font-semibold hover:bg-brand-gold transition-all"
           >
-            <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-brand-navy/20 group-hover:text-brand-gold transition-colors mb-4 shadow-sm">
-              <Plus size={32} />
-            </div>
-            <h3 className="text-xl font-serif text-brand-navy/40 group-hover:text-brand-navy transition-colors">
-              Register New Unit
-            </h3>
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/20 mt-2">
-              Personalize your service history
-            </p>
+            <Plus size={16} /> Add AC unit
           </button>
         </div>
       )}
@@ -228,10 +235,11 @@ export default function EquipmentList() {
               className="fixed top-0 right-0 h-full w-full sm:max-w-md bg-white z-[110] shadow-2xl p-6 sm:p-10 overflow-y-auto"
             >
               <div className="flex justify-between items-center mb-8 sm:mb-12">
-                <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy">Register Unit</h2>
+                <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy">Add AC unit</h2>
                 <button
                   onClick={() => setIsModalOpen(false)}
-                  className="text-brand-navy/40 hover:text-brand-navy transition-colors"
+                  aria-label="Close"
+                  className="w-11 h-11 flex items-center justify-center text-[#6B7080] hover:text-brand-navy transition-colors"
                 >
                   <X size={24} />
                 </button>
@@ -239,21 +247,24 @@ export default function EquipmentList() {
 
               <form className="space-y-8" onSubmit={handleSave}>
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Brand</label>
+                  <label className="text-sm font-semibold text-brand-navy">Brand</label>
                   <select
+                    required
+                    aria-label="Brand"
                     value={form.brand}
                     onChange={(e) => setForm((f) => ({ ...f, brand: e.target.value }))}
                     className="w-full bg-brand-navy/5 border border-transparent rounded-lg px-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors appearance-none"
                   >
-                    {['Samsung', 'Daikin', 'LG', 'Mitsubishi', 'Voltas', 'Blue Star', 'Carrier', 'Other'].map((b) => (
+                    <option value="" disabled>Select brand</option>
+                    {['Samsung','Daikin', 'LG', 'Mitsubishi', 'Voltas', 'Blue Star', 'Carrier', 'Other'].map((b) => (
                       <option key={b}>{b}</option>
                     ))}
                   </select>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                    Model Name / Number
+                  <label className="text-sm font-semibold text-brand-navy">
+                    Model name or number
                   </label>
                   <input
                     type="text"
@@ -267,7 +278,7 @@ export default function EquipmentList() {
 
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Type</label>
+                    <label className="text-sm font-semibold text-brand-navy">Type</label>
                     <select
                       value={form.type}
                       onChange={(e) => setForm((f) => ({ ...f, type: e.target.value }))}
@@ -279,7 +290,7 @@ export default function EquipmentList() {
                     </select>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Capacity</label>
+                    <label className="text-sm font-semibold text-brand-navy">Capacity</label>
                     <select
                       value={form.capacity}
                       onChange={(e) => setForm((f) => ({ ...f, capacity: e.target.value }))}
@@ -293,8 +304,8 @@ export default function EquipmentList() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                    Installation Year
+                  <label className="text-sm font-semibold text-brand-navy">
+                    Installation year (optional)
                   </label>
                   <input
                     type="number"
@@ -306,11 +317,13 @@ export default function EquipmentList() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                    Location Label
+                  <label className="text-sm font-semibold text-brand-navy">
+                    Room
                   </label>
                   <input
                     type="text"
+                    required
+                    aria-label="Room"
                     placeholder="e.g. Living Room"
                     value={form.location}
                     onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))}
@@ -324,12 +337,12 @@ export default function EquipmentList() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-60"
+                    className="w-full bg-brand-navy text-white py-4 rounded-lg text-sm font-semibold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-60"
                   >
                     {saving ? (
                       <Loader2 size={16} className="animate-spin" />
                     ) : (
-                      <>Save Equipment <ArrowRight size={16} /></>
+                      <>Save AC unit <ArrowRight size={16} /></>
                     )}
                   </button>
                 </div>
@@ -337,8 +350,8 @@ export default function EquipmentList() {
 
               <div className="mt-12 p-6 bg-brand-gold/10 rounded-xl border border-brand-gold/20 flex gap-4">
                 <Info size={20} className="text-brand-gold shrink-0" />
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60 leading-relaxed">
-                  Registering your equipment allows our technicians to arrive with the correct spare parts and tools for your specific model.
+                <p className="text-sm text-brand-navy leading-relaxed">
+                  Adding your AC allows our technicians to arrive with the correct spare parts and tools for your specific model.
                 </p>
               </div>
             </motion.div>

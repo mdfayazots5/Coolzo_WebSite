@@ -115,6 +115,13 @@ const STEP_LABELS: Record<number, string> = {
   5: "Review & Confirm",
 };
 const TOTAL_STEPS = 5;
+const STEP_SHORT_LABELS: Record<number, string> = {
+  1: "Service",
+  2: "Location",
+  3: "Time",
+  4: "Details",
+  5: "Confirm",
+};
 
 // ─── Category helpers ─────────────────────────────────────────────────────────
 
@@ -169,9 +176,9 @@ function describeBookingError(err: unknown): string {
 // ─── Shared field styles ──────────────────────────────────────────────────────
 
 const inputBase =
-  "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-brand-navy placeholder:text-brand-navy/30 focus:outline-none focus:border-brand-gold focus:bg-white transition-all";
+  "w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-brand-navy placeholder:text-brand-navy/70 focus:outline-none focus:border-brand-gold focus:bg-white transition-all";
 const labelBase =
-  "block text-[11px] font-semibold text-brand-navy/50 uppercase tracking-wide mb-1.5";
+  "block text-xs font-semibold text-brand-navy/80 uppercase tracking-wide mb-1.5";
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 
@@ -399,7 +406,7 @@ export default function BookingWizard() {
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-slate-50 pt-28 lg:pt-20 pb-16">
+    <div className="min-h-screen bg-slate-50 pt-32 lg:pt-24 pb-16">
       <h1 className="sr-only">Book a Service</h1>
       <div className="container mx-auto px-4 sm:px-6 max-w-2xl">
 
@@ -411,13 +418,13 @@ export default function BookingWizard() {
                 <div className="flex items-center justify-between mb-5">
                   <button
                     onClick={() => (step === 1 ? navigate(isLoggedIn ? "/portal" : "/") : prevStep())}
-                    className="flex items-center gap-1.5 text-xs font-semibold text-brand-navy/40 hover:text-brand-navy transition-colors"
+                    className="flex items-center gap-1.5 text-xs font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors"
                   >
                     <ChevronLeft size={14} />
                     {step === 1 ? "Back" : "Back"}
                   </button>
                   <div className="text-right">
-                    <p className="text-[11px] font-semibold text-brand-gold uppercase tracking-widest">
+                    <p className="text-xs font-semibold text-brand-gold uppercase tracking-widest">
                       Step {effectiveStep} of {effectiveTotal}
                     </p>
                     <p className="text-sm font-semibold text-brand-navy mt-0.5">{STEP_LABELS[step]}</p>
@@ -431,14 +438,17 @@ export default function BookingWizard() {
                     transition={{ duration: 0.4, ease: "easeInOut" }}
                   />
                 </div>
-                <div className="flex justify-between mt-2 px-0.5">
-                  {Array.from({ length: effectiveTotal }, (_, i) => i + 1).map((s) => (
-                    <div
+                <ol className="flex justify-between mt-2 gap-1">
+                  {visibleSteps.map((s, i) => (
+                    <li
                       key={s}
-                      className={`w-1.5 h-1.5 rounded-full transition-colors duration-300 ${s <= effectiveStep ? "bg-brand-gold" : "bg-slate-300"}`}
-                    />
+                      aria-current={s === step ? "step" : undefined}
+                      className={`text-xs ${s === step ? "font-bold text-brand-navy" : i < effectiveStep ? "text-brand-navy" : "text-brand-navy/70"}`}
+                    >
+                      {STEP_SHORT_LABELS[s]}
+                    </li>
                   ))}
-                </div>
+                </ol>
               </>
             );
           })()}
@@ -450,7 +460,7 @@ export default function BookingWizard() {
             {lookupsLoading && step === 1 ? (
               <div className="flex flex-col items-center justify-center h-80 gap-4">
                 <Loader2 className="animate-spin text-brand-gold" size={32} />
-                <p className="text-xs font-semibold text-brand-navy/40 uppercase tracking-widest">
+                <p className="text-xs font-semibold text-brand-navy/70 uppercase tracking-widest">
                   Loading services…
                 </p>
               </div>
@@ -510,11 +520,19 @@ export default function BookingWizard() {
             {step > 1 ? (
               <button
                 onClick={prevStep}
-                className="flex items-center gap-1.5 text-sm font-semibold text-brand-navy/40 hover:text-brand-navy transition-colors px-3 py-2 rounded-lg hover:bg-slate-100"
+                className="flex items-center gap-1.5 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors px-3 py-2 rounded-lg hover:bg-slate-100"
               >
                 <ChevronLeft size={14} /> Back
               </button>
-            ) : <span />}
+            ) : null}
+
+            {step === 1 && !isStepValid() ? (
+              <p id="step1-hint" className="text-sm text-brand-navy/80">
+                {!data.serviceTypeId || !data.acTypeId
+                  ? "Choose a service and AC type to continue"
+                  : "Choose a service option to continue"}
+              </p>
+            ) : step === 1 ? <span /> : null}
 
             {step < TOTAL_STEPS ? (
               <button
@@ -523,7 +541,7 @@ export default function BookingWizard() {
                 className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   isStepValid()
                     ? "bg-brand-navy text-white hover:bg-brand-gold hover:text-brand-navy shadow-sm"
-                    : "bg-slate-100 text-slate-300 cursor-not-allowed"
+                    : "bg-slate-200 text-brand-navy/70 cursor-not-allowed"
                 }`}
               >
                 Continue <ArrowRight size={15} />
@@ -535,7 +553,7 @@ export default function BookingWizard() {
                 className={`flex items-center gap-2 px-8 py-3 rounded-xl text-sm font-bold transition-all shadow-sm ${
                   isStepValid() && !isSubmitting
                     ? "bg-brand-gold text-brand-navy hover:bg-brand-navy hover:text-white"
-                    : "bg-slate-100 text-slate-300 cursor-not-allowed"
+                    : "bg-slate-200 text-brand-navy/70 cursor-not-allowed"
                 }`}
               >
                 {isSubmitting ? (
@@ -554,9 +572,9 @@ export default function BookingWizard() {
             { icon: <ShieldCheck size={13} />, label: "Verified Technicians" },
             { icon: <Clock size={13} />,        label: "On-Time Guarantee" },
           ].map(({ icon, label }) => (
-            <div key={label} className="flex items-center gap-1.5 text-brand-navy/40">
+            <div key={label} className="flex items-center gap-1.5 text-brand-navy/70">
               <span className="text-brand-gold">{icon}</span>
-              <span className="text-[11px] font-semibold">{label}</span>
+              <span className="text-xs font-semibold">{label}</span>
             </div>
           ))}
         </div>
@@ -634,7 +652,7 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
     >
       <div>
         <h2 className="text-xl font-bold text-brand-navy">What do you need help with?</h2>
-        <p className="text-sm text-brand-navy/40 mt-1">Select a service category to get started</p>
+        <p className="text-sm text-brand-navy/70 mt-1">Select a service category to get started</p>
       </div>
 
       {/* ── [B-S1] Registered Equipment Quick-Select ──────────────────────── */}
@@ -642,7 +660,7 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
         <div>
           {/* Section divider */}
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-[11px] font-bold text-brand-navy/40 uppercase tracking-wide whitespace-nowrap">
+            <span className="text-xs font-bold text-brand-navy/70 uppercase tracking-wide whitespace-nowrap">
               Your equipment
             </span>
             <div className="h-px bg-slate-200 flex-1" />
@@ -666,7 +684,7 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
                     <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
                       isSelected ? "bg-brand-gold/20" : "bg-slate-100"
                     }`}>
-                      <Wind size={14} className={isSelected ? "text-brand-gold" : "text-brand-navy/40"} />
+                      <Wind size={14} className={isSelected ? "text-brand-gold" : "text-brand-navy/70"} />
                     </div>
                     {isSelected && (
                       <Check size={12} className="text-brand-gold ml-auto shrink-0" strokeWidth={3} />
@@ -675,11 +693,11 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
                   <p className="text-xs font-bold text-brand-navy leading-tight truncate">
                     {eq.brand}
                   </p>
-                  <p className="text-[11px] text-brand-navy/50 mt-0.5 truncate">
+                  <p className="text-xs text-brand-navy/70 mt-0.5 truncate">
                     {eq.type}{eq.capacity ? ` · ${eq.capacity}` : ""}
                   </p>
                   {eq.location && (
-                    <p className="text-[10px] text-brand-navy/30 mt-0.5 truncate">{eq.location}</p>
+                    <p className="text-xs text-brand-navy/70 mt-0.5 truncate">{eq.location}</p>
                   )}
                 </button>
               );
@@ -697,10 +715,10 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
               <div className={`w-7 h-7 rounded-full flex items-center justify-center ${
                 data.selectedEquipmentId === null ? "bg-brand-gold/20" : "bg-slate-100"
               }`}>
-                <Plus size={14} className={data.selectedEquipmentId === null ? "text-brand-gold" : "text-brand-navy/40"} />
+                <Plus size={14} className={data.selectedEquipmentId === null ? "text-brand-gold" : "text-brand-navy/70"} />
               </div>
-              <span className={`text-[11px] font-semibold text-center leading-tight ${
-                data.selectedEquipmentId === null ? "text-brand-navy" : "text-brand-navy/40"
+              <span className={`text-xs font-semibold text-center leading-tight ${
+                data.selectedEquipmentId === null ? "text-brand-navy" : "text-brand-navy/70"
               }`}>
                 New / different unit
               </span>
@@ -713,36 +731,35 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
       )}
 
       {/* ── Service Category Cards ─────────────────────────────────────────── */}
-      <div className="grid grid-cols-3 gap-3">
-        {categories.map((cat) => {
-          const isSelected  = data.serviceTypeId === cat.serviceCategoryId;
-          const hasSelection = data.serviceTypeId !== null;
-          return (
-            <button
-              key={cat.serviceCategoryId}
-              onClick={() => handleCategorySelect(cat)}
-              className={`relative flex flex-col items-center justify-center gap-2 px-2 py-4 rounded-xl border-2 text-center transition-all duration-200 ${
-                isSelected
-                  ? "border-brand-gold bg-brand-gold/5 shadow-sm"
-                  : hasSelection
-                  ? "border-slate-100 bg-white opacity-60 hover:opacity-100 hover:border-brand-gold/40"
-                  : "border-slate-100 bg-white hover:border-brand-gold/40 hover:shadow-sm"
-              }`}
-            >
-              {isSelected && (
-                <span className="absolute top-2 right-2 w-5 h-5 bg-brand-gold rounded-full flex items-center justify-center">
-                  <Check size={11} className="text-white" strokeWidth={3} />
+      <div>
+        <p className={labelBase}>Service <span className="text-red-600">*</span></p>
+        <div className="grid grid-cols-3 gap-3">
+          {categories.map((cat) => {
+            const isSelected  = data.serviceTypeId === cat.serviceCategoryId;
+            return (
+              <button
+                key={cat.serviceCategoryId}
+                onClick={() => handleCategorySelect(cat)}
+                aria-pressed={isSelected}
+                className={`relative flex flex-col items-center justify-center gap-2 px-2 py-4 rounded-xl border text-center transition-all duration-200 ${
+                  isSelected
+                    ? "bg-brand-navy text-white border-brand-navy shadow-sm"
+                    : "bg-white text-brand-navy border-brand-navy/30 hover:border-brand-navy"
+                }`}
+              >
+                {isSelected && (
+                  <span className="absolute top-2 right-2 w-5 h-5 bg-brand-gold rounded-full flex items-center justify-center">
+                    <Check size={11} className="text-brand-navy" strokeWidth={3} />
+                  </span>
+                )}
+                <span className={isSelected ? "text-brand-gold" : "text-brand-navy"}>
+                  {getCategoryIcon(cat.categoryName)}
                 </span>
-              )}
-              <span className={isSelected ? "text-brand-gold" : "text-brand-navy/50"}>
-                {getCategoryIcon(cat.categoryName)}
-              </span>
-              <span className={`text-xs font-semibold leading-tight ${isSelected ? "text-brand-navy" : "text-brand-navy/60"}`}>
-                {cat.categoryName}
-              </span>
-            </button>
-          );
-        })}
+                <span className="text-xs font-semibold leading-tight">{cat.categoryName}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* ── "Other" free-text ─────────────────────────────────────────────── */}
@@ -764,7 +781,7 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
               value={data.otherNote}
               onChange={(e) => onUpdate({ otherNote: e.target.value })}
             />
-            <p className="mt-1 text-right text-[11px] text-brand-navy/30">
+            <p className="mt-1 text-right text-xs text-brand-navy/70">
               {data.otherNote.length} / 100
             </p>
           </motion.div>
@@ -829,7 +846,7 @@ function Step1({ data, categories, servicesByCategory, acTypes, isLoggedIn, myEq
                 className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all ${
                   isSelected
                     ? "bg-brand-navy text-white border-brand-navy shadow-sm"
-                    : "bg-white text-brand-navy border-brand-navy/20 hover:border-brand-navy"
+                    : "bg-white text-brand-navy border-brand-navy/30 hover:border-brand-navy"
                 }`}
               >
                 {isSelected && <Check size={10} className="inline mr-1 -mt-0.5" strokeWidth={3} />}
@@ -1029,7 +1046,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
     >
       <div>
         <h2 className="text-xl font-bold text-brand-navy">Where should we arrive?</h2>
-        <p className="text-sm text-brand-navy/40 mt-1">
+        <p className="text-sm text-brand-navy/70 mt-1">
           {showAddressCards ? "Select a saved address or enter a new one" : "Enter your service address below"}
         </p>
       </div>
@@ -1038,7 +1055,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
       {showAddressCards && (
         <div>
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-[11px] font-bold text-brand-navy/40 uppercase tracking-wide whitespace-nowrap">
+            <span className="text-xs font-bold text-brand-navy/70 uppercase tracking-wide whitespace-nowrap">
               Your saved addresses
             </span>
             <div className="h-px bg-slate-200 flex-1" />
@@ -1058,7 +1075,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                   }`}
                 >
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
-                    isSelected ? "bg-brand-gold/20 text-brand-gold" : "bg-slate-100 text-brand-navy/40"
+                    isSelected ? "bg-brand-gold/20 text-brand-gold" : "bg-slate-100 text-brand-navy/70"
                   }`}>
                     {addrIcon(addr.addressLabel)}
                   </div>
@@ -1068,25 +1085,25 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                         {addr.addressLabel}
                       </span>
                       {addr.isDefault && (
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 bg-brand-gold/10 text-brand-gold rounded-md">
+                        <span className="text-xs font-bold px-1.5 py-0.5 bg-brand-gold/10 text-brand-gold rounded-md">
                           Default
                         </span>
                       )}
                     </div>
                     <p className="text-xs text-brand-navy/60 mt-0.5 truncate">{addr.addressLine1}</p>
-                    <p className="text-[11px] text-brand-navy/40 mt-0.5">{addr.cityName} · {addr.pincode}</p>
+                    <p className="text-xs text-brand-navy/70 mt-0.5">{addr.cityName} · {addr.pincode}</p>
                     {isSelected && isValidating && (
-                      <p className="text-[11px] text-brand-gold flex items-center gap-1 mt-1">
+                      <p className="text-xs text-brand-gold flex items-center gap-1 mt-1">
                         <Loader2 size={10} className="animate-spin" /> Verifying coverage…
                       </p>
                     )}
                     {isSelected && pinStatus === "valid" && data.zoneName && (
-                      <p className="text-[11px] text-green-600 font-semibold flex items-center gap-1 mt-1">
+                      <p className="text-xs text-green-600 font-semibold flex items-center gap-1 mt-1">
                         <Check size={10} strokeWidth={3} /> Zone: {data.zoneName}
                       </p>
                     )}
                     {isSelected && pinStatus === "invalid" && (
-                      <p className="text-[11px] text-red-500 font-semibold flex items-center gap-1 mt-1">
+                      <p className="text-xs text-red-500 font-semibold flex items-center gap-1 mt-1">
                         <AlertCircle size={10} /> Area not serviceable
                       </p>
                     )}
@@ -1107,7 +1124,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
           ) : (
             <button
               onClick={() => { if (data.selectedAddressId) setShowManualForm(false); }}
-              className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy/40 hover:text-brand-navy"
+              className="mt-3 flex items-center gap-1.5 text-xs font-semibold text-brand-navy/70 hover:text-brand-navy"
             >
               <ChevronRight size={13} /> Use a saved address
             </button>
@@ -1154,7 +1171,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                       {locationStatus === "geocoding" && "Reading your address…"}
                       {(locationStatus === "idle" || locationStatus === "error") && "Use my current location"}
                     </p>
-                    <p className="text-[11px] text-brand-navy/40 mt-0.5">
+                    <p className="text-xs text-brand-navy/70 mt-0.5">
                       {locationStatus === "locating"  && "Please allow location access if prompted"}
                       {locationStatus === "geocoding" && "Almost there…"}
                       {(locationStatus === "idle" || locationStatus === "error") && "Tap to auto-fill your address"}
@@ -1173,7 +1190,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                 {/* Divider */}
                 <div className="flex items-center gap-3 mt-4">
                   <div className="h-px bg-slate-200 flex-1" />
-                  <span className="text-[11px] font-semibold text-brand-navy/30 uppercase tracking-wide">
+                  <span className="text-xs font-semibold text-brand-navy/70 uppercase tracking-wide">
                     or enter manually
                   </span>
                   <div className="h-px bg-slate-200 flex-1" />
@@ -1191,7 +1208,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                 <button
                   type="button"
                   onClick={() => { setLocationStatus("idle"); autoFillDone.current = false; }}
-                  className="text-[11px] font-semibold text-brand-navy/40 hover:text-brand-navy"
+                  className="text-xs font-semibold text-brand-navy/70 hover:text-brand-navy"
                 >
                   Change
                 </button>
@@ -1218,7 +1235,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
             <div>
               <label htmlFor="bw-address2" className={labelBase}>
                 Flat / House No., Area{" "}
-                <span className="normal-case tracking-normal font-normal text-brand-navy/30">(optional)</span>
+                <span className="normal-case tracking-normal font-normal text-brand-navy/70">(optional)</span>
               </label>
               <input
                 id="bw-address2"
@@ -1395,7 +1412,7 @@ function Step3({ data, onUpdate }: Step3Props) {
     >
       <div>
         <h2 className="text-xl font-bold text-brand-navy">Pick your appointment.</h2>
-        <p className="text-sm text-brand-navy/40 mt-1">Select a date and preferred time window</p>
+        <p className="text-sm text-brand-navy/70 mt-1">Select a date and preferred time window</p>
       </div>
 
       {/* Collapsed date pill — expands on click */}
@@ -1415,15 +1432,15 @@ function Step3({ data, onUpdate }: Step3Props) {
                 <p className="text-sm font-bold text-brand-navy">
                   {selectedDay.day}, {selectedDay.date} {selectedDay.month}
                 </p>
-                <p className="text-[11px] text-brand-navy/40 mt-0.5">Tap to change date</p>
+                <p className="text-xs text-brand-navy/70 mt-0.5">Tap to change date</p>
               </div>
             ) : (
-              <p className="text-sm font-semibold text-brand-navy/40">Select a date</p>
+              <p className="text-sm font-semibold text-brand-navy/70">Select a date</p>
             )}
           </div>
           <ChevronDown
             size={16}
-            className={`text-brand-navy/40 transition-transform duration-200 ${calendarExpanded ? "rotate-180" : ""}`}
+            className={`text-brand-navy/70 transition-transform duration-200 ${calendarExpanded ? "rotate-180" : ""}`}
           />
         </button>
 
@@ -1440,7 +1457,7 @@ function Step3({ data, onUpdate }: Step3Props) {
               <div className="pt-3">
                 <div className="grid grid-cols-7 gap-1.5">
                   {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-                    <div key={d} className="text-center text-[10px] font-bold text-brand-navy/30 uppercase pb-1">
+                    <div key={d} className="text-center text-xs font-bold text-brand-navy/70 uppercase pb-1">
                       {d}
                     </div>
                   ))}
@@ -1465,9 +1482,9 @@ function Step3({ data, onUpdate }: Step3Props) {
                             : "hover:bg-brand-gold/10 text-brand-navy"
                         }`}
                       >
-                        <span className={`text-[10px] font-bold uppercase ${isSelected ? "text-white/60" : "text-brand-navy/40"}`}>{day.day}</span>
+                        <span className={`text-xs font-bold uppercase ${isSelected ? "text-white/80" : "text-brand-navy/70"}`}>{day.day}</span>
                         <span className={`text-base font-bold leading-tight ${isSelected ? "text-white" : "text-brand-navy"}`}>{day.date}</span>
-                        <span className={`text-[9px] font-semibold ${isSelected ? "text-white/60" : "text-brand-navy/30"}`}>{day.month}</span>
+                        <span className={`text-xs font-semibold ${isSelected ? "text-white/80" : "text-brand-navy/70"}`}>{day.month}</span>
                       </button>
                     );
                   })}
@@ -1486,7 +1503,7 @@ function Step3({ data, onUpdate }: Step3Props) {
             {slotsLoading ? (
               <div className="flex items-center gap-3 py-4">
                 <Loader2 className="animate-spin text-brand-gold" size={18} />
-                <span className="text-sm text-brand-navy/40">Checking availability…</span>
+                <span className="text-sm text-brand-navy/70">Checking availability…</span>
               </div>
             ) : (
               <div className="grid grid-cols-3 gap-3">
@@ -1509,10 +1526,10 @@ function Step3({ data, onUpdate }: Step3Props) {
                       }`}
                     >
                       <p className={`text-sm font-bold ${isSelected ? "text-white" : "text-brand-navy"}`}>{win.label}</p>
-                      <p className={`text-[11px] mt-0.5 ${isSelected ? "text-white/60" : "text-brand-navy/40"}`}>{win.range}</p>
+                      <p className={`text-xs mt-0.5 ${isSelected ? "text-white/80" : "text-brand-navy/70"}`}>{win.range}</p>
                       {isFull && (
                         <div className="mt-2">
-                          <span className="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-md">Full</span>
+                          <span className="text-xs font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-md">Full</span>
                         </div>
                       )}
                     </button>
@@ -1553,7 +1570,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
     >
       <div>
         <h2 className="text-xl font-bold text-brand-navy">Your details.</h2>
-        <p className="text-sm text-brand-navy/40 mt-1">
+        <p className="text-sm text-brand-navy/70 mt-1">
           {isLoggedIn
             ? "Confirm your contact and add any access notes"
             : "We'll use these details to confirm your booking"}
@@ -1568,13 +1585,13 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-brand-navy">Booking for: {data.guestName}</p>
-            <p className="text-xs text-brand-navy/50 mt-0.5 font-mono">
+            <p className="text-xs text-brand-navy/70 mt-0.5 font-mono">
               +91 {myMobile ? maskMobile(myMobile) : "••••••••••"}
             </p>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             <ShieldCheck size={13} className="text-brand-gold" />
-            <span className="text-[11px] font-semibold text-brand-gold">Verified</span>
+            <span className="text-xs font-semibold text-brand-gold">Verified</span>
           </div>
         </div>
       ) : (
@@ -1586,7 +1603,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
               Full Name <span className="text-red-400">*</span>
             </label>
             <div className="relative">
-              <User size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/30 pointer-events-none" aria-hidden="true" />
+              <User size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/70 pointer-events-none" aria-hidden="true" />
               <input
                 id="bw-guest-name"
                 type="text"
@@ -1607,7 +1624,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
                 +91
               </div>
               <div className="relative flex-1">
-                <Phone size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/30 pointer-events-none" aria-hidden="true" />
+                <Phone size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/70 pointer-events-none" aria-hidden="true" />
                 <input
                   id="bw-guest-mobile"
                   type="tel"
@@ -1637,7 +1654,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
       <div>
         <label htmlFor="bw-special-instructions" className={labelBase}>
           Special Instructions{" "}
-          <span className="normal-case tracking-normal font-normal text-brand-navy/30">(optional)</span>
+          <span className="normal-case tracking-normal font-normal text-brand-navy/70">(optional)</span>
         </label>
         <textarea
           id="bw-special-instructions"
@@ -1648,7 +1665,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
           value={data.specialInstructions}
           onChange={(e) => onUpdate({ specialInstructions: e.target.value })}
         />
-        <p className="mt-1 text-right text-[11px] text-brand-navy/30">
+        <p className="mt-1 text-right text-xs text-brand-navy/70">
           {data.specialInstructions.length} / 250
         </p>
       </div>
@@ -1701,7 +1718,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
     >
       <div>
         <h2 className="text-xl font-bold text-brand-navy">Review your booking.</h2>
-        <p className="text-sm text-brand-navy/40 mt-1">Check the details — you can edit any section.</p>
+        <p className="text-sm text-brand-navy/70 mt-1">Check the details — you can edit any section.</p>
       </div>
 
       {/* Card 1 — Service */}
@@ -1713,9 +1730,9 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           <div>
             <p className="text-sm font-semibold text-brand-navy">{data.serviceTypeName || "—"}</p>
             {data.serviceSubTypeName && (
-              <p className="text-xs text-brand-navy/50 mt-0.5">{data.serviceSubTypeName}</p>
+              <p className="text-xs text-brand-navy/70 mt-0.5">{data.serviceSubTypeName}</p>
             )}
-            <p className="text-xs text-brand-navy/40 mt-0.5">
+            <p className="text-xs text-brand-navy/70 mt-0.5">
               {[
                 data.acTypeName,
                 data.selectedEquipmentName ? `Equipment: ${data.selectedEquipmentName}` : null,
@@ -1731,8 +1748,8 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           <MapPin size={14} className="text-brand-gold shrink-0 mt-0.5" />
           <div>
             <p className="text-sm text-brand-navy">{data.addressLine1 || "—"}</p>
-            {data.addressLine2 && <p className="text-xs text-brand-navy/50">{data.addressLine2}</p>}
-            <p className="text-xs text-brand-navy/50 mt-0.5">
+            {data.addressLine2 && <p className="text-xs text-brand-navy/70">{data.addressLine2}</p>}
+            <p className="text-xs text-brand-navy/70 mt-0.5">
               {[data.cityName, data.pincode, data.zoneName].filter(Boolean).join(" · ")}
             </p>
           </div>
@@ -1745,11 +1762,11 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           <Calendar size={14} className="text-brand-gold shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-semibold text-brand-navy">{formattedDate}</p>
-            <p className="text-xs text-brand-navy/50 mt-0.5">
+            <p className="text-xs text-brand-navy/70 mt-0.5">
               {data.slotWindow ? windowLabels[data.slotWindow] ?? data.slotWindow : "—"}
             </p>
             {data.isEmergency && (
-              <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-amber-50 text-amber-600 text-[10px] font-bold rounded-md">
+              <span className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-amber-50 text-amber-600 text-xs font-bold rounded-md">
                 <Flame size={10} /> Emergency
               </span>
             )}
@@ -1763,7 +1780,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           <User size={14} className="text-brand-gold shrink-0" />
           <div>
             <p className="text-sm font-semibold text-brand-navy">{data.guestName || "—"}</p>
-            <p className="text-xs text-brand-navy/50 mt-0.5 font-mono">
+            <p className="text-xs text-brand-navy/70 mt-0.5 font-mono">
               +91 {isLoggedIn
                 ? (myMobile ? maskMobile(myMobile) : "••••••••••")
                 : (data.guestMobile ? maskMobile(data.guestMobile) : "••••••••••")}
@@ -1771,7 +1788,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
             {isLoggedIn && (
               <span className="inline-flex items-center gap-1 mt-1">
                 <ShieldCheck size={11} className="text-brand-gold" />
-                <span className="text-[11px] font-semibold text-brand-gold">Verified</span>
+                <span className="text-xs font-semibold text-brand-gold">Verified</span>
               </span>
             )}
           </div>
@@ -1783,7 +1800,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
         <div>
           <label htmlFor="s5-special-instructions" className={labelBase}>
             Special Instructions{" "}
-            <span className="normal-case tracking-normal font-normal text-brand-navy/30">(optional)</span>
+            <span className="normal-case tracking-normal font-normal text-brand-navy/70">(optional)</span>
           </label>
           <textarea
             id="s5-special-instructions"
@@ -1794,7 +1811,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
             value={data.specialInstructions}
             onChange={(e) => onUpdate({ specialInstructions: e.target.value })}
           />
-          <p className="mt-1 text-right text-[11px] text-brand-navy/30">
+          <p className="mt-1 text-right text-xs text-brand-navy/70">
             {data.specialInstructions.length} / 250
           </p>
         </div>
@@ -1802,16 +1819,16 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
 
       {/* Pricing block */}
       <div className="bg-brand-navy rounded-xl p-5 space-y-2.5">
-        <p className="text-[11px] font-semibold text-white/40 uppercase tracking-wide">Estimated Charges</p>
+        <p className="text-xs font-semibold text-white/75 uppercase tracking-wide">Estimated Charges</p>
         {hasPrice ? (
           <div className="flex justify-between text-sm">
-            <span className="text-white/60">
+            <span className="text-white/80">
               {data.serviceSubTypeName || data.serviceTypeName}
             </span>
             <span className="text-white font-semibold">₹{subtotal.toLocaleString()}</span>
           </div>
         ) : (
-          <p className="text-sm text-white/60 leading-relaxed">
+          <p className="text-sm text-white/80 leading-relaxed">
             Estimated service charge: confirmed after technician inspection.
           </p>
         )}
@@ -1825,13 +1842,13 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
             )}
             {hasPrice && (
               <div className="pt-3 mt-1 border-t border-white/10 flex justify-between items-center">
-                <span className="text-xs font-semibold text-white/40 uppercase tracking-wide">Estimated Total</span>
+                <span className="text-xs font-semibold text-white/75 uppercase tracking-wide">Estimated Total</span>
                 <span className="text-2xl font-bold text-brand-gold">₹{total.toLocaleString()}</span>
               </div>
             )}
           </>
         )}
-        <p className="text-[11px] text-white/30 pt-1">
+        <p className="text-xs text-white/75 pt-1">
           Applicable GST will be added to your final invoice. No surprise charges.
         </p>
       </div>
@@ -1844,7 +1861,7 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           onChange={(e) => onUpdate({ termsAccepted: e.target.checked })}
           className="mt-0.5 w-4 h-4 accent-brand-gold shrink-0 cursor-pointer"
         />
-        <span className="text-xs text-brand-navy/50 leading-relaxed group-hover:text-brand-navy/70 transition-colors">
+        <span className="text-xs text-brand-navy/70 leading-relaxed group-hover:text-brand-navy/70 transition-colors">
           I agree to Coolzo's{" "}
           <Link to="/terms" className="text-brand-gold font-semibold hover:underline">Terms of Service</Link>{" "}
           and{" "}
@@ -1868,9 +1885,9 @@ function Step5({ data, isLoggedIn, myMobile, onUpdate, onEdit, isSubmitting, sub
           { icon: <CheckCircle2 size={13} />, label: "SSL secured" },
           { icon: <Star size={13} />, label: "Digital report after every visit" },
         ].map(({ icon, label }) => (
-          <div key={label} className="flex items-center gap-1.5 text-brand-navy/40">
+          <div key={label} className="flex items-center gap-1.5 text-brand-navy/70">
             <span className="text-brand-gold shrink-0">{icon}</span>
-            <span className="text-[11px] font-semibold whitespace-nowrap">{label}</span>
+            <span className="text-xs font-semibold whitespace-nowrap">{label}</span>
           </div>
         ))}
       </div>
@@ -1890,7 +1907,7 @@ function SummaryCard({
   return (
     <div className="bg-slate-50 border border-slate-100 rounded-xl p-4">
       <div className="flex items-center justify-between mb-2.5">
-        <p className="text-[11px] font-semibold text-brand-navy/40 uppercase tracking-wide">{label}</p>
+        <p className="text-xs font-semibold text-brand-navy/70 uppercase tracking-wide">{label}</p>
         {onEdit && (
           <button onClick={onEdit} className="text-xs font-semibold text-brand-gold hover:underline">
             Edit

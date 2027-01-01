@@ -1,6 +1,7 @@
 import React, { useState, FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { User, Phone, ArrowRight, ShieldCheck, AlertCircle, CheckCircle2 } from "lucide-react";
+import { User, Phone, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
+import AccountLinks from "../components/AccountLinks";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 
@@ -90,12 +91,12 @@ export default function Register() {
         className="w-full max-w-lg relative z-10"
       >
         {/* Logo */}
-        <div className="text-center mb-12">
-          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-4 block">
+        <div className="text-center mb-8">
+          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-2 block">
             Coolzo
           </Link>
-          <p className="text-white/40 text-[10px] uppercase tracking-[0.4em] font-bold">
-            The Gold Standard of Climate
+          <p className="text-white/75 text-sm">
+            Modern AC service solutions
           </p>
         </div>
 
@@ -111,7 +112,7 @@ export default function Register() {
             </div>
             <div className={`flex-grow h-px transition-all ${step === "otp" ? "bg-brand-gold" : "bg-brand-navy/10"}`} />
             <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
-              step === "otp" ? "bg-brand-navy text-white" : "bg-brand-navy/10 text-brand-navy/30"
+              step === "otp" ? "bg-brand-navy text-white" : "bg-brand-navy/10 text-brand-navy/70"
             }`}>
               2
             </div>
@@ -128,9 +129,9 @@ export default function Register() {
                 exit={{ opacity: 0, x: 16 }}
               >
                 <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy mb-2">
-                  Create Account.
+                  Create account
                 </h1>
-                <p className="text-brand-navy/40 text-xs mb-10">
+                <p className="text-brand-navy/70 text-base mb-8">
                   Fill in your details — we'll send a verification code to your mobile.
                 </p>
 
@@ -144,11 +145,11 @@ export default function Register() {
                 <form className="space-y-6" onSubmit={handleCreateAccount}>
                   {/* Full Name */}
                   <div className="space-y-2">
-                    <label htmlFor="reg-name" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="reg-name" className="block text-sm font-semibold text-brand-navy">
                       Full Name
                     </label>
                     <div className="relative">
-                      <User size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" aria-hidden="true" />
+                      <User size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/70" aria-hidden="true" />
                       <input
                         id="reg-name"
                         required
@@ -157,18 +158,18 @@ export default function Register() {
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                         placeholder="John Doe"
-                        className="w-full bg-brand-navy/5 border border-brand-navy/5 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
+                        className="w-full bg-white border border-brand-navy/30 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Mobile */}
                   <div className="space-y-2">
-                    <label htmlFor="reg-mobile" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="reg-mobile" className="block text-sm font-semibold text-brand-navy">
                       Mobile Number
                     </label>
                     <div className="relative">
-                      <Phone size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" aria-hidden="true" />
+                      <Phone size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/70" aria-hidden="true" />
                       <input
                         id="reg-mobile"
                         required
@@ -177,31 +178,31 @@ export default function Register() {
                         value={formData.mobile}
                         onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
                         placeholder="+91 98765 43210"
-                        className="w-full bg-brand-navy/5 border border-brand-navy/5 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
+                        className="w-full bg-white border border-brand-navy/30 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                       />
                     </div>
-                    <p className="text-[9px] text-brand-navy/30 uppercase tracking-widest font-bold pl-1">
+                    <p className="text-sm text-brand-navy/70">
                       A one-time code will be sent to this number.
                     </p>
                   </div>
 
                   {/* Terms */}
-                  <label className="flex items-start gap-3 cursor-pointer group">
+                  <label className="flex items-start gap-3 cursor-pointer py-2 min-h-[44px]">
                     <input
                       type="checkbox"
                       required
                       checked={termsAccepted}
                       onChange={(e) => setTermsAccepted(e.target.checked)}
-                      className="mt-1 accent-brand-gold"
+                      className="mt-0.5 w-5 h-5 shrink-0 accent-brand-gold"
                     />
-                    <span className="text-[9px] text-brand-navy/40 uppercase tracking-widest leading-relaxed group-hover:text-brand-navy transition-colors">
+                    <span className="text-sm text-brand-navy leading-relaxed">
                       I accept the{" "}
-                      <Link to="/terms" className="text-brand-gold underline">
+                      <Link to="/terms" className="text-brand-gold-deep underline">
                         Terms of Service
                       </Link>{" "}
                       and{" "}
-                      <Link to="/privacy" className="text-brand-gold underline">
-                        Privacy Protocol
+                      <Link to="/privacy" className="text-brand-gold-deep underline">
+                        Privacy Policy
                       </Link>
                       .
                     </span>
@@ -230,10 +231,10 @@ export default function Register() {
                 <div className="flex items-center gap-3 mb-2">
                   <CheckCircle2 size={24} className="text-green-500 shrink-0" />
                   <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy">
-                    Verify Number.
+                    Verify number
                   </h2>
                 </div>
-                <p className="text-brand-navy/40 text-xs mb-10">
+                <p className="text-brand-navy/70 text-base mb-8">
                   A 6-digit code was sent to{" "}
                   <span className="font-bold text-brand-navy">{formData.mobile}</span>.
                   {" "}Enter it below to complete sign-up.
@@ -248,7 +249,7 @@ export default function Register() {
 
                 <form className="space-y-6" onSubmit={handleVerifyOtp}>
                   <div className="space-y-2">
-                    <label htmlFor="reg-otp" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="reg-otp" className="block text-sm font-semibold text-brand-navy">
                       Enter 6-Digit OTP
                     </label>
                     <input
@@ -264,7 +265,7 @@ export default function Register() {
                         setError(null);
                       }}
                       placeholder="000000"
-                      className="w-full bg-brand-navy/5 border border-brand-navy/5 rounded-lg px-6 py-5 text-brand-navy text-center text-3xl font-serif tracking-[0.6em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
+                      className="w-full bg-white border border-brand-navy/30 rounded-lg px-6 py-5 text-brand-navy text-center text-3xl font-serif tracking-[0.6em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                     />
                   </div>
 
@@ -280,7 +281,7 @@ export default function Register() {
                   <button
                     type="button"
                     onClick={() => { setStep("form"); setOtp(""); setError(null); }}
-                    className="w-full py-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy/30 hover:text-brand-navy transition-colors"
+                    className="w-full py-3 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors"
                   >
                     ← Change details
                   </button>
@@ -291,22 +292,16 @@ export default function Register() {
 
           {/* Footer link */}
           {step === "form" && (
-            <p className="text-center text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mt-10">
+            <p className="text-center text-sm text-brand-navy/70 mt-8">
               Already have an account?{" "}
-              <Link to="/login" className="text-brand-gold hover:text-brand-navy transition-colors">
+              <Link to="/login" className="font-semibold text-brand-gold-deep underline underline-offset-4 hover:text-brand-navy">
                 Sign in
               </Link>
             </p>
           )}
         </div>
 
-        {/* Trust Footer */}
-        <div className="mt-12 text-center">
-          <div className="flex items-center justify-center gap-2 text-white/30 text-[9px] uppercase tracking-widest font-bold">
-            <ShieldCheck size={14} />
-            Secure Authentication Protocol Active
-          </div>
-        </div>
+        <AccountLinks />
       </motion.div>
     </div>
   );

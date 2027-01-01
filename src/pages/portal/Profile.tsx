@@ -16,6 +16,7 @@ import {
 import { useAuth } from "../../contexts/AuthContext";
 import { ProfileService } from "../../services/profileService";
 import type { CustomerProfileResponse } from "../../types/auth";
+import PageHeader from "./PageHeader";
 
 export default function Profile() {
   const { logout } = useAuth();
@@ -95,15 +96,12 @@ export default function Profile() {
   )}&background=1B2A4A&color=C9A84C`;
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-7xl mx-auto">
 
       {/* ── Page title ───────────────────────────────────────────────────────── */}
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl font-bold text-brand-navy">My Profile</h1>
-        <p className="text-sm text-brand-navy/40 mt-1">
-          Manage your account details
-        </p>
-      </div>
+      <PageHeader title="My Profile" subtitle="Manage your account details" />
+
+      <div className="max-w-4xl">
 
       {/* ── Toast ────────────────────────────────────────────────────────────── */}
       <AnimatePresence>
@@ -136,20 +134,20 @@ export default function Profile() {
           <h3 className="font-bold text-white text-sm leading-snug">
             {formData.displayName || "—"}
           </h3>
-          <p className="text-[11px] text-white/40 mt-1 truncate max-w-full px-2">
+          <p className="text-xs text-white/70 mt-1 truncate max-w-full px-2">
             {formData.email}
           </p>
           <div className="flex items-center gap-3 mt-3">
             <div className="flex items-center gap-1.5">
               <ShieldCheck size={12} className="text-brand-gold" />
-              <span className="text-[10px] font-semibold text-brand-gold tracking-wide">
+              <span className="text-xs font-semibold text-brand-gold">
                 Verified Account
               </span>
             </div>
             <span className="text-white/20 text-xs">·</span>
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
-              <span className="text-[10px] font-semibold text-green-400 tracking-wide">Active</span>
+              <span className="text-xs font-semibold text-green-400">Active</span>
             </div>
           </div>
         </div>
@@ -158,7 +156,7 @@ export default function Profile() {
         <div className="px-6 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-sm font-semibold text-brand-navy">Personal Information</h2>
-            <p className="text-xs text-brand-navy/40 mt-0.5">
+            <p className="text-sm text-[#6B7080] mt-0.5">
               Your name and contact details used for bookings and service coordination
             </p>
           </div>
@@ -166,7 +164,7 @@ export default function Profile() {
             <button
               type="button"
               onClick={() => { setSaveError(""); setIsEditing(true); }}
-              className="text-xs font-semibold text-brand-navy/50 hover:text-brand-navy transition-colors px-3 py-1.5 rounded-lg hover:bg-slate-50 shrink-0"
+              className="min-h-[44px] px-5 text-sm font-semibold text-brand-navy border border-brand-navy/30 rounded-lg hover:bg-brand-navy hover:text-white transition-colors shrink-0"
             >
               Edit
             </button>
@@ -179,8 +177,8 @@ export default function Profile() {
 
             {/* Full Name — only editable field */}
             <div className="space-y-1.5">
-              <label htmlFor="profile-name" className="text-[11px] font-semibold text-brand-navy/50 uppercase tracking-wide">
-                Full Name
+              <label htmlFor="profile-name" className="text-sm font-semibold text-brand-navy">
+                Full name
               </label>
               <div className="relative">
                 <User
@@ -202,8 +200,8 @@ export default function Profile() {
 
             {/* Email — editable */}
             <div className="space-y-1.5">
-              <label htmlFor="profile-email" className="text-[11px] font-semibold text-brand-navy/50 uppercase tracking-wide">
-                Email Address
+              <label htmlFor="profile-email" className="text-sm font-semibold text-brand-navy">
+                Email address
               </label>
               <div className="relative">
                 <Mail
@@ -225,8 +223,8 @@ export default function Profile() {
 
             {/* Mobile — read-only (OTP login anchor + technician coordination) */}
             <div className="space-y-1.5">
-              <label htmlFor="profile-mobile" className="text-[11px] font-semibold text-brand-navy/50 uppercase tracking-wide">
-                Mobile Number
+              <label htmlFor="profile-mobile" className="text-sm font-semibold text-brand-navy">
+                Mobile number
               </label>
               <div className="relative">
                 <Phone
@@ -239,13 +237,13 @@ export default function Profile() {
                   type="tel"
                   value={formData.mobile}
                   disabled
-                  className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2.5 text-sm text-brand-navy/50 cursor-default"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg pl-9 pr-4 py-2.5 text-sm text-[#6B7080] cursor-default"
                 />
               </div>
-              <p className="text-[10px] text-brand-navy/30 pl-0.5">
-                To update, raise a{" "}
-                <Link to="/portal/support" className="text-brand-gold hover:underline">
-                  support ticket
+              <p className="text-sm text-[#6B7080]">
+                To change your mobile number,{" "}
+                <Link to="/portal/support" className="inline-block py-3 font-semibold text-brand-gold-deep underline">
+                  raise a support ticket
                 </Link>
               </p>
             </div>
@@ -263,14 +261,14 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-4 py-2 text-sm font-medium text-brand-navy/50 hover:text-brand-navy transition-colors rounded-lg hover:bg-slate-50"
+                className="px-4 min-h-[44px] text-sm font-medium text-brand-navy hover:text-brand-navy transition-colors rounded-lg hover:bg-slate-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || !formData.displayName.trim() || !formData.email.trim()}
-                className="px-5 py-2 bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-gold hover:text-brand-navy transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-5 min-h-[44px] bg-brand-navy text-white text-sm font-semibold rounded-lg hover:bg-brand-gold hover:text-brand-navy transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isSubmitting && <Loader2 size={13} className="animate-spin" />}
                 Save Changes
@@ -283,8 +281,8 @@ export default function Profile() {
 
       {/* ── Account Settings ──────────────────────────────────────────────────── */}
       <div className="mt-6 sm:mt-8">
-        <h2 className="text-[11px] font-semibold text-brand-navy/40 uppercase tracking-widest mb-4">
-          Account Settings
+        <h2 className="text-base font-semibold text-brand-navy mb-4">
+          Account settings
         </h2>
         <div className="grid sm:grid-cols-2 gap-4">
 
@@ -297,7 +295,7 @@ export default function Profile() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-brand-navy text-sm leading-tight">My Addresses</p>
-              <p className="text-[11px] text-brand-navy/40 mt-0.5">Manage your service locations</p>
+              <p className="text-xs text-[#6B7080] mt-0.5">Manage your service locations</p>
             </div>
             <ChevronRight
               size={14}
@@ -314,7 +312,7 @@ export default function Profile() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-brand-navy text-sm leading-tight">Support Tickets</p>
-              <p className="text-[11px] text-brand-navy/40 mt-0.5">View issues and raise new requests</p>
+              <p className="text-xs text-[#6B7080] mt-0.5">View issues and raise new requests</p>
             </div>
             <ChevronRight
               size={14}
@@ -327,7 +325,7 @@ export default function Profile() {
 
       {/* ── Sign Out ──────────────────────────────────────────────────────────── */}
       <div className="mt-6 sm:mt-8">
-        <h2 className="text-[11px] font-semibold text-brand-navy/40 uppercase tracking-widest mb-4">
+        <h2 className="text-base font-semibold text-brand-navy mb-4">
           Session
         </h2>
         <button
@@ -342,7 +340,7 @@ export default function Profile() {
             <p className="font-semibold text-brand-navy text-sm leading-tight group-hover:text-red-600 transition-colors">
               Sign Out
             </p>
-            <p className="text-[11px] text-brand-navy/40 mt-0.5">
+            <p className="text-xs text-[#6B7080] mt-0.5">
               End your current session securely
             </p>
           </div>
@@ -351,6 +349,7 @@ export default function Profile() {
             className="text-brand-navy/20 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0"
           />
         </button>
+      </div>
       </div>
 
     </div>

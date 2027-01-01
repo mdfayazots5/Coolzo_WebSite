@@ -1,46 +1,62 @@
 import { motion } from "motion/react";
 import { ShieldCheck, Clock, Gem, UserCheck, Smartphone, Check, X, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import PageHeader from "../components/PageHeader";
+
+const comparison = [
+  { feature: "Technician Training", market: "General Experience", coolzo: "Brand-Specific Certification" },
+  { feature: "Service Window", market: "4-6 Hour Window", coolzo: "Strict 90-Minute Window" },
+  { feature: "Spare Parts", market: "Generic/Compatible", coolzo: "100% OEM Genuine Only" },
+  { feature: "Cleanliness", market: "Basic Cleanup", coolzo: "Professional Protocol" },
+  { feature: "Digital Integration", market: "Paper Receipts", coolzo: "Real-Time Web Tracking" },
+  { feature: "Warranty", market: "30 Days Limited", coolzo: "90 Days Comprehensive" },
+];
 
 export default function WhyCoolzo() {
   return (
-    <div className="pt-32 pb-24 bg-brand-cream min-h-screen">
+    <div className="pt-32 lg:pt-28 pb-24 bg-brand-cream min-h-screen">
       <div className="container mx-auto px-6">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-          <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-4 block">The Differentiation</span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-brand-navy mb-8">Why Coolzo?</h1>
-          <p className="text-brand-navy/50 text-xl font-light leading-relaxed">
-            In a market of generic services, we offer professional climate care. Here is how we redefine the standard of reliability.
-          </p>
-        </div>
+        <PageHeader
+          eyebrow="The differentiation"
+          title="Why Coolzo?"
+          intro="In a market of generic services, we offer professional climate care. Here is how we redefine the standard of reliability."
+        />
 
         {/* Comparison Table */}
-        <div className="mb-32 overflow-x-auto no-scrollbar">
+        <ul className="sm:hidden mb-20 space-y-4">
+          {comparison.map((row) => (
+            <li key={row.feature} className="bg-white rounded-xl border border-brand-navy/10 overflow-hidden">
+              <h3 className="px-4 pt-4 pb-3 font-serif text-lg text-brand-navy">{row.feature}</h3>
+              <p className="bg-brand-navy text-white px-4 py-3 text-sm font-bold">
+                <span className="block text-xs text-brand-gold">Coolzo</span>
+                {row.coolzo}
+              </p>
+              <p className="px-4 py-3 text-sm text-brand-navy/70">
+                <span className="block text-xs">Standard market</span>
+                {row.market}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden sm:block mb-32 overflow-x-auto no-scrollbar">
           <table className="w-full border-collapse min-w-[600px] lg:min-w-0">
             <thead>
               <tr>
                 <th className="p-4 sm:p-8 text-left bg-transparent border-b border-brand-navy/5 w-1/3"></th>
                 <th className="p-4 sm:p-8 text-center bg-brand-navy/5 border-b border-brand-navy/5 rounded-t-sm">
-                  <span className="text-[8px] sm:text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Standard Market</span>
+                  <span className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">Standard Market</span>
                 </th>
                 <th className="p-4 sm:p-8 text-center bg-brand-navy border-b border-white/10 rounded-t-sm">
-                  <span className="text-[8px] sm:text-[10px] uppercase tracking-widest font-bold text-brand-gold">Coolzo Standard</span>
+                  <span className="text-xs uppercase tracking-widest font-bold text-brand-gold">Coolzo Standard</span>
                 </th>
               </tr>
             </thead>
             <tbody className="text-[11px] sm:text-sm">
-              {[
-                { feature: "Technician Training", market: "General Experience", coolzo: "Brand-Specific Certification" },
-                { feature: "Service Window", market: "4-6 Hour Window", coolzo: "Strict 90-Minute Window" },
-                { feature: "Spare Parts", market: "Generic/Compatible", coolzo: "100% OEM Genuine Only" },
-                { feature: "Cleanliness", market: "Basic Cleanup", coolzo: "Professional Protocol" },
-                { feature: "Digital Integration", market: "Paper Receipts", coolzo: "Real-Time Web Tracking" },
-                { feature: "Warranty", market: "30 Days Limited", coolzo: "90 Days Comprehensive" },
-              ].map((row, i) => (
+              {comparison.map((row, i) => (
                 <tr key={i}>
                   <td className="p-4 sm:p-8 border-b border-brand-navy/5 font-serif text-sm sm:text-lg text-brand-navy">{row.feature}</td>
-                  <td className="p-4 sm:p-8 border-b border-brand-navy/5 text-center text-brand-navy/40 bg-brand-navy/5 italic sm:not-italic">{row.market}</td>
+                  <td className="p-4 sm:p-8 border-b border-brand-navy/5 text-center text-brand-navy/70 bg-brand-navy/5 italic sm:not-italic">{row.market}</td>
                   <td className="p-4 sm:p-8 border-b border-white/5 text-center text-white bg-brand-navy font-bold sm:font-black sm:uppercase sm:tracking-widest">{row.coolzo}</td>
                 </tr>
               ))}
@@ -68,7 +84,7 @@ export default function WhyCoolzo() {
             >
               <div className="mb-6">{point.icon}</div>
               <h3 className="text-xl font-serif text-brand-navy mb-4">{point.title}</h3>
-              <p className="text-brand-navy/50 text-sm leading-relaxed">{point.desc}</p>
+              <p className="text-brand-navy/70 text-base leading-relaxed">{point.desc}</p>
             </motion.div>
           ))}
         </div>
@@ -77,8 +93,8 @@ export default function WhyCoolzo() {
         <div className="bg-brand-navy p-12 md:p-24 rounded-xl text-center mb-32 relative overflow-hidden">
           <div className="absolute inset-0 bg-brand-gold/5 blur-3xl rounded-full translate-y-1/2" />
           <div className="relative z-10">
-            <span className="text-brand-gold text-[10px] uppercase tracking-[0.4em] font-bold mb-8 block">The Experience Flow</span>
-            <h2 className="text-5xl font-serif text-white mb-16">The Coolzo Journey.</h2>
+            <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-bold mb-8 block">The Experience Flow</span>
+            <h2 className="text-5xl font-serif text-white mb-16">The Coolzo journey</h2>
             <div className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0 max-w-5xl mx-auto">
               {[
                 { title: "Book", icon: <Smartphone size={32} /> },
@@ -104,11 +120,11 @@ export default function WhyCoolzo() {
         <div className="text-center">
           <h3 className="text-4xl font-serif text-brand-navy mb-12">Ready to experience the difference?</h3>
           <div className="flex flex-wrap justify-center gap-6">
-            <Link to="/services" className="bg-brand-navy text-white px-10 py-5 rounded-lg text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl">
+            <Link to="/services" className="bg-brand-navy text-white px-10 py-5 rounded-lg text-xs uppercase tracking-[0.2em] font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl">
               Book a Service
             </Link>
-            <Link to="/amc" className="border border-brand-navy/20 text-brand-navy px-10 py-5 rounded-lg text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-brand-navy hover:text-white transition-all">
-              Enroll in AMC
+            <Link to="/amc" className="border border-brand-navy/20 text-brand-navy px-10 py-5 rounded-lg text-xs uppercase tracking-[0.2em] font-bold hover:bg-brand-navy hover:text-white transition-all">
+              View AMC plans
             </Link>
           </div>
         </div>

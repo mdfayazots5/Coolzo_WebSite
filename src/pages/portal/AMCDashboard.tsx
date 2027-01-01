@@ -55,7 +55,7 @@ export default function AMCDashboard() {
     return (
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
-          <h1 className="text-4xl font-serif text-brand-navy mb-2">My AMC</h1>
+          <h1 className="text-4xl font-serif text-brand-navy mb-2">My AMC plans</h1>
           <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Protect your home's cooling</p>
         </div>
 
@@ -102,7 +102,7 @@ export default function AMCDashboard() {
     <div className="max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-12">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">AMC Dashboard</h1>
+          <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">My AMC plans</h1>
           <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Professional protection active</p>
         </div>
         <div className="flex gap-4">

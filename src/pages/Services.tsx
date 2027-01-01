@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Search, ArrowRight, X, Loader2, Wrench, Wind, Zap, Droplets, ShieldCheck } from "lucide-react";
+import { Search, ArrowRight, X, Loader2 } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CatalogService } from "../services/catalogService";
 import type { ServiceLookupResponse, ServiceCategoryLookupResponse } from "../types/catalog";
@@ -8,23 +8,13 @@ import { useAuth } from "../contexts/AuthContext";
 import { useContent } from "../contexts/ContentContext";
 import Container from "../components/Container";
 import Grid from "../components/Grid";
+import PageHeader from "../components/PageHeader";
 import SnapshotImage from "../components/SnapshotImage";
 
 const STATIC_CATEGORY_ALL: { serviceCategoryId: number; categoryName: string } = {
   serviceCategoryId: 0,
   categoryName: "All Services",
 };
-
-// AC-relevant icon resolved from the service's category name.
-function serviceIcon(categoryName: string | undefined) {
-  const n = (categoryName ?? "").toLowerCase();
-  if (n.includes("repair")) return <Wrench size={22} />;
-  if (n.includes("clean") || n.includes("wash") || n.includes("service")) return <Wind size={22} />;
-  if (n.includes("install")) return <Zap size={22} />;
-  if (n.includes("gas") || n.includes("refill")) return <Droplets size={22} />;
-  if (n.includes("amc") || n.includes("maint")) return <ShieldCheck size={22} />;
-  return <Wind size={22} />;
-}
 
 export default function Services() {
   const { user } = useAuth();
@@ -67,11 +57,11 @@ export default function Services() {
     if (resolvedId != null) setActiveCategory(resolvedId);
   }, [catParam, categories]);
 
-  const categoryNameById = useMemo(() => {
-    const map = new Map<number, string>();
-    categories.forEach((cat) => map.set(cat.serviceCategoryId, cat.categoryName));
-    return map;
-  }, [categories]);
+  // Annual plans are not "booked" like a visit: their button leads to the AMC plans page.
+  const amcCategoryIds = useMemo(
+    () => new Set(categories.filter((c) => /amc|maint/i.test(c.categoryName)).map((c) => c.serviceCategoryId)),
+    [categories],
+  );
 
   const filteredServices = useMemo(() => {
     const q = searchQuery.toLowerCase();
@@ -85,49 +75,46 @@ export default function Services() {
   }, [activeCategory, searchQuery, services]);
 
   return (
-    <div className="pb-20 bg-brand-cream min-h-screen">
-      {/* Banner (CMS image: services.banner) */}
-      <section className="relative h-[34vh] min-h-[360px] lg:min-h-[260px] overflow-hidden bg-brand-navy">
-        <SnapshotImage
-          slotKey="services.banner"
-          fallbackSrc="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop"
-          alt="Coolzo services"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
-          loading="eager"
+    <div className="pt-32 lg:pt-28 pb-20 bg-brand-cream min-h-screen">
+      <Container>
+        <PageHeader
+          eyebrow="Service catalog"
+          title={serviceIntro?.title?.trim() || "All AC services"}
+          intro={serviceIntro?.content?.trim() || "Choose a service and book a visit."}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/85 to-brand-navy/40" />
-        <Container className="relative z-10 h-full flex flex-col justify-end pb-8">
-          <span className="text-brand-gold text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Service Catalog</span>
-          <h1 className="font-serif text-white mb-3">{serviceIntro?.title?.trim() || "AC services, done right"}</h1>
-          <p className="text-white/70 text-base md:text-lg font-light leading-relaxed max-w-2xl">
-            {serviceIntro?.content?.trim() ||
-              "Repairs, cleaning, gas refills and installations — certified technicians, transparent pricing, on-time arrival."}
-          </p>
-        </Container>
-      </section>
 
-      <Container className="pt-10">
+        {/* Banner (CMS image: services.banner). Hidden on phones so the list starts sooner. */}
+        <div className="hidden md:block mb-8 overflow-hidden rounded-2xl shadow-lg">
+          <SnapshotImage
+            slotKey="services.banner"
+            fallbackSrc="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop"
+            alt="Coolzo services"
+            className="w-full aspect-[16/4] object-cover"
+            loading="eager"
+          />
+        </div>
 
         {loading ? (
           <div className="py-24 flex flex-col items-center justify-center gap-4">
             <Loader2 className="animate-spin text-brand-gold" size={36} />
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Loading services…</p>
+            <p className="text-sm font-bold text-brand-navy/70">Loading services…</p>
           </div>
         ) : (
           <>
             {/* Search & filter bar */}
-            <div className="sticky top-[60px] sm:top-[68px] z-30 bg-brand-cream/90 backdrop-blur-md py-4 border-y border-brand-navy/5 mb-8">
+            <div className="lg:sticky lg:top-[68px] z-30 bg-brand-cream/95 backdrop-blur-md py-4 border-y border-brand-navy/10 mb-6 sm:mb-8">
               <div className="flex flex-col lg:flex-row gap-4 justify-between lg:items-center">
-                <div className="flex overflow-x-auto no-scrollbar -mx-1 px-1 lg:mx-0 lg:px-0 lg:flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2">
                   {[STATIC_CATEGORY_ALL, ...categories].map((cat) => (
                     <button
                       key={cat.serviceCategoryId}
                       type="button"
+                      aria-pressed={activeCategory === cat.serviceCategoryId}
                       onClick={() => setActiveCategory(cat.serviceCategoryId)}
-                      className={`px-5 py-2.5 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all duration-300 whitespace-nowrap min-h-[44px] ${
+                      className={`px-4 py-2.5 rounded-lg text-xs font-bold transition-all duration-300 min-h-[44px] ${
                         activeCategory === cat.serviceCategoryId
                           ? "bg-brand-navy text-white shadow-md"
-                          : "bg-white text-brand-navy/60 hover:text-brand-navy border border-brand-navy/5"
+                          : "bg-white text-brand-navy/80 hover:text-brand-navy border border-brand-navy/15"
                       }`}
                     >
                       {cat.categoryName}
@@ -135,7 +122,7 @@ export default function Services() {
                   ))}
                 </div>
                 <div className="relative w-full lg:w-80 shrink-0">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/30" size={18} aria-hidden="true" />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-navy/60" size={18} aria-hidden="true" />
                   <label htmlFor="service-search" className="sr-only">Search services</label>
                   <input
                     id="service-search"
@@ -143,13 +130,13 @@ export default function Services() {
                     placeholder="Search services…"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-white border border-brand-navy/10 rounded-lg py-3 pl-12 pr-12 text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors min-h-[44px]"
+                    className="w-full bg-white border border-brand-navy/20 rounded-lg py-3 pl-12 pr-12 text-base focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors min-h-[44px]"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
                       aria-label="Clear search"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-brand-navy/30 hover:text-brand-navy min-w-[44px] min-h-[44px] flex items-center justify-center"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-brand-navy/60 hover:text-brand-navy min-w-[44px] min-h-[44px] flex items-center justify-center"
                     >
                       <X size={16} />
                     </button>
@@ -162,63 +149,70 @@ export default function Services() {
             {filteredServices.length > 0 ? (
               <Grid cols={4}>
                 <AnimatePresence mode="popLayout">
-                  {filteredServices.map((service, i) => (
-                    <motion.div
-                      key={service.serviceId}
-                      layout
-                      initial={{ opacity: 0, scale: 0.96 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.96 }}
-                      transition={{ duration: 0.3, delay: Math.min(i * 0.04, 0.3) }}
-                      className="bg-white p-6 rounded-xl border border-brand-navy/5 hover:border-brand-gold/30 transition-all duration-300 group flex flex-col h-full shadow-sm hover:shadow-xl"
-                    >
-                      {service.imageUrl ? (
-                        <img
-                          src={service.imageUrl}
-                          alt={service.serviceName}
-                          className="w-full aspect-[16/9] object-cover rounded-lg mb-5"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                        />
-                      ) : null}
-                      <div className="flex justify-between items-start mb-5">
-                        <div className="w-11 h-11 rounded-lg bg-brand-gold/10 text-brand-gold flex items-center justify-center">
-                          {serviceIcon(categoryNameById.get(service.serviceCategoryId))}
+                  {filteredServices.map((service, i) => {
+                    const isPlan = amcCategoryIds.has(service.serviceCategoryId);
+                    return (
+                      <motion.div
+                        key={service.serviceId}
+                        layout
+                        initial={{ opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{ duration: 0.3, delay: Math.min(i * 0.04, 0.3) }}
+                        className="bg-white p-3 sm:p-6 rounded-xl border border-brand-navy/10 hover:border-brand-gold/30 transition-all duration-300 group flex flex-row items-center gap-3 sm:flex-col sm:items-stretch sm:gap-0 h-full shadow-sm hover:shadow-xl"
+                      >
+                        {service.imageUrl ? (
+                          <img
+                            src={service.imageUrl}
+                            alt=""
+                            className="w-16 h-16 shrink-0 sm:w-full sm:h-auto sm:aspect-[16/9] object-cover rounded-lg sm:mb-5"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                        ) : null}
+                        <div className="min-w-0 flex-1 sm:flex sm:flex-col">
+                          <h2 className="!text-base sm:!text-lg font-serif text-brand-navy mb-1 sm:mb-2">
+                            <Link to={`/services/${service.serviceId}`} className="hover:text-brand-gold-deep">{service.serviceName}</Link>
+                          </h2>
+                          <p className="font-serif text-brand-navy text-lg sm:text-xl sm:mb-3">
+                            {service.basePrice != null ? (
+                              <>
+                                <span className="font-sans text-brand-navy/70 text-xs uppercase tracking-widest font-bold align-middle mr-1.5">From</span>
+                                ₹{service.basePrice.toLocaleString("en-IN")}
+                              </>
+                            ) : (
+                              <span className="font-sans text-sm text-brand-navy/70">On inspection</span>
+                            )}
+                          </p>
+                          <p className="hidden sm:block text-brand-navy/70 text-base leading-relaxed mb-5 flex-grow line-clamp-3">
+                            {service.summary ?? "Professional AC service by certified technicians."}
+                          </p>
+                          <Link
+                            to={`/services/${service.serviceId}`}
+                            className="hidden sm:flex text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold-deep transition-colors items-center gap-2 min-h-[44px] mb-2"
+                          >
+                            Learn more <ArrowRight size={12} />
+                          </Link>
                         </div>
-                        <span className="text-[9px] uppercase tracking-widest font-bold px-3 py-1.5 bg-brand-cream text-brand-gold rounded-lg">
-                          {service.basePrice != null ? `₹${service.basePrice.toLocaleString()}` : "Quote"}
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-serif text-brand-navy mb-2">{service.serviceName}</h3>
-                      <p className="text-brand-navy/50 text-sm leading-relaxed mb-6 flex-grow line-clamp-3">
-                        {service.summary ?? "Professional AC service by certified technicians."}
-                      </p>
-                      <div className="flex flex-col gap-2.5">
                         <Link
-                          to={`/services/${service.serviceId}`}
-                          className="text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold transition-colors flex items-center gap-2 min-h-[44px]"
+                          to={isPlan ? "/amc" : bookingPath}
+                          state={isPlan ? undefined : { serviceId: service.serviceId }}
+                          className="shrink-0 bg-brand-navy text-white text-center px-4 sm:py-3 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px] flex items-center justify-center"
                         >
-                          Learn more <ArrowRight size={12} />
+                          {isPlan ? "View plans" : "Book"}
                         </Link>
-                        <Link
-                          to={bookingPath}
-                          state={{ serviceId: service.serviceId }}
-                          className="bg-brand-navy text-white text-center py-3 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px] flex items-center justify-center"
-                        >
-                          Book Now
-                        </Link>
-                      </div>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    );
+                  })}
                 </AnimatePresence>
               </Grid>
             ) : (
               <div className="py-24 text-center">
                 <div className="w-20 h-20 bg-brand-navy/5 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Search size={30} className="text-brand-navy/20" />
+                  <Search size={30} className="text-brand-navy/30" />
                 </div>
                 <h3 className="text-2xl font-serif text-brand-navy mb-3">No services found</h3>
-                <p className="text-brand-navy/40 max-w-sm mx-auto text-sm">
+                <p className="text-brand-navy/70 max-w-sm mx-auto text-base">
                   {services.length === 0
                     ? "Our service list is being updated. Please check back shortly or WhatsApp us to book."
                     : "Nothing matches your search or filter. Try adjusting your criteria."}

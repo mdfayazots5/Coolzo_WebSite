@@ -11,9 +11,11 @@ import {
   AlertCircle,
   Trash2,
   X,
+  AirVent,
 } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import { EquipmentService } from "../../services/equipmentService";
+import { equipmentLabels } from "./equipmentLabels";
 import type { CustomerEquipmentResponse, UpdateCustomerEquipmentRequest } from "../../types/equipment";
 
 function formatDate(dateStr?: string): string {
@@ -135,16 +137,19 @@ export default function EquipmentDetail() {
     return (
       <div className="max-w-5xl mx-auto text-center py-24">
         <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-        <p className="text-brand-navy/40 text-sm">Equipment not found.</p>
+        <p className="text-brand-navy/40 text-sm">AC unit not found.</p>
         <Link
           to="/portal/equipment"
           className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
         >
-          Back to Equipment
+          Back to AC units
         </Link>
       </div>
     );
   }
+
+  const unit = equipmentLabels(equipment);
+  const unitName = [unit.title, unit.name].filter(Boolean).join(" ");
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -166,7 +171,7 @@ export default function EquipmentDetail() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-8">
-                <h3 className="text-xl font-serif text-brand-navy">Edit Equipment</h3>
+                <h3 className="text-xl font-serif text-brand-navy">Edit AC unit</h3>
                 <button onClick={() => setShowEdit(false)} className="text-brand-navy/20 hover:text-brand-navy transition-colors">
                   <X size={20} />
                 </button>
@@ -231,9 +236,9 @@ export default function EquipmentDetail() {
               onClick={(e) => e.stopPropagation()}
             >
               <Trash2 size={40} className="text-red-400 mx-auto mb-6" />
-              <h3 className="text-xl font-serif text-brand-navy mb-3">Remove Equipment?</h3>
+              <h3 className="text-xl font-serif text-brand-navy mb-3">Remove AC unit?</h3>
               <p className="text-sm text-brand-navy/50 mb-8 leading-relaxed">
-                This will permanently remove <strong>{equipment.brand} {equipment.name}</strong> from your equipment list.
+                This will permanently remove <strong>{unitName}</strong> from your AC units.
               </p>
               {formError && <p role="alert" className="mb-4 text-sm text-red-600">{formError}</p>}
               <div className="flex gap-4">
@@ -262,7 +267,7 @@ export default function EquipmentDetail() {
           to="/portal/equipment"
           className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors"
         >
-          <ChevronLeft size={14} /> Back to Equipment
+          <ChevronLeft size={14} /> Back to AC units
         </Link>
         <div className="flex gap-3">
           <button
@@ -285,7 +290,7 @@ export default function EquipmentDetail() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
             <div className="w-20 h-20 bg-brand-navy text-white rounded-xl flex items-center justify-center text-4xl font-serif grayscale-0 shrink-0">
-              {equipment.brand[0]}
+              {unit.brand ? unit.brand.charAt(0) : <AirVent size={32} />}
             </div>
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-4 mb-3">
@@ -293,7 +298,7 @@ export default function EquipmentDetail() {
                   EQ-{equipment.equipmentId}
                 </span>
                 <span className="bg-brand-navy/5 text-brand-navy/40 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
-                  {equipment.type}
+                  {unit.typeLabel}
                 </span>
                 {!equipment.isActive && (
                   <span className="bg-red-50 text-red-400 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
@@ -302,7 +307,7 @@ export default function EquipmentDetail() {
                 )}
               </div>
               <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-1">
-                {equipment.brand} {equipment.name}
+                {unitName}
               </h1>
               <p className="text-sm text-brand-navy/40">
                 {equipment.location ?? "No location set"} •{" "}

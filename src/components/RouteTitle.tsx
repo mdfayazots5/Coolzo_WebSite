@@ -20,7 +20,6 @@ const EXACT_TITLES: Record<string, string> = {
   "/privacy": "Privacy Policy",
   "/login": "Login",
   "/register": "Register",
-  "/forgot-password": "Reset Password",
   "/reset-password": "Reset Password",
   "/session-expired": "Session Expired",
   "/maintenance": "Maintenance",

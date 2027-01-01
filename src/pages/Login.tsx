@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Phone, ArrowRight, ShieldCheck, AlertCircle } from "lucide-react";
+import { Phone, ArrowRight, AlertCircle } from "lucide-react";
+import AccountLinks from "../components/AccountLinks";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { getDashboardRoute } from "../utils/roleRoutes";
@@ -59,6 +60,11 @@ export default function Login() {
 
   const handleVerifyAndLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Before a code is sent, the form's one button (and Enter) sends it.
+    if (!otpSent) {
+      await handleSendOtp();
+      return;
+    }
     if (!otp || otp.length < 6) {
       setError("Please enter the 6-digit OTP.");
       return;
@@ -94,21 +100,21 @@ export default function Login() {
         className="w-full max-w-md relative z-10"
       >
         {/* Logo */}
-        <div className="text-center mb-12">
-          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-4 block">
+        <div className="text-center mb-8">
+          <Link to="/" className="text-4xl font-serif font-bold tracking-tighter text-white mb-2 block">
             Coolzo
           </Link>
-          <p className="text-white/40 text-[10px] uppercase tracking-[0.4em] font-bold">
-            Modern AC Service Solutions
+          <p className="text-white/75 text-sm">
+            Modern AC service solutions
           </p>
         </div>
 
         {/* Login Card */}
         <div className="bg-white p-6 sm:p-10 md:p-12 rounded-xl border border-brand-gold/20 shadow-2xl">
           <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy mb-2 text-center">
-            Welcome Back.
+            Welcome back
           </h1>
-          <p className="text-center text-brand-navy/40 text-xs mb-10">
+          <p className="text-center text-brand-navy/70 text-base mb-8">
             Enter your mobile number to receive a one-time code.
           </p>
 
@@ -122,12 +128,11 @@ export default function Login() {
           <form className="space-y-6" onSubmit={handleVerifyAndLogin}>
             {/* Mobile Number */}
             <div className="space-y-2">
-              <label htmlFor="login-mobile" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                Mobile Number
+              <label htmlFor="login-mobile" className="block text-sm font-semibold text-brand-navy">
+                Mobile number
               </label>
-              <div className="flex gap-2">
-                <div className="relative flex-grow">
-                  <Phone size={16} className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-navy/30" aria-hidden="true" />
+                <div className="relative">
+                  <Phone size={16} className="absolute left-5 top-1/2 -translate-y-1/2 text-brand-navy/70" aria-hidden="true" />
                   <input
                     id="login-mobile"
                     required
@@ -145,24 +150,9 @@ export default function Login() {
                       }
                     }}
                     placeholder="10-digit mobile number"
-                    className="w-full bg-brand-navy/5 border border-brand-navy/5 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
+                    className="w-full bg-white border border-brand-navy/30 rounded-lg pl-12 pr-4 py-4 text-brand-navy text-base focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                   />
                 </div>
-                <button
-                  type="button"
-                  onClick={handleSendOtp}
-                  disabled={(otpSent && timer > 0) || isSendingOtp || mobile.length !== 10}
-                  className="px-5 bg-brand-gold text-brand-navy rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-navy hover:text-white transition-all disabled:opacity-40 whitespace-nowrap"
-                >
-                  {isSendingOtp
-                    ? "Sending..."
-                    : otpSent
-                    ? timer > 0
-                      ? `${timer}s`
-                      : "Resend"
-                    : "Send OTP"}
-                </button>
-              </div>
             </div>
 
             {/* OTP Entry — slides in after send */}
@@ -176,11 +166,11 @@ export default function Login() {
                   className="overflow-hidden"
                 >
                   <div className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <label htmlFor="login-otp" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
-                        Enter 6-Digit OTP
+                    <div className="flex flex-wrap justify-between items-center gap-1">
+                      <label htmlFor="login-otp" className="text-sm font-semibold text-brand-navy">
+                        6-digit code
                       </label>
-                      <span className="text-[9px] text-brand-navy/30 uppercase tracking-widest font-bold">
+                      <span className="text-sm text-brand-navy/70">
                         Sent to {mobile}
                       </span>
                     </div>
@@ -197,7 +187,7 @@ export default function Login() {
                         setError(null);
                       }}
                       placeholder="000000"
-                      className="w-full bg-brand-navy/5 border border-brand-navy/5 rounded-lg px-6 py-4 text-brand-navy text-center text-2xl font-serif tracking-[0.5em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
+                      className="w-full bg-white border border-brand-navy/30 rounded-lg px-6 py-4 text-brand-navy text-center text-2xl font-serif tracking-[0.5em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                     />
                   </div>
                 </motion.div>
@@ -206,39 +196,36 @@ export default function Login() {
 
             <button
               type="submit"
-              disabled={!otpSent || otp.length < 6 || isSubmitting}
-              className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-40"
+              disabled={isSubmitting || isSendingOtp}
+              className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:cursor-wait"
             >
-              {isSubmitting ? "Verifying..." : "Verify & Sign In"}
+              {otpSent
+                ? isSubmitting ? "Verifying..." : "Verify and sign in"
+                : isSendingOtp ? "Sending..." : "Send code"}
               <ArrowRight size={16} />
             </button>
+
+            {otpSent && (
+              <button
+                type="button"
+                onClick={handleSendOtp}
+                disabled={timer > 0 || isSendingOtp}
+                className="w-full min-h-[44px] text-sm font-semibold text-brand-navy underline underline-offset-4 disabled:no-underline disabled:text-brand-navy/70"
+              >
+                {timer > 0 ? `Resend code in ${timer}s` : "Resend code"}
+              </button>
+            )}
           </form>
 
-          {/* Divider */}
-          <div className="relative my-10">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-brand-navy/5" />
-            </div>
-            <div className="relative flex justify-center text-[10px] uppercase tracking-widest font-bold">
-              <span className="bg-white px-4 text-brand-navy/20">Secure Portal Access</span>
-            </div>
-          </div>
-
-          <p className="text-center text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+          <p className="text-center text-sm text-brand-navy/70 mt-8 pt-6 border-t border-brand-navy/10">
             New to Coolzo?{" "}
-            <Link to="/register" className="text-brand-gold hover:text-brand-navy transition-colors">
+            <Link to="/register" className="font-semibold text-brand-gold-deep underline underline-offset-4 hover:text-brand-navy">
               Create an account
             </Link>
           </p>
         </div>
 
-        {/* Trust Footer */}
-        <div className="mt-12 text-center">
-          <div className="flex items-center justify-center gap-2 text-white/30 text-[9px] uppercase tracking-widest font-bold">
-            <ShieldCheck size={14} />
-            Secure Authentication Protocol Active
-          </div>
-        </div>
+        <AccountLinks />
       </motion.div>
     </div>
   );

@@ -21,6 +21,7 @@ import { useContent } from "../contexts/ContentContext";
 import Section from "../components/Section";
 import Container from "../components/Container";
 import SnapshotImage from "../components/SnapshotImage";
+import { useServiceAreas } from "../hooks/useServiceAreas";
 import { ReviewService, type ReviewResponse } from "../services/reviewService";
 import type { SnapshotBanner } from "../services/snapshotService";
 
@@ -50,19 +51,21 @@ const STATIC_CATEGORIES: { title: string; desc: string }[] = [
   { title: "Installation", desc: "Safe, correct fitting for new units." },
 ];
 
-// Shown only if the live zones API can't be reached.
-const FALLBACK_ZONES = [
-  "Banjara Hills", "Jubilee Hills", "Gachibowli", "Madhapur",
-  "Kukatpally", "Kondapur", "Secunderabad", "Hitech City",
-];
+const CARD_BUTTON =
+  "bg-brand-navy text-white text-center py-2.5 sm:py-3 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px] flex items-center justify-center";
+
+const isPlan = (title: string) => /amc|maint/i.test(title);
+
+// Reasons shown under the "Why customers choose" text; they repeat claims made in the hero.
+const REASONS = ["Certified technicians", "Transparent pricing", "Digital service report after every visit"];
 
 // Count-aware column class so the card row never leaves an awkward orphan
-// (e.g. 5 cards => 3+2 on desktop, not 4+1). Mobile stays 2-up for tap targets.
+// (e.g. 5 cards => 3+2 on desktop, not 4+1). Phones get one column of compact rows.
 function serviceGridCols(count: number): string {
   if (count <= 2) return "grid-cols-1 sm:grid-cols-2";
-  if (count === 3) return "grid-cols-2 sm:grid-cols-3";
-  if (count === 4) return "grid-cols-2 lg:grid-cols-4";
-  return "grid-cols-2 sm:grid-cols-3"; // 5–6 cards → 3-up desktop, balanced rows
+  if (count === 3) return "grid-cols-1 sm:grid-cols-3";
+  if (count === 4) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
+  return "grid-cols-1 sm:grid-cols-3"; // 5–6 cards → 3-up desktop, balanced rows
 }
 
 // Admin-published promo banner (snapshot content.banners, displayArea="Home"). The brand-navy
@@ -72,6 +75,7 @@ function PromoBanner({ banner }: { banner: SnapshotBanner }) {
   const [imageFailed, setImageFailed] = useState(false);
   const hasImage = Boolean(banner.imageUrl) && !imageFailed;
   const isExternal = /^https?:\/\//i.test(banner.redirectUrl);
+  const leadsToBooking = /\/(book|booking)\/?$/i.test(banner.redirectUrl?.trim() ?? "");
 
   const card = (
     <div className="relative overflow-hidden rounded-2xl bg-brand-navy shadow-lg group">
@@ -93,7 +97,7 @@ function PromoBanner({ banner }: { banner: SnapshotBanner }) {
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 px-6 sm:px-10 py-8 sm:py-9">
         <div className="max-w-2xl">
           {banner.subtitle?.trim() && (
-            <span className="text-brand-gold text-[10px] uppercase tracking-[0.3em] font-bold mb-2.5 block">
+            <span className="text-brand-gold text-xs uppercase tracking-[0.3em] font-bold mb-2.5 block">
               {banner.subtitle}
             </span>
           )}
@@ -101,7 +105,7 @@ function PromoBanner({ banner }: { banner: SnapshotBanner }) {
         </div>
         {banner.redirectUrl?.trim() && (
           <span className="inline-flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto bg-brand-gold text-brand-navy px-7 py-3.5 rounded-lg text-[11px] uppercase tracking-[0.15em] font-bold group-hover:bg-white transition-all min-h-[44px]">
-            Learn more <ArrowRight size={15} />
+            {leadsToBooking ? "Book a slot" : "Learn more"} <ArrowRight size={15} />
           </span>
         )}
       </div>
@@ -148,7 +152,7 @@ export default function Home() {
   const aboutBlock = getBlock("home.about");
   const [categories, setCategories] = useState<ServiceCategoryLookupResponse[]>([]);
   const [services, setServices] = useState<ServiceLookupResponse[]>([]);
-  const [zones, setZones] = useState<string[]>([]);
+  const areas = useServiceAreas();
   const [loadingCats, setLoadingCats] = useState(true);
   const [reviews, setReviews] = useState<ReviewResponse[]>([]);
 
@@ -163,20 +167,28 @@ export default function Home() {
     Promise.allSettled([
       CatalogService.getServiceCategories(),
       CatalogService.getServices(),
-      CatalogService.getZones(),
     ])
-      .then(([cat, svc, zone]) => {
+      .then(([cat, svc]) => {
         if (cat.status === "fulfilled" && cat.value?.length) setCategories(cat.value);
         if (svc.status === "fulfilled" && svc.value?.length) setServices(svc.value);
-        if (zone.status === "fulfilled" && zone.value?.length) {
-          setZones(zone.value.filter((z) => z.isActive).map((z) => z.zoneName));
-        }
       })
       .catch(() => {/* graceful: fall back to static lists */})
       .finally(() => setLoadingCats(false));
   }, []);
 
-  const displayZones = zones.length > 0 ? zones.slice(0, 8) : FALLBACK_ZONES;
+  // A category holding both installation and removal needs both prices: one "From" would be the
+  // removal price and read as the installation price.
+  const splitPrices = (categoryId: number) => {
+    const lowest = (match: (name: string) => boolean) => {
+      const prices = services
+        .filter((s) => s.serviceCategoryId === categoryId && s.basePrice != null && match(s.serviceName.toLowerCase()))
+        .map((s) => s.basePrice as number);
+      return prices.length ? Math.min(...prices) : null;
+    };
+    const install = lowest((n) => n.includes("install") && !n.includes("uninstall"));
+    const remove = lowest((n) => n.includes("uninstall"));
+    return install != null && remove != null ? { install, remove } : null;
+  };
 
   // Lowest base price per category → "From ₹X" on each card. Categories with no
   // priced service simply omit the price (we never invent one).
@@ -209,10 +221,11 @@ export default function Home() {
           title: cat.categoryName ?? "Service",
           desc: cat.description ?? "Professional AC service by certified technicians.",
           fromPrice: fromPriceByCategory[cat.serviceCategoryId] ?? null,
+          split: splitPrices(cat.serviceCategoryId),
           // Prefer the admin-set category image; fall back to a representative service image.
           imageUrl: cat.imageUrl?.trim() || imageByCategory[cat.serviceCategoryId] || null,
         }))
-      : STATIC_CATEGORIES.map((c) => ({ categoryId: undefined as number | undefined, fromPrice: null as number | null, imageUrl: null as string | null, ...c }));
+      : STATIC_CATEGORIES.map((c) => ({ categoryId: undefined as number | undefined, fromPrice: null as number | null, split: null as { install: number; remove: number } | null, imageUrl: null as string | null, ...c }));
 
   return (
     <div className="bg-brand-cream">
@@ -290,7 +303,7 @@ export default function Home() {
               {trustStats.map((item) => (
                 <div key={item.label} className="text-center">
                   <p className="text-lg sm:text-2xl font-serif text-brand-navy">{item.value}</p>
-                  <p className="text-[8px] sm:text-[9px] uppercase tracking-widest font-bold text-brand-gold-deep leading-tight mt-0.5">{item.label}</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-brand-gold-deep leading-tight mt-0.5">{item.label}</p>
                 </div>
               ))}
             </div>
@@ -317,9 +330,9 @@ export default function Home() {
       <Section spacing="default">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">What we do</span>
+            <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">What we do</span>
             <h2 className="font-serif text-brand-navy mb-4">Every AC need, one trusted team</h2>
-            <p className="text-brand-navy/50 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy/70 text-sm md:text-base leading-relaxed">
               Pick a service and book a slot — or let our technician diagnose on-site. No hidden charges.
             </p>
           </div>
@@ -327,7 +340,7 @@ export default function Home() {
           {loadingCats ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3">
               <Loader2 className="animate-spin text-brand-gold" size={32} />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Loading services…</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">Loading services…</p>
             </div>
           ) : (
             <div className={`grid ${serviceGridCols(displayCategories.length)} gap-3 sm:gap-6 lg:gap-8`}>
@@ -336,47 +349,62 @@ export default function Home() {
                   key={service.categoryId ?? i}
                   {...fadeIn}
                   transition={{ duration: 0.4, delay: i * 0.05 }}
-                  className="bg-white p-4 sm:p-6 rounded-xl border border-brand-navy/5 hover:border-brand-gold/30 hover:shadow-xl transition-all duration-300 flex flex-col h-full shadow-sm"
+                  className="bg-white p-4 sm:p-6 rounded-xl border border-brand-navy/10 hover:border-brand-gold/30 hover:shadow-xl transition-all duration-300 flex flex-row sm:flex-col gap-4 sm:gap-0 h-full shadow-sm"
                 >
                   {service.imageUrl ? (
                     <img
                       src={service.imageUrl}
                       alt={service.title}
-                      className="w-full aspect-[16/9] object-cover rounded-lg mb-3 sm:mb-5"
+                      className="w-20 h-20 shrink-0 sm:w-full sm:h-auto sm:aspect-[16/9] object-cover rounded-lg sm:mb-5"
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-3 sm:mb-5">
+                    <div className="w-12 h-12 shrink-0 rounded-lg bg-brand-gold/10 text-brand-gold flex items-center justify-center sm:mb-5">
                       {categoryIcon(service.title)}
                     </div>
                   )}
-                  <h3 className="text-base sm:text-lg font-serif text-brand-navy mb-1.5 sm:mb-2">{service.title}</h3>
-                  <p className="text-xs sm:text-sm text-brand-navy/50 leading-relaxed mb-3 sm:mb-5 flex-grow line-clamp-2 sm:line-clamp-none">{service.desc}</p>
-                  <p className="font-serif text-brand-navy text-lg sm:text-xl mb-3 sm:mb-4">
-                    {service.fromPrice != null ? (
-                      <>
-                        <span className="text-brand-navy/40 text-[10px] uppercase tracking-widest font-bold align-middle mr-1.5">From</span>
-                        ₹{service.fromPrice.toLocaleString("en-IN")}
-                      </>
+                  <div className="min-w-0 flex-1 flex flex-col">
+                    <h3 className="!text-lg font-serif text-brand-navy mb-1 sm:mb-2">{service.title}</h3>
+                    <p className="text-sm sm:text-base text-brand-navy/70 leading-relaxed mb-2 sm:mb-5 flex-grow line-clamp-3 sm:line-clamp-none">{service.desc}</p>
+                    {service.split ? (
+                      <p className="font-serif text-brand-navy text-lg mb-3 sm:mb-4 leading-snug">
+                        <span className="block">Install from ₹{service.split.install.toLocaleString("en-IN")}</span>
+                        <span className="block">Remove from ₹{service.split.remove.toLocaleString("en-IN")}</span>
+                      </p>
                     ) : (
-                      <span className="text-brand-navy/50 text-xs sm:text-sm font-sans">On inspection</span>
+                      <p className="font-serif text-brand-navy text-lg sm:text-xl mb-3 sm:mb-4">
+                        {service.fromPrice != null ? (
+                          <>
+                            <span className="font-sans text-brand-navy/70 text-xs uppercase tracking-widest font-bold align-middle mr-1.5">From</span>
+                            ₹{service.fromPrice.toLocaleString("en-IN")}
+                          </>
+                        ) : (
+                          <span className="text-brand-navy/70 text-sm font-sans">On inspection</span>
+                        )}
+                      </p>
                     )}
-                  </p>
-                  <div className="flex flex-col gap-2">
-                    <Link
-                      to={bookingPath}
-                      state={service.categoryId ? { serviceCategoryId: service.categoryId, serviceCategoryName: service.title } : undefined}
-                      className="bg-brand-navy text-white text-center py-2.5 sm:py-3 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all min-h-[44px] flex items-center justify-center"
-                    >
-                      Book Now
-                    </Link>
-                    <Link
-                      to={service.categoryId ? `/services?cat=${service.categoryId}` : "/services"}
-                      className="hidden sm:flex text-[10px] uppercase tracking-widest font-bold text-brand-navy/50 hover:text-brand-gold-deep transition-colors items-center justify-center gap-1.5 min-h-[36px]"
-                    >
-                      View details <ArrowRight size={12} />
-                    </Link>
+                    <div className="flex flex-col gap-2">
+                      {isPlan(service.title) ? (
+                        <Link to="/amc" className={CARD_BUTTON}>View plans</Link>
+                      ) : (
+                        <>
+                          <Link
+                            to={bookingPath}
+                            state={service.categoryId ? { serviceCategoryId: service.categoryId, serviceCategoryName: service.title } : undefined}
+                            className={CARD_BUTTON}
+                          >
+                            Book Now
+                          </Link>
+                          <Link
+                            to={service.categoryId ? `/services?cat=${service.categoryId}` : "/services"}
+                            className="hidden sm:flex text-xs uppercase tracking-widest font-bold text-brand-navy/70 hover:text-brand-gold-deep transition-colors items-center justify-center gap-1.5 min-h-[36px]"
+                          >
+                            View details <ArrowRight size={12} />
+                          </Link>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -400,19 +428,19 @@ export default function Home() {
               />
             </div>
             <div className="order-1 lg:order-2">
-              <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Service coverage</span>
+              <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">Service coverage</span>
               <h2 className="font-serif text-brand-navy mb-6">Serving across Hyderabad</h2>
-              <p className="text-brand-navy/60 text-base mb-8 leading-relaxed font-light">
+              <p className="text-brand-navy/70 text-base mb-8 leading-relaxed">
                 From Gachibowli to Secunderabad, our technicians reach all major zones.
               </p>
-              <div className="grid grid-cols-2 gap-3">
-                {displayZones.map((zone) => (
-                  <div key={zone} className="flex items-center gap-2.5 text-brand-navy/50">
+              <ul className="grid grid-cols-2 gap-3">
+                {areas.map((area) => (
+                  <li key={area} className="flex items-center gap-2.5 text-brand-navy/80">
                     <CheckCircle2 size={15} className="text-brand-gold shrink-0" />
-                    <span className="text-[10px] uppercase tracking-widest font-bold">{zone}</span>
-                  </div>
+                    <span className="text-sm">{area}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </Container>
@@ -423,9 +451,9 @@ export default function Home() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
-              <span className="text-brand-gold text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">How it works</span>
+              <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-bold mb-3 block">How it works</span>
               <h2 className="font-serif mb-3">Four simple steps</h2>
-              <p className="text-white/50 text-sm md:text-base leading-relaxed max-w-md">
+              <p className="text-white/75 text-sm md:text-base leading-relaxed max-w-md">
                 From booking to a comfortable room — handled by certified professionals.
               </p>
             </div>
@@ -447,7 +475,7 @@ export default function Home() {
                   <span className="text-2xl font-serif text-brand-gold/40 group-hover:text-brand-gold transition-colors shrink-0">{item.step}</span>
                   <div>
                     <h4 className="text-lg font-serif mb-1">{item.title}</h4>
-                    <p className="text-white/40 text-sm leading-relaxed max-w-sm">{item.desc}</p>
+                    <p className="text-white/75 text-sm leading-relaxed max-w-sm">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -460,16 +488,27 @@ export default function Home() {
       <Section surface="white" spacing="default">
         <Container>
           <div className="max-w-3xl mx-auto text-center">
-            <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">
+            <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">
               About Coolzo
             </span>
             <h2 className="font-serif text-brand-navy mb-5">
               {aboutBlock?.title?.trim() || "Why customers choose Coolzo"}
             </h2>
-            <p className="text-brand-navy/60 text-base md:text-lg leading-relaxed font-light">
+            <p className="text-brand-navy/70 text-base md:text-lg leading-relaxed">
               {aboutBlock?.content?.trim() ||
                 "Certified technicians, transparent pricing, and a digital service report after every visit — dependable AC care across Hyderabad."}
             </p>
+            <ul className="mt-8 grid sm:grid-cols-3 gap-4">
+              {REASONS.map((reason) => (
+                <li key={reason} className="flex sm:flex-col items-center gap-3 rounded-xl border border-brand-navy/10 p-4 text-left sm:text-center">
+                  <ShieldCheck size={22} className="text-brand-gold shrink-0" />
+                  <span className="text-base text-brand-navy">{reason}</span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/why-coolzo" className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-brand-gold-deep hover:text-brand-navy min-h-[44px]">
+              Why Coolzo <ArrowRight size={14} />
+            </Link>
           </div>
         </Container>
       </Section>
@@ -479,7 +518,7 @@ export default function Home() {
         <Section spacing="default">
           <Container>
             <div className="text-center mb-10">
-              <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-3 block">Customer reviews</span>
+              <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">Customer reviews</span>
               <h2 className="font-serif text-brand-navy">What customers say</h2>
             </div>
             <div className="flex flex-wrap justify-center gap-6">
@@ -489,12 +528,12 @@ export default function Home() {
                     {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className={i <= review.rating ? "fill-brand-gold" : "opacity-30"} />)}
                   </div>
                   <blockquote className="text-brand-navy/70 text-sm leading-relaxed mb-4 line-clamp-4 break-words">{review.comment}</blockquote>
-                  <figcaption className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">{review.customerName}</figcaption>
+                  <figcaption className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">{review.customerName}</figcaption>
                 </figure>
               ))}
             </div>
             <div className="text-center mt-8">
-              <Link to="/reviews" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold inline-flex items-center min-h-[44px]">
+              <Link to="/reviews" className="text-xs uppercase tracking-widest font-bold text-brand-navy hover:text-brand-gold inline-flex items-center min-h-[44px]">
                 Read all reviews
               </Link>
             </div>

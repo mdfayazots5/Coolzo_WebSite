@@ -13,6 +13,22 @@ const FALLBACK_EXPERTISE = [
   { label: "Deep Jet Wash", to: "/services" },
 ];
 
+const COMPANY_LINKS = [
+  { label: "About", to: "/about" },
+  { label: "Why Coolzo", to: "/why-coolzo" },
+  { label: "AMC Plans", to: "/amc" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Reviews", to: "/reviews" },
+  { label: "Contact", to: "/contact" },
+];
+
+const LEGAL_LINKS = [
+  { label: "All Services", to: "/services" },
+  { label: "Book a Service", to: "/book" },
+  { label: "Terms of Service", to: "/terms" },
+  { label: "Privacy Policy", to: "/privacy" },
+];
+
 export default function Footer() {
   const { getBlock } = useContent();
 
@@ -64,7 +80,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 md:gap-12 mb-12 md:mb-20">
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="text-3xl font-serif font-bold tracking-tighter mb-5 block">Coolzo</Link>
-            <p className="text-white/40 text-sm leading-relaxed mb-6 max-w-xs font-light">
+            <p className="text-white/70 text-sm leading-relaxed mb-6 max-w-xs">
               The trusted destination for professional air conditioning services and modern climate solutions. Reliable service for modern homes.
             </p>
             {socials.length > 0 && (
@@ -86,8 +102,8 @@ export default function Footer() {
           </div>
 
           <div className="col-span-1">
-            <h4 className="text-brand-gold text-[10px] uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Expertise</h4>
-            <ul className="space-y-3 md:space-y-4 text-sm text-white/60 font-light">
+            <h4 className="text-brand-gold text-xs uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Expertise</h4>
+            <ul className="space-y-3 md:space-y-4 text-sm text-white/75">
               {expertise.map((item, i) => (
                 <li key={`${item.label}-${i}`}>
                   <Link to={item.to} className="hover:text-white transition-colors">{item.label}</Link>
@@ -97,18 +113,17 @@ export default function Footer() {
           </div>
 
           <div className="col-span-1">
-            <h4 className="text-brand-gold text-[10px] uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Quick Links</h4>
-            <ul className="space-y-3 md:space-y-4 text-sm text-white/60 font-light">
-              <li><Link to="/services" className="hover:text-white transition-colors">All Services</Link></li>
-              <li><Link to="/book" className="hover:text-white transition-colors">Book a Service</Link></li>
-              <li><Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-              <li><Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+            <h4 className="text-brand-gold text-xs uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Company</h4>
+            <ul className="space-y-3 md:space-y-4 text-sm text-white/75">
+              {COMPANY_LINKS.map((link) => (
+                <li key={link.to}><Link to={link.to} className="hover:text-white transition-colors">{link.label}</Link></li>
+              ))}
             </ul>
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <h4 className="text-brand-gold text-[10px] uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Get in Touch</h4>
-            <ul className="space-y-3 md:space-y-4 text-sm text-white/60 font-light">
+            <h4 className="text-brand-gold text-xs uppercase tracking-[0.3em] font-bold mb-5 md:mb-8">Get in Touch</h4>
+            <ul className="space-y-3 md:space-y-4 text-sm text-white/75">
               <li>
                 <a href={`tel:+91${telDigits}`} className="flex items-center gap-3 hover:text-white transition-colors">
                   <Phone size={14} className="text-brand-gold shrink-0" /> +91 {phone}
@@ -131,13 +146,19 @@ export default function Footer() {
           </div>
         </div>
 
+        <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-3 mb-8 text-sm text-white/70">
+          {LEGAL_LINKS.map((link) => (
+            <li key={link.to}><Link to={link.to} className="hover:text-white transition-colors">{link.label}</Link></li>
+          ))}
+        </ul>
+
         <div className="border-t border-white/10 pt-8 md:pt-12 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-white/30 text-[10px] uppercase tracking-[0.2em] font-medium">
+          <p className="text-white/70 text-xs uppercase tracking-[0.2em] font-medium">
             © 2026 Coolzo Professional AC Services. All Rights Reserved.
           </p>
           <div className="flex items-center gap-3">
             <div className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-pulse" />
-            <p className="text-brand-gold text-[10px] uppercase tracking-[0.2em] font-bold">Authorized Professional Service Network</p>
+            <p className="text-brand-gold text-xs uppercase tracking-[0.2em] font-bold">Authorized Professional Service Network</p>
           </div>
         </div>
       </div>
