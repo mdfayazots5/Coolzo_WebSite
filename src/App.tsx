@@ -112,7 +112,7 @@ export default function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        {/* Customers sign in with a one-time code, so there is no password to ask a link for. */}
+        {/* Nothing can send a reset link yet: the office resets a password, and the sign-in page says so. */}
         <Route path="/forgot-password" element={<Navigate to="/login" replace />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/session-expired" element={<SessionExpired />} />

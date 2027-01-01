@@ -10,14 +10,7 @@ import PageHeader from "../components/PageHeader";
 import Section from "../components/Section";
 import Grid from "../components/Grid";
 import SnapshotImage from "../components/SnapshotImage";
-
-// Generic AMC benefits (explanatory marketing content, not data).
-const AMC_BENEFITS = [
-  "Scheduled preventive maintenance visits",
-  "Priority response during peak season",
-  "Discounted parts and repairs",
-  "Health check + digital report each visit",
-];
+import { amcBenefits } from "../utils/amcBenefits";
 
 export default function AMC() {
   const { user } = useAuth();
@@ -53,7 +46,7 @@ export default function AMC() {
         <PageHeader
           eyebrow="Annual maintenance"
           title="Keep your AC running all year"
-          intro="An AMC plan means scheduled servicing, priority support, and fewer breakdowns — for a fixed yearly price."
+          intro="An AMC plan means scheduled servicing and fewer breakdowns, for a fixed yearly price."
         />
 
         {/* AMC banner (CMS: amc.banner) — admin-published; falls back gracefully when unset. */}
@@ -112,7 +105,7 @@ export default function AMC() {
                       {plan.summary ?? "Comprehensive annual maintenance for your AC."}
                     </p>
                     <div className="space-y-3 mb-8 flex-grow">
-                      {AMC_BENEFITS.map((b) => (
+                      {amcBenefits(plan.serviceName).map((b) => (
                         <div key={b} className="flex items-start gap-3">
                           <Check size={16} className="text-brand-gold shrink-0 mt-0.5" />
                           <span className="text-sm text-brand-navy/70">{b}</span>
@@ -155,8 +148,8 @@ export default function AMC() {
                 </div>
                 <div>
                   <Clock className="text-brand-gold mb-3" size={22} />
-                  <h3 className="text-base font-serif text-brand-navy mb-1">Priority access</h3>
-                  <p className="text-brand-navy/70 text-base leading-relaxed">Members skip the queue, even in peak summer.</p>
+                  <h3 className="text-base font-serif text-brand-navy mb-1">Planned visits</h3>
+                  <p className="text-brand-navy/70 text-base leading-relaxed">Your AC is serviced on set visits through the year.</p>
                 </div>
               </div>
             </div>

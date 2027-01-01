@@ -1,81 +1,46 @@
 import React, { useState, FormEvent } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { User, Phone, ArrowRight, AlertCircle, CheckCircle2 } from "lucide-react";
+import { motion } from "motion/react";
+import { User, Phone, ArrowRight, AlertCircle } from "lucide-react";
 import AccountLinks from "../components/AccountLinks";
+import PasswordField from "../components/PasswordField";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-
-type Step = "form" | "otp";
+import { useOfficePhone } from "../hooks/useOfficePhone";
 
 export default function Register() {
   const navigate = useNavigate();
-  const { createAccount, loginOtp } = useAuth();
+  const { register } = useAuth();
+  const office = useOfficePhone();
 
-  // ── Step ──────────────────────────────────────────────────────────────────
-  const [step, setStep] = useState<Step>("form");
-
-  // ── Form Step ─────────────────────────────────────────────────────────────
-  const [formData, setFormData] = useState({
-    fullName: "",
-    mobile: "",
-  });
+  const [formData, setFormData] = useState({ fullName: "", mobile: "", password: "", confirm: "" });
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
-
-  // ── OTP Step ──────────────────────────────────────────────────────────────
-  const [otp, setOtp] = useState("");
-  const [isVerifying, setIsVerifying] = useState(false);
-
-  // ── Shared ────────────────────────────────────────────────────────────────
   const [error, setError] = useState<string | null>(null);
 
-  // ── Step 1: Create account → backend creates user + sends OTP ────────────
-  const handleCreateAccount = async (e: FormEvent) => {
-    e.preventDefault();
+  const set = (key: keyof typeof formData, value: string) => {
+    setFormData((prev) => ({ ...prev, [key]: value }));
     setError(null);
-    setIsCreating(true);
-    // Strip all non-digit characters so "+91 98765 43210" → "919876543210".
-    // The backend validator requires ^[0-9]{10,32}$.
-    const sanitizedMobile = formData.mobile.replace(/\D/g, "");
-    if (sanitizedMobile.length < 10 || sanitizedMobile.length > 13) {
-      setError("Enter a mobile number of 10 to 13 digits.");
-      setIsCreating(false);
-      return;
-    }
-    try {
-      await createAccount(formData.fullName, sanitizedMobile);
-      // Store sanitized number — the OTP verify step uses formData.mobile
-      setFormData((prev) => ({ ...prev, mobile: sanitizedMobile }));
-      // Account created. OTP has been sent to the mobile.
-      setStep("otp");
-    } catch (err: any) {
-      const msg: string = err?.message ?? "Failed to create account.";
-      if (msg.toLowerCase().includes("duplicate") || msg.toLowerCase().includes("already")) {
-        setError("An account with this mobile or email already exists. Try signing in instead.");
-      } else {
-        setError(msg);
-      }
-    } finally {
-      setIsCreating(false);
-    }
   };
 
-  // ── Step 2: Verify OTP → auto-login ──────────────────────────────────────
-  const handleVerifyOtp = async (e: FormEvent) => {
+  const handleCreateAccount = async (e: FormEvent) => {
     e.preventDefault();
-    if (otp.length < 6) {
-      setError("Please enter the 6-digit OTP.");
+    if (!/^[2-9]\d{9}$/.test(formData.mobile)) {
+      setError("Enter your 10-digit mobile number.");
+      return;
+    }
+    if (formData.password !== formData.confirm) {
+      setError("The two passwords do not match.");
       return;
     }
     setError(null);
-    setIsVerifying(true);
+    setIsCreating(true);
     try {
-      await loginOtp(formData.mobile.trim(), otp.trim());
+      await register(formData.fullName.trim(), formData.mobile, formData.password);
       navigate("/portal");
     } catch (err: any) {
-      setError(err?.message ?? "Invalid OTP. Please try again.");
+      setError(err?.message ?? "Failed to create account.");
     } finally {
-      setIsVerifying(false);
+      setIsCreating(false);
     }
   };
 
@@ -103,40 +68,16 @@ export default function Register() {
         {/* Card */}
         <div className="bg-white p-6 sm:p-10 md:p-12 rounded-xl border border-brand-gold/20 shadow-2xl">
 
-          {/* Step indicator */}
-          <div className="flex items-center gap-3 mb-8">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-              step === "form" ? "bg-brand-navy text-white" : "bg-green-500 text-white"
-            }`}>
-              {step === "otp" ? "✓" : "1"}
-            </div>
-            <div className={`flex-grow h-px transition-all ${step === "otp" ? "bg-brand-gold" : "bg-brand-navy/10"}`} />
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-              step === "otp" ? "bg-brand-navy text-white" : "bg-brand-navy/10 text-brand-navy/70"
-            }`}>
-              2
-            </div>
-          </div>
-
-          <AnimatePresence mode="wait">
-
-            {/* ── STEP 1: Account Details ─────────────────────────────────── */}
-            {step === "form" && (
-              <motion.div
-                key="form"
-                initial={{ opacity: 0, x: -16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 16 }}
-              >
+          <div>
                 <h1 className="text-2xl sm:text-3xl font-serif text-brand-navy mb-2">
                   Create account
                 </h1>
                 <p className="text-brand-navy/70 text-base mb-8">
-                  Fill in your details — we'll send a verification code to your mobile.
+                  Use your mobile number and choose a password.
                 </p>
 
                 {error && (
-                  <div className="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 flex items-start gap-3">
+                  <div role="alert" className="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 flex items-start gap-3">
                     <AlertCircle size={16} className="text-red-500 mt-0.5 shrink-0" />
                     <p className="text-xs text-red-600 font-medium">{error}</p>
                   </div>
@@ -156,7 +97,8 @@ export default function Register() {
                         type="text"
                         maxLength={128}
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        autoComplete="name"
+                        onChange={(e) => set("fullName", e.target.value)}
                         placeholder="John Doe"
                         className="w-full bg-white border border-brand-navy/30 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                       />
@@ -174,17 +116,32 @@ export default function Register() {
                         id="reg-mobile"
                         required
                         type="tel"
-                        maxLength={16}
+                        inputMode="numeric"
+                        autoComplete="username"
+                        maxLength={10}
                         value={formData.mobile}
-                        onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                        placeholder="+91 98765 43210"
+                        onChange={(e) => set("mobile", e.target.value.replace(/\D/g, "").slice(0, 10))}
+                        placeholder="10-digit mobile number"
                         className="w-full bg-white border border-brand-navy/30 rounded-lg pl-14 pr-6 py-4 text-brand-navy text-sm focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
                       />
                     </div>
-                    <p className="text-sm text-brand-navy/70">
-                      A one-time code will be sent to this number.
-                    </p>
                   </div>
+
+                  <PasswordField
+                    id="reg-password"
+                    label="Password"
+                    autoComplete="new-password"
+                    value={formData.password}
+                    onChange={(value) => set("password", value)}
+                    hint="At least 10 characters, with a small letter and a number."
+                  />
+                  <PasswordField
+                    id="reg-confirm"
+                    label="Confirm password"
+                    autoComplete="new-password"
+                    value={formData.confirm}
+                    onChange={(value) => set("confirm", value)}
+                  />
 
                   {/* Terms */}
                   <label className="flex items-start gap-3 cursor-pointer py-2 min-h-[44px]">
@@ -213,92 +170,26 @@ export default function Register() {
                     disabled={isCreating || !termsAccepted}
                     className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-40"
                   >
-                    {isCreating ? "Creating Account..." : "Continue — Send OTP"}
+                    {isCreating ? "Creating account..." : "Create account"}
                     <ArrowRight size={16} />
                   </button>
                 </form>
-              </motion.div>
-            )}
+          </div>
 
-            {/* ── STEP 2: OTP Verification ────────────────────────────────── */}
-            {step === "otp" && (
-              <motion.div
-                key="otp"
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -16 }}
-              >
-                <div className="flex items-center gap-3 mb-2">
-                  <CheckCircle2 size={24} className="text-green-500 shrink-0" />
-                  <h2 className="text-2xl sm:text-3xl font-serif text-brand-navy">
-                    Verify number
-                  </h2>
-                </div>
-                <p className="text-brand-navy/70 text-base mb-8">
-                  A 6-digit code was sent to{" "}
-                  <span className="font-bold text-brand-navy">{formData.mobile}</span>.
-                  {" "}Enter it below to complete sign-up.
-                </p>
+          <p className="text-sm text-brand-navy/70 mt-6 text-center leading-relaxed">
+            Booked with us before? Call us on{" "}
+            <a href={office.tel} className="inline-block py-2 font-semibold text-brand-gold-deep underline underline-offset-4 whitespace-nowrap">
+              {office.phone}
+            </a>{" "}
+            and we will set up your sign-in.
+          </p>
 
-                {error && (
-                  <div className="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 flex items-start gap-3">
-                    <AlertCircle size={16} className="text-red-500 mt-0.5 shrink-0" />
-                    <p className="text-xs text-red-600 font-medium">{error}</p>
-                  </div>
-                )}
-
-                <form className="space-y-6" onSubmit={handleVerifyOtp}>
-                  <div className="space-y-2">
-                    <label htmlFor="reg-otp" className="block text-sm font-semibold text-brand-navy">
-                      Enter 6-Digit OTP
-                    </label>
-                    <input
-                      id="reg-otp"
-                      autoFocus
-                      required
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      value={otp}
-                      onChange={(e) => {
-                        setOtp(e.target.value.replace(/\D/g, ""));
-                        setError(null);
-                      }}
-                      placeholder="000000"
-                      className="w-full bg-white border border-brand-navy/30 rounded-lg px-6 py-5 text-brand-navy text-center text-3xl font-serif tracking-[0.6em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={otp.length < 6 || isVerifying}
-                    className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-40"
-                  >
-                    {isVerifying ? "Verifying..." : "Verify & Sign In"}
-                    <ArrowRight size={16} />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => { setStep("form"); setOtp(""); setError(null); }}
-                    className="w-full py-3 text-sm font-semibold text-brand-navy/70 hover:text-brand-navy transition-colors"
-                  >
-                    ← Change details
-                  </button>
-                </form>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Footer link */}
-          {step === "form" && (
-            <p className="text-center text-sm text-brand-navy/70 mt-8">
-              Already have an account?{" "}
-              <Link to="/login" className="font-semibold text-brand-gold-deep underline underline-offset-4 hover:text-brand-navy">
-                Sign in
-              </Link>
-            </p>
-          )}
+          <p className="text-center text-sm text-brand-navy/70 mt-6 pt-6 border-t border-brand-navy/10">
+            Already have an account?{" "}
+            <Link to="/login" className="font-semibold text-brand-gold-deep underline underline-offset-4 hover:text-brand-navy">
+              Sign in
+            </Link>
+          </p>
         </div>
 
         <AccountLinks />

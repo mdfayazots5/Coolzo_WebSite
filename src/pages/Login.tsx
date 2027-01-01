@@ -1,78 +1,38 @@
-import React, { useState, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import React, { useState } from "react";
+import { motion } from "motion/react";
 import { Phone, ArrowRight, AlertCircle } from "lucide-react";
 import AccountLinks from "../components/AccountLinks";
+import PasswordField from "../components/PasswordField";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { useOfficePhone } from "../hooks/useOfficePhone";
 import { getDashboardRoute } from "../utils/roleRoutes";
 
 export default function Login() {
-  const [otpSent, setOtpSent] = useState(false);
-  const [timer, setTimer] = useState(0);
   const [mobile, setMobile] = useState("");
-  const [otp, setOtp] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSendingOtp, setIsSendingOtp] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const { loginOtp, sendOtp } = useAuth();
+  const { login } = useAuth();
+  const office = useOfficePhone();
 
-  const startResendTimer = () => {
-    setTimer(30);
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setTimer((t) => {
-        if (t <= 1) {
-          clearInterval(timerRef.current!);
-          return 0;
-        }
-        return t - 1;
-      });
-    }, 1000);
-  };
-
-  const handleSendOtp = async () => {
-    if (mobile.length !== 10) {
-      setError("Please enter a valid 10-digit mobile number.");
-      return;
-    }
-    setError(null);
-    setIsSendingOtp(true);
-    try {
-      await sendOtp(mobile.trim());
-      setOtpSent(true);
-      setOtp("");
-      startResendTimer();
-    } catch (err: any) {
-      const status = (err as any)?.status;
-      if (status === 404) {
-        setError("No account found with this number. Please register first.");
-      } else {
-        setError(err?.message ?? "Failed to send OTP. Please try again.");
-      }
-    } finally {
-      setIsSendingOtp(false);
-    }
-  };
-
-  const handleVerifyAndLogin = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Before a code is sent, the form's one button (and Enter) sends it.
-    if (!otpSent) {
-      await handleSendOtp();
+    if (mobile.length !== 10) {
+      setError("Enter your 10-digit mobile number.");
       return;
     }
-    if (!otp || otp.length < 6) {
-      setError("Please enter the 6-digit OTP.");
+    if (!password) {
+      setError("Enter your password.");
       return;
     }
     setError(null);
     setIsSubmitting(true);
     try {
-      const currentUser = await loginOtp(mobile.trim(), otp.trim());
+      const currentUser = await login(mobile, password);
       // Honour ?returnUrl if present (set by ProtectedRoute when an
       // unauthenticated user tried to deep-link into the portal).
       // Fall back to the role-based dashboard if no returnUrl exists.
@@ -82,7 +42,7 @@ export default function Login() {
         : getDashboardRoute(currentUser);
       navigate(destination, { replace: true });
     } catch (err: any) {
-      setError(err?.message ?? "Invalid OTP. Please try again.");
+      setError(err?.status === 401 ? "Wrong mobile number or password." : err?.message ?? "Sign-in failed. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -115,17 +75,17 @@ export default function Login() {
             Welcome back
           </h1>
           <p className="text-center text-brand-navy/70 text-base mb-8">
-            Enter your mobile number to receive a one-time code.
+            Sign in with your mobile number and password.
           </p>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 flex items-start gap-3">
+            <div role="alert" className="bg-red-50 border border-red-200 p-4 rounded-lg mb-6 flex items-start gap-3">
               <AlertCircle size={16} className="text-red-500 mt-0.5 shrink-0" />
               <p className="text-xs text-red-600 font-medium">{error}</p>
             </div>
           )}
 
-          <form className="space-y-6" onSubmit={handleVerifyAndLogin}>
+          <form className="space-y-6" onSubmit={handleSubmit} noValidate>
             {/* Mobile Number */}
             <div className="space-y-2">
               <label htmlFor="login-mobile" className="block text-sm font-semibold text-brand-navy">
@@ -138,16 +98,12 @@ export default function Login() {
                     required
                     type="tel"
                     inputMode="numeric"
+                    autoComplete="username"
                     maxLength={10}
                     value={mobile}
                     onChange={(e) => {
-                      const digits = e.target.value.replace(/\D/g, "").slice(0, 10);
-                      setMobile(digits);
+                      setMobile(e.target.value.replace(/\D/g, "").slice(0, 10));
                       setError(null);
-                      if (otpSent) {
-                        setOtpSent(false);
-                        setOtp("");
-                      }
                     }}
                     placeholder="10-digit mobile number"
                     className="w-full bg-white border border-brand-navy/30 rounded-lg pl-12 pr-4 py-4 text-brand-navy text-base focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
@@ -155,67 +111,31 @@ export default function Login() {
                 </div>
             </div>
 
-            {/* OTP Entry — slides in after send */}
-            <AnimatePresence>
-              {otpSent && (
-                <motion.div
-                  key="otp"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="overflow-hidden"
-                >
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap justify-between items-center gap-1">
-                      <label htmlFor="login-otp" className="text-sm font-semibold text-brand-navy">
-                        6-digit code
-                      </label>
-                      <span className="text-sm text-brand-navy/70">
-                        Sent to {mobile}
-                      </span>
-                    </div>
-                    <input
-                      id="login-otp"
-                      autoFocus
-                      required
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      value={otp}
-                      onChange={(e) => {
-                        setOtp(e.target.value.replace(/\D/g, ""));
-                        setError(null);
-                      }}
-                      placeholder="000000"
-                      className="w-full bg-white border border-brand-navy/30 rounded-lg px-6 py-4 text-brand-navy text-center text-2xl font-serif tracking-[0.5em] focus:outline-none focus:border-brand-gold focus-visible:ring-2 focus-visible:ring-brand-gold/60 transition-colors"
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <PasswordField
+              id="login-password"
+              label="Password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(value) => { setPassword(value); setError(null); }}
+            />
 
             <button
               type="submit"
-              disabled={isSubmitting || isSendingOtp}
+              disabled={isSubmitting}
               className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl flex items-center justify-center gap-3 disabled:cursor-wait"
             >
-              {otpSent
-                ? isSubmitting ? "Verifying..." : "Verify and sign in"
-                : isSendingOtp ? "Sending..." : "Send code"}
+              {isSubmitting ? "Signing in..." : "Sign in"}
               <ArrowRight size={16} />
             </button>
-
-            {otpSent && (
-              <button
-                type="button"
-                onClick={handleSendOtp}
-                disabled={timer > 0 || isSendingOtp}
-                className="w-full min-h-[44px] text-sm font-semibold text-brand-navy underline underline-offset-4 disabled:no-underline disabled:text-brand-navy/70"
-              >
-                {timer > 0 ? `Resend code in ${timer}s` : "Resend code"}
-              </button>
-            )}
           </form>
+
+          <p className="text-sm text-brand-navy/70 mt-6 text-center leading-relaxed">
+            Forgot your password, or never set one? Call us on{" "}
+            <a href={office.tel} className="inline-block py-2 font-semibold text-brand-gold-deep underline underline-offset-4 whitespace-nowrap">
+              {office.phone}
+            </a>{" "}
+            and the office will reset it for you.
+          </p>
 
           <p className="text-center text-sm text-brand-navy/70 mt-8 pt-6 border-t border-brand-navy/10">
             New to Coolzo?{" "}

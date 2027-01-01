@@ -10,13 +10,13 @@ import {
   Wrench,
   ArrowRight,
   ShieldCheck,
-  Smartphone,
   Flame,
 } from "lucide-react";
 import { useLocation, Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 import type { BookingSummaryResponse } from "../types/booking";
 import { useAuth } from "../contexts/AuthContext";
+import { useOfficePhone } from "../hooks/useOfficePhone";
 
 interface ConfirmationState {
   booking: BookingSummaryResponse;
@@ -65,6 +65,7 @@ export default function BookingConfirmation() {
   const [copied, setCopied] = useState(false);
   const { user, loading } = useAuth();
   const isLoggedIn = !!user;
+  const office = useOfficePhone();
 
   // Opened from a saved or shared address: a signed-in customer goes to the booking itself,
   // which is loaded from the server.
@@ -113,7 +114,7 @@ export default function BookingConfirmation() {
             transition={{ delay: 0.18 }}
             className="text-base text-[#6B7080]"
           >
-            We've received your request and will assign a technician shortly.
+            We've received your request and will assign a technician.
           </motion.p>
         </div>
 
@@ -239,54 +240,6 @@ export default function BookingConfirmation() {
           </div>
         </motion.div>
 
-        {/* ── What happens next ────────────────────────────────────────────── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.38 }}
-          className="bg-white rounded-2xl border border-slate-100 shadow-sm mb-6 p-6"
-        >
-          <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-5">
-            What Happens Next
-          </p>
-          <div className="space-y-5">
-            {[
-              {
-                icon: <ShieldCheck size={15} />,
-                title: "Technician assigned within 2 hours",
-                desc: "A verified, background-checked technician will be assigned to your booking.",
-              },
-              {
-                icon: <Smartphone size={15} />,
-                title: "WhatsApp confirmation sent",
-                desc: `You'll receive the technician's profile and ETA on +91 ${booking.mobileNumber}.`,
-              },
-              {
-                icon: <Clock size={15} />,
-                title: "30-minute arrival call",
-                desc: "Our technician will call ahead before arriving at your location.",
-              },
-            ].map((step, i) => (
-              <div key={i} className="flex items-start gap-4 relative">
-                {i < 2 && (
-                  <div className="absolute left-[17px] top-9 w-px h-5 bg-slate-200" />
-                )}
-                <div className="w-9 h-9 rounded-xl bg-brand-gold/10 flex items-center justify-center text-brand-gold shrink-0">
-                  {step.icon}
-                </div>
-                <div className="pt-1">
-                  <p className="text-sm font-semibold text-brand-navy leading-snug">
-                    {step.title}
-                  </p>
-                  <p className="text-base text-[#6B7080] mt-0.5 leading-relaxed">
-                    {step.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
         {/* ── CTA — portal for logged-in users, register for guests ──────── */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -313,17 +266,17 @@ export default function BookingConfirmation() {
           ) : (
             <>
               <p className="text-sm font-bold text-brand-navy mb-1">
-                Track your booking in real-time
+                See this booking online
               </p>
               <p className="text-base text-[#6B7080] mb-5 leading-relaxed">
-                Create a free account to follow your technician live, view service history, and get faster bookings next time.
+                Call us and we will set up a sign-in for your mobile number.
               </p>
-              <Link
-                to="/register"
+              <a
+                href={office.tel}
                 className="inline-flex items-center gap-2 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold px-8 py-3.5 rounded-xl hover:bg-brand-gold hover:text-brand-navy transition-all shadow-sm"
               >
-                Create Free Account <ArrowRight size={13} />
-              </Link>
+                Call {office.phone}
+              </a>
             </>
           )}
         </motion.div>

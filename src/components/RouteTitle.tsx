@@ -33,7 +33,7 @@ const EXACT_TITLES: Record<string, string> = {
   "/portal/profile": "My Profile",
   "/portal/addresses": "My Addresses",
   "/portal/notifications": "Notifications",
-  "/portal/referral": "Refer & Earn",
+  "/portal/referral": "Refer a friend",
 };
 
 // Prefix matches for dynamic/detail routes (checked longest-first so the most specific wins).

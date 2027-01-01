@@ -70,7 +70,7 @@ export default function Contact() {
         <PageHeader
           eyebrow="Get in touch"
           title="We're here to help"
-          intro="Emergency repair, a quote, or a question — reach us by phone, WhatsApp, or the form. We respond fast."
+          intro="Emergency repair, a quote, or a question — reach us by phone, WhatsApp, or the form."
         />
 
         <div className="grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-x-16 gap-y-8">
@@ -101,7 +101,7 @@ export default function Contact() {
               <Clock className={CARD_ICON} size={22} />
               <div className="min-w-0">
                 <p className={CARD_LABEL}>Hours</p>
-                <p className="text-base font-serif text-brand-navy">8 am to 10 pm</p>
+                <p className="text-base font-serif text-brand-navy">Every day, 8 am to 10 pm</p>
               </div>
             </div>
           </div>

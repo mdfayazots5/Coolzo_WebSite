@@ -12,12 +12,12 @@ import type {
  */
 export const AuthService = {
   /**
-   * Login with email / password.
+   * Sign in with mobile number and password.
    * Stores tokens and returns the current user.
    */
-  async loginEmail(email: string, password: string): Promise<CurrentUserResponse> {
+  async login(mobileNumber: string, password: string): Promise<CurrentUserResponse> {
     const tokenData: AuthTokenResponse = await apiClient.post('/api/auth/login', {
-      userNameOrEmail: email,
+      userNameOrEmail: mobileNumber,
       password,
     });
 
@@ -25,62 +25,10 @@ export const AuthService = {
     return AuthService.getMe();
   },
 
-  /**
-   * Send an OTP to the given mobile number.
-   */
-  async sendOtp(mobileNumber: string): Promise<void> {
-    await apiClient.post('/api/auth/otp/send', { phone: mobileNumber });
-  },
-
-  /**
-   * Verify OTP and log the user in.
-   * Stores tokens and returns the current user.
-   */
-  async loginOtp(mobileNumber: string, otp: string): Promise<CurrentUserResponse> {
-    const tokenData: AuthTokenResponse = await apiClient.post('/api/auth/otp/verify', {
-      phone: mobileNumber,
-      otp,
-    });
-
-    tokenStorage.setTokens(tokenData.accessToken, tokenData.refreshToken);
-    return AuthService.getMe();
-  },
-
-  /**
-   * Create a new customer account then immediately send an OTP to the mobile.
-   *
-   * Flow: POST /api/customer-auth/register → POST /api/auth/otp/send
-   * The account must exist BEFORE otp/send is called (backend throws 404 otherwise).
-   * Call loginOtp() once the user submits the 6-digit code.
-   */
-  async createAccount(
-    customerName: string,
-    mobileNumber: string,
-  ): Promise<void> {
-    // Step 1 — create the account (no password — backend generates temp).
-    // Registration involves 5 sequential remote DB calls (reads + SaveChanges);
-    // use a longer per-call timeout to avoid false timeouts on cold connections.
-    await apiClient.post(
-      '/api/customer-auth/register',
-      { customerName, mobileNumber },
-      { timeout: 30000 },
-    );
-
-    // Step 2 — now that the user exists, send the OTP
-    await apiClient.post('/api/auth/otp/send', { phone: mobileNumber });
-  },
-
-  /**
-   * @deprecated — replaced by createAccount() + loginOtp() two-step flow.
-   * Kept to avoid breaking any other callers; delegates to createAccount + loginOtp.
-   */
-  async register(
-    customerName: string,
-    mobileNumber: string,
-    otp: string,
-  ): Promise<CurrentUserResponse> {
-    await AuthService.createAccount(customerName, mobileNumber);
-    return AuthService.loginOtp(mobileNumber, otp);
+  /** Create a customer account with a password. Sign in with login() afterwards. */
+  async register(customerName: string, mobileNumber: string, password: string): Promise<void> {
+    // several database round trips: allow longer than the default timeout
+    await apiClient.post('/api/auth/register', { customerName, mobileNumber, password }, { timeout: 30000 });
   },
 
   /**

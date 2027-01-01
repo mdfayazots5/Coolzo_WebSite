@@ -17,6 +17,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { ProfileService } from "../../services/profileService";
 import type { CustomerProfileResponse } from "../../types/auth";
 import PageHeader from "./PageHeader";
+import ChangePassword from "./ChangePassword";
 
 export default function Profile() {
   const { logout } = useAuth();
@@ -221,7 +222,7 @@ export default function Profile() {
               </div>
             </div>
 
-            {/* Mobile — read-only (OTP login anchor + technician coordination) */}
+            {/* Mobile — read-only (sign-in name + technician coordination) */}
             <div className="space-y-1.5">
               <label htmlFor="profile-mobile" className="text-sm font-semibold text-brand-navy">
                 Mobile number
@@ -278,6 +279,8 @@ export default function Profile() {
         </form>
 
       </div>
+
+      <ChangePassword />
 
       {/* ── Account Settings ──────────────────────────────────────────────────── */}
       <div className="mt-6 sm:mt-8">

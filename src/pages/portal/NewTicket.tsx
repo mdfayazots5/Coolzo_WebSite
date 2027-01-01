@@ -97,8 +97,7 @@ export default function NewTicket() {
             {createdTicketNumber}
           </p>
           <p className="text-[#6B7080] text-sm mb-10 leading-relaxed">
-            Your support request has been received. Our team typically responds within 4 working hours.
-            You can track the progress in your tickets list.
+            Your support request has been received. You can track the progress in your tickets list.
           </p>
           <div className="space-y-4">
             <button
@@ -209,11 +208,7 @@ export default function NewTicket() {
             {showErrors && !form.description.trim() && <p role="alert" className="text-sm text-red-600">Describe the problem.</p>}
           </div>
 
-          <div className="pt-8 border-t border-brand-navy/5 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex items-center gap-4 text-[#6B7080]">
-              <AlertCircle size={18} className="text-brand-gold" />
-              <p className="text-sm">Expected response time: 4 hours</p>
-            </div>
+          <div className="pt-8 border-t border-brand-navy/5 flex flex-col md:flex-row items-center justify-end gap-8">
             {submitError && <p role="alert" className="text-sm text-red-600">{submitError}</p>}
             <button
               type="submit"

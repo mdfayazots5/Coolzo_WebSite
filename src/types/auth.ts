@@ -15,6 +15,8 @@ export interface CurrentUserResponse {
   roles: string[];
   permissions: string[];
   customerId?: number;
+  /** True after the office reset the password: the customer has to choose a new one. */
+  mustChangePassword?: boolean;
 }
 
 /** Customer profile — from GET /api/customers/me/profile */

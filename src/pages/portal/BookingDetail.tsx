@@ -351,8 +351,8 @@ export default function BookingDetail() {
             <ShieldCheck className="text-brand-gold mb-4" size={24} />
             <h4 className="text-sm font-bold text-brand-navy mb-2">Coolzo Protection</h4>
             <p className="text-xs text-[#6B7080] leading-relaxed mb-6">
-              This service is covered by our 30-day workmanship guarantee. If the issue persists, we'll
-              fix it for free.
+              Repair work carries a 30-day warranty and replaced parts a 90-day warranty. Revisits within
+              this time are free.
             </p>
             <Link
               to="/why-coolzo"

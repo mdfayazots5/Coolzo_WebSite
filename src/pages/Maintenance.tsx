@@ -1,7 +1,10 @@
 import { motion } from "motion/react";
-import { Settings, Clock, Mail, MessageSquare } from "lucide-react";
+import { Settings, Phone } from "lucide-react";
+import { useOfficePhone } from "../hooks/useOfficePhone";
 
 export default function Maintenance() {
+  const office = useOfficePhone();
+
   return (
     <div className="min-h-screen bg-brand-navy flex items-center justify-center p-6 overflow-hidden relative">
       {/* Animated Background Elements */}
@@ -30,24 +33,10 @@ export default function Maintenance() {
             We are currently enhancing our platform to serve you better. We expect to be back online shortly. Thank you for your patience.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-lg mx-auto mb-24">
-            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
-              <Clock size={24} className="text-brand-gold mx-auto mb-4" />
-              <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-1">Expected Back By</p>
-              <p className="text-lg font-serif text-white">06:00 AM IST</p>
-            </div>
-            <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
-              <Mail size={24} className="text-brand-gold mx-auto mb-4" />
-              <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-1">Urgent Inquiries</p>
-              <p className="text-lg font-serif text-white">support@coolzo.com</p>
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-12">
-            <div className="flex items-center gap-3 text-white/70">
-              <MessageSquare size={16} />
-              <span className="text-xs uppercase tracking-widest font-bold">24/7 Priority Support Active</span>
-            </div>
+          <div className="max-w-xs mx-auto p-8 bg-white/5 border border-white/10 rounded-xl">
+            <Phone size={24} className="text-brand-gold mx-auto mb-4" />
+            <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-1">Urgent? Call us</p>
+            <a href={office.tel} className="inline-block py-2 text-lg font-serif text-white underline underline-offset-4">{office.phone}</a>
           </div>
         </motion.div>
       </div>

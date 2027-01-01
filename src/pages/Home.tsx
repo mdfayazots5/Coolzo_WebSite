@@ -552,7 +552,7 @@ export default function Home() {
               </div>
               <h2 className="font-serif text-white mb-4">Ready for reliable cooling?</h2>
               <p className="text-white/60 text-base mb-9 leading-relaxed font-light">
-                Book a certified technician now — on-time arrival and a clean-work guarantee on every visit.
+                Book a certified technician now.
               </p>
               <Link
                 to={bookingPath}

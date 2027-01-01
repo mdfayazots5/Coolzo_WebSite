@@ -37,7 +37,7 @@ export default function Terms() {
           <section>
             <h2 className="text-2xl font-serif text-brand-navy mb-6">2. Service Guarantee</h2>
             <p>
-              Coolzo provides a 30-day workmanship guarantee on all precision repairs. This guarantee covers the specific issue addressed during the service. It does not cover new issues or damage caused by external factors after the service is completed.
+              Coolzo provides a 30-day warranty on repair work and a 90-day warranty on replaced parts. Revisits within this time are free. The warranty covers the specific issue addressed during the service. It does not cover new issues or damage caused by external factors after the service is completed.
             </p>
           </section>
 

@@ -61,6 +61,11 @@ export default function ProtectedRoute({ allowedRoles }: ProtectedRouteProps) {
     return <Navigate to={`/login?returnUrl=${returnUrl}`} replace />;
   }
 
+  // A password the office set is only for getting in: the customer chooses their own before anything else.
+  if (user.mustChangePassword && location.pathname !== '/portal/profile') {
+    return <Navigate to="/portal/profile" replace />;
+  }
+
   // ── 3. Authenticated but missing required role ────────────────────────────
   if (allowedRoles && allowedRoles.length > 0 && !hasRole(user, allowedRoles)) {
     return <Navigate to={getDashboardRoute(user)} replace />;

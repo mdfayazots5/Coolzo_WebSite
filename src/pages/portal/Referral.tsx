@@ -5,10 +5,8 @@ import {
   Copy,
   MessageSquare,
   CheckCircle2,
-  ArrowRight,
   TrendingUp,
   Users,
-  Award,
   Loader2,
   Sparkles,
 } from "lucide-react";
@@ -24,8 +22,6 @@ function formatDate(dateStr: string): string {
     day: "numeric", month: "short", year: "numeric",
   });
 }
-
-const AMBASSADOR_GOAL = 5;
 
 export default function Referral() {
   const [stats, setStats] = useState<ReferralStatsResponse | null>(null);
@@ -82,13 +78,11 @@ export default function Referral() {
   const handleWhatsApp = () => {
     const text = referralLink
       ? `Use my Coolzo referral link: ${referralLink}`
-      : `Use my Coolzo referral code: ${referralCode} and get ₹500 off your first service!`;
+      : `Use my Coolzo referral code: ${referralCode}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   const referrals = stats?.referrals ?? [];
-  const successfulReferrals = stats?.successfulReferrals ?? 0;
-  const ambassadorProgress = Math.min(successfulReferrals / AMBASSADOR_GOAL, 1);
   const featuredOffers = offers.slice(0, 3);
 
   if (loading) {
@@ -102,8 +96,8 @@ export default function Referral() {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="mb-8 lg:mb-12 text-center sm:text-left">
-        <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">Refer & Earn</h1>
-        <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Grow the elite circle</p>
+        <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">Refer a friend</h1>
+        <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Share your referral code</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-12">
@@ -112,26 +106,13 @@ export default function Referral() {
           <div className="bg-brand-navy rounded-xl p-8 sm:p-12 lg:p-20 text-white relative overflow-hidden shadow-2xl mb-12">
             <div className="absolute top-0 right-0 w-1/3 h-full bg-white/5 -skew-x-12 translate-x-1/2" />
             <div className="relative z-10 text-center lg:text-left">
-              <div className="flex flex-col lg:flex-row items-center gap-6 mb-10">
-                <div className="p-4 bg-brand-gold rounded-xl shrink-0">
-                  <Gift className="text-brand-navy" size={28} />
-                </div>
-                <p className="text-xs uppercase tracking-[0.4em] font-bold text-brand-gold animate-pulse tracking-wide">
-                  Limited Time Professional Engagement
-                </p>
+              <div className="inline-block p-4 bg-brand-gold rounded-xl mb-8">
+                <Gift className="text-brand-navy" size={28} />
               </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif mb-8 leading-tight">
-                Give ₹500, <br className="hidden lg:block" /> Get ₹500.
-              </h2>
-              <p className="text-white/60 text-base sm:text-lg mb-12 font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
-                Invite your network to experience premium AC care. They get a special introductory discount,
-                and you earn credits for your next professional service visit.
-              </p>
 
               <div className="bg-white/5 p-6 sm:p-10 rounded-xl border border-white/10 max-w-2xl mx-auto lg:mx-0">
                 <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-4">
-                  Your Professional Referral Code
+                  Your referral code
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <div className="flex-grow bg-white/10 border border-white/20 px-6 py-4 rounded-xl text-lg sm:text-xl font-serif tracking-widest flex items-center justify-between overflow-hidden">
@@ -153,6 +134,7 @@ export default function Referral() {
                     </button>
                     <button
                       onClick={handleWhatsApp}
+                      aria-label="Share on WhatsApp"
                       disabled={referralCode === "—"}
                       className="p-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all flex items-center justify-center shadow-lg disabled:opacity-50"
                     >
@@ -161,28 +143,6 @@ export default function Referral() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* How it works */}
-          <div className="bg-white p-6 sm:p-10 rounded-xl border border-brand-navy/5 shadow-sm">
-            <h3 className="text-lg sm:text-xl font-serif text-brand-navy mb-8 sm:mb-10">How it works</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 md:gap-12">
-              {[
-                { step: "01", title: "Share Code", desc: "Send your unique referral code to your friends and family." },
-                { step: "02", title: "They Book",  desc: "They get ₹500 off their first premium service using your code." },
-                { step: "03", title: "You Earn",   desc: "You receive ₹500 in Coolzo credits once their service is done." },
-              ].map((item, i) => (
-                <div key={i} className="relative">
-                  <span className="text-5xl sm:text-6xl font-serif text-brand-navy/5 absolute -top-4 -left-2">
-                    {item.step}
-                  </span>
-                  <div className="relative z-10">
-                    <h4 className="text-sm font-bold text-brand-navy mb-3">{item.title}</h4>
-                    <p className="text-xs text-[#6B7080] leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
 
@@ -221,7 +181,7 @@ export default function Referral() {
                           {ref.status}
                         </span>
                         <p className="text-xs font-bold text-brand-navy">
-                          {ref.reward != null ? `₹${ref.reward.toLocaleString()} Earned` : "Pending"}
+                          {ref.reward != null ? `₹${ref.reward.toLocaleString()} Earned` : ""}
                         </p>
                       </div>
                     </div>
@@ -270,26 +230,6 @@ export default function Referral() {
                 </div>
               )}
             </div>
-          </div>
-
-          <div className="bg-brand-gold/10 p-8 rounded-xl border border-brand-gold/20">
-            <Award className="text-brand-gold mb-4" size={24} />
-            <h4 className="text-sm font-bold text-brand-navy mb-2">Elite Ambassador</h4>
-            <p className="text-xs text-[#6B7080] leading-relaxed mb-6">
-              Refer {AMBASSADOR_GOAL} friends to unlock the "Elite Ambassador" badge and get a free Luxury
-              Jet Wash for your entire home.
-            </p>
-            <div className="h-2 bg-white rounded-full overflow-hidden mb-2">
-              <motion.div
-                className="h-full bg-brand-gold"
-                initial={{ width: 0 }}
-                animate={{ width: `${ambassadorProgress * 100}%` }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-              />
-            </div>
-            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] text-right">
-              {successfulReferrals}/{AMBASSADOR_GOAL} Referrals
-            </p>
           </div>
 
           <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">

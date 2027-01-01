@@ -9,13 +9,9 @@ import type { CurrentUserResponse } from '../types/auth';
 export interface AuthContextType {
   user: CurrentUserResponse | null;
   loading: boolean;
-  loginEmail: (email: string, password: string) => Promise<CurrentUserResponse>;
-  loginOtp: (mobile: string, otp: string) => Promise<CurrentUserResponse>;
-  sendOtp: (mobile: string) => Promise<void>;
-  /** Create account + send OTP in one step. Call loginOtp() when user submits the code. */
-  createAccount: (name: string, mobile: string) => Promise<void>;
-  /** @deprecated Use createAccount() + loginOtp() instead. */
-  register: (name: string, mobile: string, otp: string) => Promise<void>;
+  login: (mobile: string, password: string) => Promise<CurrentUserResponse>;
+  /** Creates the account and signs the customer in. */
+  register: (name: string, mobile: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   /** Re-fetches the current user from the server (useful after profile updates). */
   refreshUser: () => Promise<void>;
@@ -53,38 +49,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('coolzo:signed-out', signedOut);
   }, []);
 
-  const loginEmail = useCallback(async (email: string, password: string): Promise<CurrentUserResponse> => {
-    const currentUser = await AuthService.loginEmail(email, password);
+  const login = useCallback(async (mobile: string, password: string): Promise<CurrentUserResponse> => {
+    const currentUser = await AuthService.login(mobile, password);
     setUser(currentUser);
     return currentUser;
   }, []);
 
-  const loginOtp = useCallback(async (mobile: string, otp: string): Promise<CurrentUserResponse> => {
-    const currentUser = await AuthService.loginOtp(mobile, otp);
-    setUser(currentUser);
-    return currentUser;
-  }, []);
-
-  const sendOtp = useCallback(async (mobile: string) => {
-    await AuthService.sendOtp(mobile);
-  }, []);
-
-  const createAccount = useCallback(
-    async (name: string, mobile: string) => {
-      await AuthService.createAccount(name, mobile);
-      // Account created + OTP sent — user is NOT logged in yet.
-      // Login happens when loginOtp() is called with the received code.
-    },
-    [],
-  );
-
-  const register = useCallback(
-    async (name: string, mobile: string, otp: string) => {
-      const currentUser = await AuthService.register(name, mobile, otp);
-      setUser(currentUser);
-    },
-    [],
-  );
+  const register = useCallback(async (name: string, mobile: string, password: string) => {
+    await AuthService.register(name, mobile, password);
+    await login(mobile, password);
+  }, [login]);
 
   const logout = useCallback(async () => {
     await AuthService.logout();
@@ -102,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, loading, loginEmail, loginOtp, sendOtp, createAccount, register, logout, refreshUser }}
+      value={{ user, loading, login, register, logout, refreshUser }}
     >
       {!loading && children}
     </AuthContext.Provider>

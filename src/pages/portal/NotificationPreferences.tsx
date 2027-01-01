@@ -7,7 +7,6 @@ import {
   Smartphone,
   CheckCircle2,
   ShieldCheck,
-  Info,
   Lock,
   Loader2,
 } from "lucide-react";
@@ -230,13 +229,6 @@ export default function NotificationPreferences() {
         </div>
       </div>
 
-      <div className="mt-12 p-8 bg-white rounded-xl border border-brand-navy/5 shadow-sm flex gap-6">
-        <Info size={24} className="text-brand-gold shrink-0" />
-        <p className="text-xs text-[#6B7080] leading-relaxed">
-          Note: Certain critical communications such as security OTPs, account recovery links, and legal notices are
-          mandatory and will be sent via Email and SMS regardless of these settings.
-        </p>
-      </div>
     </div>
   );
 }

@@ -5,11 +5,9 @@ import PageHeader from "../components/PageHeader";
 
 const comparison = [
   { feature: "Technician Training", market: "General Experience", coolzo: "Brand-Specific Certification" },
-  { feature: "Service Window", market: "4-6 Hour Window", coolzo: "Strict 90-Minute Window" },
   { feature: "Spare Parts", market: "Generic/Compatible", coolzo: "100% OEM Genuine Only" },
   { feature: "Cleanliness", market: "Basic Cleanup", coolzo: "Professional Protocol" },
   { feature: "Digital Integration", market: "Paper Receipts", coolzo: "Real-Time Web Tracking" },
-  { feature: "Warranty", market: "30 Days Limited", coolzo: "90 Days Comprehensive" },
 ];
 
 export default function WhyCoolzo() {
@@ -71,8 +69,7 @@ export default function WhyCoolzo() {
             { title: "Professional Protocol", icon: <ShieldCheck className="text-brand-gold" size={32} />, desc: "Our technicians use floor protectors, wear shoe covers, and perform a 5-point sanitization after every service." },
             { title: "Digital Portal", icon: <Smartphone className="text-brand-gold" size={32} />, desc: "From real-time GPS tracking to digital health reports, your entire service history is managed in our modern web portal." },
             { title: "OEM Integrity", icon: <Gem className="text-brand-gold" size={32} />, desc: "We maintain direct supply lines with manufacturers to ensure every capacitor and fuse is 100% genuine." },
-            { title: "90-Min Precision", icon: <Clock className="text-brand-gold" size={32} />, desc: "We respect your time. If we're late beyond our 90-minute window, the service labor is on us." },
-            { title: "SLA Guarantee", icon: <ShieldCheck className="text-brand-gold" size={32} />, desc: "Our Service Level Agreements are professional promises of performance, response time, and quality." }
+            { title: "Warranty", icon: <ShieldCheck className="text-brand-gold" size={32} />, desc: "30 days on repair and 90 days on parts. Revisits within this time are free." }
           ].map((point, i) => (
             <motion.div 
               key={i}

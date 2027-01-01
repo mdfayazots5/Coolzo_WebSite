@@ -1,3 +1,4 @@
+import { amcBenefits } from "../../utils/amcBenefits";
 import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import {
@@ -66,18 +67,15 @@ export default function AMCDashboard() {
             <ShieldCheck size={64} className="text-brand-gold mx-auto mb-8" />
             <h2 className="text-4xl font-serif text-brand-navy mb-6">No Active Protection Plan.</h2>
             <p className="text-[#6B7080] text-lg mb-12 leading-relaxed">
-              Your AC units are currently not covered by a Coolzo AMC. Join our circle of smart property owners for priority response, unlimited service calls, and proactive maintenance.
+              Your AC units are currently not covered by a Coolzo AMC. An AMC keeps them serviced through the year.
             </p>
 
-            <div className="grid md:grid-cols-3 gap-8 mb-12">
-              {[
-                { title: "Priority Response", icon: <Clock size={20} /> },
-                { title: "Unlimited Calls", icon: <ShieldCheck size={20} /> },
-                { title: "Free Spare Parts", icon: <ShieldCheck size={20} /> },
-              ].map((benefit, i) => (
-                <div key={i} className="p-6 bg-brand-navy/5 rounded-xl">
-                  <div className="text-brand-gold mb-3 flex justify-center">{benefit.icon}</div>
-                  <p className="text-xs uppercase tracking-widest font-bold text-brand-navy">{benefit.title}</p>
+            <div className="grid sm:grid-cols-2 gap-6 mb-12">
+              {["Basic", "Comprehensive"].map((plan) => (
+                <div key={plan} className="p-6 bg-brand-navy/5 rounded-xl">
+                  <ShieldCheck size={20} className="text-brand-gold mb-3 mx-auto" />
+                  <p className="text-sm font-bold text-brand-navy mb-1">{plan}</p>
+                  <p className="text-sm text-[#6B7080]">{amcBenefits(plan).join(", ")}</p>
                 </div>
               ))}
             </div>
@@ -244,10 +242,6 @@ export default function AMCDashboard() {
             </h3>
 
             <div className="space-y-4 mb-8">
-              <div className="flex items-center gap-4 text-sm text-[#6B7080]">
-                <Clock size={16} className="text-brand-gold" />
-                <span>10:00 AM – 02:00 PM</span>
-              </div>
               {amc.visits?.find((v) => v.visitStatus?.toLowerCase().includes('scheduled'))?.technicianName && (
                 <div className="flex items-center gap-4 text-sm text-[#6B7080]">
                   <User size={16} className="text-brand-gold" />
@@ -274,7 +268,7 @@ export default function AMCDashboard() {
               <h4 className="text-sm font-bold text-red-700 mb-2">Plan Expiring Soon</h4>
               <p className="text-xs text-red-600 leading-relaxed mb-6">
                 Your protection expires in {Math.max(0, daysToExpiry)} days. Renew now to avoid any lapse
-                in coverage and maintain your priority status.
+                in coverage.
               </p>
               <Link to={supportLink(`Renew AMC plan: ${amc.planName}`)} className="block text-center w-full bg-red-600 text-white py-4 rounded-lg text-sm font-semibold hover:bg-red-700 transition-all">
                 Request renewal
@@ -285,15 +279,13 @@ export default function AMCDashboard() {
           {/* AMC Benefits */}
           <div className="bg-brand-navy/5 p-8 rounded-xl">
             <h4 className="text-xs uppercase tracking-widest font-bold text-brand-navy mb-6">
-              Your Professional Benefits
+              What your plan includes
             </h4>
             <div className="space-y-4">
               {[
-                "Unlimited Service Calls",
-                "24/7 Priority Support",
-                "Free Spare Parts Replacement",
-                "Annual Gas Refill Included",
-                "Digital Health Reports",
+                `${amc.numberOfVisits} service visits in this contract`,
+                ...amcBenefits(amc.planName).filter((b) => !/visits/.test(b)),
+                "Digital service report after each visit",
               ].map((benefit, i) => (
                 <div key={i} className="flex items-center gap-3 text-xs text-[#6B7080]">
                   <CheckCircle2 size={14} className="text-brand-gold" />
