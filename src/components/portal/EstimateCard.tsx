@@ -38,7 +38,7 @@ export default function EstimateCard({ quotationId }: { quotationId: number }) {
     <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
       <div className="flex justify-between items-center mb-8">
         <h3 className="text-xl font-serif text-brand-navy">Service Estimate</h3>
-        <span className={`text-[9px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full ${
+        <span className={`text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full ${
           pending ? 'bg-brand-gold/10 text-brand-gold' : declined ? 'bg-red-50 text-red-500' : 'bg-green-50 text-green-600'
         }`}>
           {pending ? 'Awaiting Approval' : declined ? 'Declined' : 'Approved'}
@@ -53,7 +53,7 @@ export default function EstimateCard({ quotationId }: { quotationId: number }) {
         ))}
       </ul>
       <div className="pt-4 border-t border-brand-navy/5 flex justify-between items-end">
-        <span className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Total Estimate</span>
+        <span className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Total Estimate</span>
         <span className="text-2xl font-serif text-brand-navy">{money(quotation.grandTotalAmount)}</span>
       </div>
       {pending && (
@@ -62,7 +62,7 @@ export default function EstimateCard({ quotationId }: { quotationId: number }) {
             type="button"
             disabled={busy}
             onClick={() => void decide('approve')}
-            className="flex-grow bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all disabled:opacity-50"
+            className="flex-grow bg-brand-navy text-white py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all disabled:opacity-50"
           >
             Approve & Start Work
           </button>
@@ -70,7 +70,7 @@ export default function EstimateCard({ quotationId }: { quotationId: number }) {
             type="button"
             disabled={busy}
             onClick={() => void decide('reject')}
-            className="px-8 border border-brand-navy/10 text-brand-navy/40 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all disabled:opacity-50"
+            className="px-8 border border-brand-navy/10 text-[#6B7080] py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-red-50 hover:text-red-500 hover:border-red-200 transition-all disabled:opacity-50"
           >
             Decline
           </button>

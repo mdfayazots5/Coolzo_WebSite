@@ -18,16 +18,16 @@ export default function SessionExpired() {
           </div>
           
           <h1 className="text-3xl font-serif text-brand-navy mb-4">Session Expired.</h1>
-          <p className="text-brand-navy/50 text-sm mb-10 leading-relaxed">
+          <p className="text-[#6B7080] text-sm mb-10 leading-relaxed">
             For your security, your session has timed out due to inactivity. Please log in again to continue accessing your professional portal.
           </p>
 
-          <Link to="/login" className="w-full bg-brand-navy text-white py-5 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl flex items-center justify-center gap-3">
+          <Link to="/login" className="w-full bg-brand-navy text-white py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl flex items-center justify-center gap-3">
             <LogIn size={16} /> Log In Again <ArrowRight size={16} />
           </Link>
 
           <div className="mt-8 pt-8 border-t border-brand-navy/5">
-            <Link to="/" className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-navy transition-colors">
+            <Link to="/" className="text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-navy transition-colors">
               Return to Public Website
             </Link>
           </div>

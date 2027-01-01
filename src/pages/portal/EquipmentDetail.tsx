@@ -137,10 +137,10 @@ export default function EquipmentDetail() {
     return (
       <div className="max-w-5xl mx-auto text-center py-24">
         <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-        <p className="text-brand-navy/40 text-sm">AC unit not found.</p>
+        <p className="text-[#6B7080] text-sm">AC unit not found.</p>
         <Link
           to="/portal/equipment"
-          className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+          className="mt-6 inline-block text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
         >
           Back to AC units
         </Link>
@@ -172,7 +172,7 @@ export default function EquipmentDetail() {
             >
               <div className="flex items-center justify-between mb-8">
                 <h3 className="text-xl font-serif text-brand-navy">Edit AC unit</h3>
-                <button onClick={() => setShowEdit(false)} className="text-brand-navy/20 hover:text-brand-navy transition-colors">
+                <button onClick={() => setShowEdit(false)} className="text-[#6B7080] hover:text-brand-navy transition-colors">
                   <X size={20} />
                 </button>
               </div>
@@ -186,7 +186,7 @@ export default function EquipmentDetail() {
                   { label: "Serial Number", key: "serialNumber", placeholder: "e.g. SN-99281-CZ" },
                 ] as { label: string; key: keyof EditForm; placeholder: string }[]).map((field) => (
                   <div key={field.key} className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">{field.label}</label>
+                    <label className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">{field.label}</label>
                     <input
                       type="text"
                       value={editForm[field.key]}
@@ -201,14 +201,14 @@ export default function EquipmentDetail() {
               <div className="flex gap-4 mt-8">
                 <button
                   onClick={() => setShowEdit(false)}
-                  className="flex-1 py-4 border border-brand-navy/10 rounded-lg text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-navy transition-colors"
+                  className="flex-1 py-4 border border-brand-navy/10 rounded-lg text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-navy transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving || !editForm.name.trim()}
-                  className="flex-1 bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 bg-brand-navy text-white py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {saving ? <><Loader2 size={14} className="animate-spin" /> Saving...</> : "Save Changes"}
                 </button>
@@ -237,21 +237,21 @@ export default function EquipmentDetail() {
             >
               <Trash2 size={40} className="text-red-400 mx-auto mb-6" />
               <h3 className="text-xl font-serif text-brand-navy mb-3">Remove AC unit?</h3>
-              <p className="text-sm text-brand-navy/50 mb-8 leading-relaxed">
+              <p className="text-sm text-[#6B7080] mb-8 leading-relaxed">
                 This will permanently remove <strong>{unitName}</strong> from your AC units.
               </p>
               {formError && <p role="alert" className="mb-4 text-sm text-red-600">{formError}</p>}
               <div className="flex gap-4">
                 <button
                   onClick={() => setShowDeleteConfirm(false)}
-                  className="flex-1 py-4 border border-brand-navy/10 rounded-lg text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-navy transition-colors"
+                  className="flex-1 py-4 border border-brand-navy/10 rounded-lg text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-navy transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDelete}
                   disabled={deleting}
-                  className="flex-1 bg-red-500 text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-red-600 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="flex-1 bg-red-500 text-white py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-red-600 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {deleting ? <Loader2 size={14} className="animate-spin" /> : "Remove"}
                 </button>
@@ -265,14 +265,14 @@ export default function EquipmentDetail() {
       <div className="flex items-center justify-between mb-12">
         <Link
           to="/portal/equipment"
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors"
         >
           <ChevronLeft size={14} /> Back to AC units
         </Link>
         <div className="flex gap-3">
           <button
             onClick={() => openEdit(equipment)}
-            className="flex items-center gap-2 px-5 py-2 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
+            className="flex items-center gap-2 px-5 py-2 border border-brand-navy/10 rounded-lg text-xs uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
           >
             <Settings size={14} /> Edit Details
           </button>
@@ -294,14 +294,14 @@ export default function EquipmentDetail() {
             </div>
             <div className="text-center sm:text-left">
               <div className="flex items-center justify-center sm:justify-start gap-4 mb-3">
-                <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold">
+                <span className="text-xs uppercase tracking-[0.3em] font-bold text-brand-gold">
                   EQ-{equipment.equipmentId}
                 </span>
-                <span className="bg-brand-navy/5 text-brand-navy/40 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
+                <span className="bg-brand-navy/5 text-[#6B7080] px-3 py-1 rounded-full text-xs uppercase tracking-widest font-bold">
                   {unit.typeLabel}
                 </span>
                 {!equipment.isActive && (
-                  <span className="bg-red-50 text-red-400 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
+                  <span className="bg-red-50 text-red-400 px-3 py-1 rounded-full text-xs uppercase tracking-widest font-bold">
                     Inactive
                   </span>
                 )}
@@ -309,7 +309,7 @@ export default function EquipmentDetail() {
               <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-1">
                 {unitName}
               </h1>
-              <p className="text-sm text-brand-navy/40">
+              <p className="text-sm text-[#6B7080]">
                 {equipment.location ?? "No location set"} •{" "}
                 {equipment.purchaseDate ? `Installed ${installYear(equipment.purchaseDate)}` : "Install year not set"}
               </p>
@@ -317,7 +317,7 @@ export default function EquipmentDetail() {
           </div>
           <Link
             to="/book"
-            className="w-full md:w-auto text-center bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-navy hover:text-white transition-all shadow-xl"
+            className="w-full md:w-auto text-center bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-navy hover:text-white transition-all shadow-xl"
           >
             Book Service
           </Link>
@@ -325,19 +325,19 @@ export default function EquipmentDetail() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mt-12 pt-12 border-t border-brand-navy/5">
           <div>
-            <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Capacity</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Capacity</p>
             <p className="text-sm font-bold text-brand-navy">{equipment.capacity || "—"}</p>
           </div>
           <div>
-            <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Serial Number</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Serial Number</p>
             <p className="text-sm font-bold text-brand-navy">{equipment.serialNumber ?? "—"}</p>
           </div>
           <div>
-            <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Location Label</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Location Label</p>
             <p className="text-sm font-bold text-brand-navy">{equipment.location ?? "—"}</p>
           </div>
           <div>
-            <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Last Service</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Last Service</p>
             <p className="text-sm font-bold text-brand-navy">{formatDate(equipment.lastServiceDate)}</p>
           </div>
         </div>
@@ -351,12 +351,12 @@ export default function EquipmentDetail() {
             {/* Service history not available from equipment endpoint — link to bookings */}
             <div className="py-12 text-center">
               <Clock size={40} className="text-brand-navy/10 mx-auto mb-4" />
-              <p className="text-brand-navy/40 text-sm mb-6">
+              <p className="text-[#6B7080] text-sm mb-6">
                 Service history is tracked in your bookings.
               </p>
               <Link
                 to="/portal/bookings"
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
               >
                 View All Bookings <ArrowRight size={12} />
               </Link>
@@ -373,14 +373,14 @@ export default function EquipmentDetail() {
             </div>
             <div className="py-8 text-center">
               <CheckCircle2 size={32} className="text-brand-navy/10 mx-auto mb-3" />
-              <p className="text-xs text-brand-navy/40 leading-relaxed mb-4">
+              <p className="text-xs text-[#6B7080] leading-relaxed mb-4">
                 {equipment.purchaseDate
                   ? `Purchased ${formatDate(equipment.purchaseDate)}. Register your warranty to track coverage.`
                   : "Add your purchase date to check warranty coverage."}
               </p>
               <button
                 onClick={() => openEdit(equipment)}
-                className="text-[9px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+                className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
               >
                 {equipment.purchaseDate ? "Update Details" : "Add Purchase Date →"}
               </button>
@@ -393,13 +393,13 @@ export default function EquipmentDetail() {
               <div className="w-12 h-12 rounded-full border-4 border-brand-gold flex items-center justify-center text-brand-gold font-serif">
                 A+
               </div>
-              <p className="text-xs text-white/40 leading-relaxed">
+              <p className="text-xs text-white/70 leading-relaxed">
                 Your system is operating at peak efficiency based on the last diagnostic.
               </p>
             </div>
             <Link
               to="/book"
-              className="text-[9px] uppercase tracking-widest font-bold text-brand-gold hover:text-white transition-colors flex items-center gap-2"
+              className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-white transition-colors flex items-center gap-2"
             >
               Schedule Health Check <ArrowRight size={12} />
             </Link>

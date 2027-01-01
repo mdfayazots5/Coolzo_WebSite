@@ -105,13 +105,13 @@ export default function Register() {
 
           {/* Step indicator */}
           <div className="flex items-center gap-3 mb-8">
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
+            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
               step === "form" ? "bg-brand-navy text-white" : "bg-green-500 text-white"
             }`}>
               {step === "otp" ? "✓" : "1"}
             </div>
             <div className={`flex-grow h-px transition-all ${step === "otp" ? "bg-brand-gold" : "bg-brand-navy/10"}`} />
-            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
+            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
               step === "otp" ? "bg-brand-navy text-white" : "bg-brand-navy/10 text-brand-navy/70"
             }`}>
               2

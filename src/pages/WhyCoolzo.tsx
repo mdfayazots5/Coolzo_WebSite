@@ -31,7 +31,7 @@ export default function WhyCoolzo() {
                 <span className="block text-xs text-brand-gold">Coolzo</span>
                 {row.coolzo}
               </p>
-              <p className="px-4 py-3 text-sm text-brand-navy/70">
+              <p className="px-4 py-3 text-base text-brand-navy/70">
                 <span className="block text-xs">Standard market</span>
                 {row.market}
               </p>
@@ -52,7 +52,7 @@ export default function WhyCoolzo() {
                 </th>
               </tr>
             </thead>
-            <tbody className="text-[11px] sm:text-sm">
+            <tbody className="text-xs sm:text-sm">
               {comparison.map((row, i) => (
                 <tr key={i}>
                   <td className="p-4 sm:p-8 border-b border-brand-navy/5 font-serif text-sm sm:text-lg text-brand-navy">{row.feature}</td>

@@ -93,7 +93,7 @@ export default function ResetPassword() {
 
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="space-y-2">
-                    <label htmlFor="reset-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/70">
+                    <label htmlFor="reset-password" className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">
                       New Password
                     </label>
                     <div className="relative">
@@ -111,14 +111,14 @@ export default function ResetPassword() {
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-brand-navy/30 hover:text-brand-navy transition-colors"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#6B7080] hover:text-brand-navy transition-colors"
                       >
                         {showPassword ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
                       </button>
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="reset-confirm-password" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/70">
+                    <label htmlFor="reset-confirm-password" className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">
                       Confirm Password
                     </label>
                     <div className="relative">
@@ -160,7 +160,7 @@ export default function ResetPassword() {
                 </p>
                 <Link
                   to="/login"
-                  className="text-brand-gold-deep text-[10px] uppercase tracking-widest font-bold hover:text-brand-navy transition-colors"
+                  className="text-brand-gold-deep text-xs uppercase tracking-widest font-bold hover:text-brand-navy transition-colors"
                 >
                   Go to Login Now
                 </Link>

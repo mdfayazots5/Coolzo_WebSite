@@ -60,7 +60,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop nav (lg+) */}
-        <div className="hidden lg:flex items-center gap-8 text-[10px] uppercase tracking-[0.2em] font-bold">
+        <div className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-bold">
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -78,7 +78,7 @@ export default function Navbar() {
           {/* Book Service — desktop only (lg+); mobile uses the sticky MobileActionBar. */}
           <Link
             to={!loading && user ? "/portal/book" : "/book"}
-            className={`hidden lg:flex items-center gap-1.5 px-5 py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all duration-500 bg-brand-gold text-brand-navy ${
+            className={`hidden lg:flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs uppercase tracking-widest font-bold transition-all duration-500 bg-brand-gold text-brand-navy ${
               solidBg ? "hover:bg-brand-gold/80" : "hover:bg-white"
             }`}
           >
@@ -101,7 +101,7 @@ export default function Navbar() {
           {!loading && (
             <Link
               to={user ? "/portal" : "/login"}
-              className={`hidden md:flex items-center gap-2 px-6 py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all duration-500 ${
+              className={`hidden md:flex items-center gap-2 px-6 py-2 rounded-lg text-xs uppercase tracking-widest font-bold transition-all duration-500 ${
                 solidBg
                   ? "bg-brand-navy text-white hover:bg-brand-navy/90"
                   : "bg-white text-brand-navy hover:bg-brand-gold hover:text-white"
@@ -132,7 +132,7 @@ export default function Navbar() {
                 key={link.path}
                 to={link.path}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap flex-1 justify-center px-2 sm:px-4 py-2 rounded-full text-[10px] uppercase tracking-wide sm:tracking-widest font-bold transition-colors min-h-[44px] flex items-center ${
+                className={`whitespace-nowrap flex-1 justify-center px-2 sm:px-4 py-2 rounded-full text-xs uppercase tracking-wide sm:tracking-widest font-bold transition-colors min-h-[44px] flex items-center ${
                   active
                     ? "bg-brand-navy text-white"
                     : solidBg

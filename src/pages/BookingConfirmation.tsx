@@ -49,11 +49,11 @@ function DetailRow({
         {icon}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/30 mb-0.5">
+        <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-0.5">
           {label}
         </p>
         <p className="text-sm font-semibold text-brand-navy leading-snug">{value}</p>
-        {sub && <p className="text-xs text-brand-navy/40 mt-0.5">{sub}</p>}
+        {sub && <p className="text-xs text-[#6B7080] mt-0.5">{sub}</p>}
       </div>
     </div>
   );
@@ -111,7 +111,7 @@ export default function BookingConfirmation() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18 }}
-            className="text-sm text-brand-navy/50"
+            className="text-base text-[#6B7080]"
           >
             We've received your request and will assign a technician shortly.
           </motion.p>
@@ -130,7 +130,7 @@ export default function BookingConfirmation() {
 
           <div className="relative flex items-center justify-between gap-4">
             <div>
-              <p className="text-[9px] uppercase tracking-[0.25em] font-bold text-brand-gold mb-1.5">
+              <p className="text-xs uppercase tracking-[0.25em] font-bold text-brand-gold mb-1.5">
                 Booking Reference
               </p>
               <p className="text-xl sm:text-2xl font-bold text-white tracking-widest font-mono">
@@ -138,7 +138,7 @@ export default function BookingConfirmation() {
               </p>
               <div className="mt-2 inline-flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-full">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-                <span className="text-[10px] font-bold text-white/80 uppercase tracking-wider">
+                <span className="text-xs font-bold text-white/80 uppercase tracking-wider">
                   {booking.status}
                 </span>
               </div>
@@ -151,7 +151,7 @@ export default function BookingConfirmation() {
                 ? <Check size={16} className="text-brand-gold" strokeWidth={3} />
                 : <Copy size={16} className="text-white/60" />
               }
-              <span className="text-[9px] uppercase tracking-wider font-bold text-white/50">
+              <span className="text-xs uppercase tracking-wider font-bold text-white/70">
                 {copied ? "Copied" : "Copy"}
               </span>
             </button>
@@ -166,7 +166,7 @@ export default function BookingConfirmation() {
           className="bg-white rounded-2xl border border-slate-100 shadow-sm mb-6 overflow-hidden"
         >
           <div className="px-6 pt-5 pb-1">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/30">
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
               Booking Summary
             </p>
           </div>
@@ -208,7 +208,7 @@ export default function BookingConfirmation() {
           <div className="mx-6 mt-1 mb-5 rounded-xl bg-slate-50 border border-slate-100 px-5 py-4">
             {hasEmergency && (
               <>
-                <div className="flex justify-between items-center text-sm text-brand-navy/60 mb-1.5">
+                <div className="flex justify-between items-center text-sm text-[#6B7080] mb-1.5">
                   <span>Base service</span>
                   <span className="font-semibold">₹{basePrice.toLocaleString("en-IN")}</span>
                 </div>
@@ -225,14 +225,14 @@ export default function BookingConfirmation() {
             )}
             <div className="flex justify-between items-center">
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/30">
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                   Estimated Total
                 </p>
                 <p className="text-xl font-bold text-brand-navy mt-0.5">
                   ₹{booking.estimatedPrice.toLocaleString("en-IN")}
                 </p>
               </div>
-              <span className="text-[9px] uppercase tracking-widest font-bold px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full border border-amber-100">
+              <span className="text-xs uppercase tracking-widest font-bold px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full border border-amber-100">
                 Pay on service
               </span>
             </div>
@@ -246,7 +246,7 @@ export default function BookingConfirmation() {
           transition={{ delay: 0.38 }}
           className="bg-white rounded-2xl border border-slate-100 shadow-sm mb-6 p-6"
         >
-          <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/30 mb-5">
+          <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-5">
             What Happens Next
           </p>
           <div className="space-y-5">
@@ -278,7 +278,7 @@ export default function BookingConfirmation() {
                   <p className="text-sm font-semibold text-brand-navy leading-snug">
                     {step.title}
                   </p>
-                  <p className="text-xs text-brand-navy/40 mt-0.5 leading-relaxed">
+                  <p className="text-base text-[#6B7080] mt-0.5 leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -300,12 +300,12 @@ export default function BookingConfirmation() {
               <p className="text-sm font-bold text-brand-navy mb-1">
                 Track your booking live
               </p>
-              <p className="text-xs text-brand-navy/50 mb-5 leading-relaxed">
+              <p className="text-base text-[#6B7080] mb-5 leading-relaxed">
                 View your technician's status, service history, and manage all your bookings from your portal.
               </p>
               <Link
                 to="/portal/bookings"
-                className="inline-flex items-center gap-2 bg-brand-navy text-white text-[10px] uppercase tracking-widest font-bold px-8 py-3.5 rounded-xl hover:bg-brand-gold hover:text-brand-navy transition-all shadow-sm"
+                className="inline-flex items-center gap-2 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold px-8 py-3.5 rounded-xl hover:bg-brand-gold hover:text-brand-navy transition-all shadow-sm"
               >
                 View My Bookings <ArrowRight size={13} />
               </Link>
@@ -315,12 +315,12 @@ export default function BookingConfirmation() {
               <p className="text-sm font-bold text-brand-navy mb-1">
                 Track your booking in real-time
               </p>
-              <p className="text-xs text-brand-navy/50 mb-5 leading-relaxed">
+              <p className="text-base text-[#6B7080] mb-5 leading-relaxed">
                 Create a free account to follow your technician live, view service history, and get faster bookings next time.
               </p>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-2 bg-brand-navy text-white text-[10px] uppercase tracking-widest font-bold px-8 py-3.5 rounded-xl hover:bg-brand-gold hover:text-brand-navy transition-all shadow-sm"
+                className="inline-flex items-center gap-2 bg-brand-navy text-white text-xs uppercase tracking-widest font-bold px-8 py-3.5 rounded-xl hover:bg-brand-gold hover:text-brand-navy transition-all shadow-sm"
               >
                 Create Free Account <ArrowRight size={13} />
               </Link>
@@ -332,7 +332,7 @@ export default function BookingConfirmation() {
         <div className="text-center">
           <Link
             to={isLoggedIn ? "/portal" : "/"}
-            className="text-[10px] uppercase tracking-[0.25em] font-bold text-brand-navy/30 hover:text-brand-navy transition-colors"
+            className="text-xs uppercase tracking-[0.25em] font-bold text-[#6B7080] hover:text-brand-navy transition-colors"
           >
             {isLoggedIn ? "← Return to Portal" : "← Return to Homepage"}
           </Link>

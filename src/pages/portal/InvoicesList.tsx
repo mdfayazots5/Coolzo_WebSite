@@ -23,7 +23,7 @@ function statusColor(status: string): string {
     case 'paid': return 'text-green-600 bg-green-50';
     case 'unpaid': return 'text-amber-600 bg-amber-50';
     case 'overdue': return 'text-red-600 bg-red-50';
-    default: return 'text-brand-navy/40 bg-brand-navy/5';
+    default: return 'text-[#6B7080] bg-brand-navy/5';
   }
 }
 
@@ -130,16 +130,14 @@ export default function InvoicesList() {
               </p>
             </div>
           </div>
-          <button className="w-full md:w-auto bg-brand-navy text-white px-10 py-4 rounded-lg text-sm font-semibold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl">
-            Pay all outstanding
-          </button>
+          <p className="w-full md:w-auto text-sm text-amber-800">Open an unpaid invoice below to pay it.</p>
         </motion.div>
       )}
 
       {/* Search */}
       {hasRecords && (
-        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
-          <div className="flex-grow relative">
+        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8">
+          <div className="relative">
             <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
             <input
               type="text"
@@ -150,9 +148,6 @@ export default function InvoicesList() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <button className="px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
-            <Calendar size={16} /> Date range
-          </button>
         </div>
       )}
 
@@ -239,7 +234,7 @@ export default function InvoicesList() {
                           <Link
                             to={`/portal/invoices/${invoice.invoiceId}`}
                             aria-label="View invoice details"
-                            className="p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-navy hover:border-brand-navy transition-all rounded-lg"
+                            className="p-3 border border-brand-navy/10 text-[#6B7080] hover:text-brand-navy hover:border-brand-navy transition-all rounded-lg"
                           >
                             <ChevronRight size={16} aria-hidden="true" />
                           </Link>
@@ -255,7 +250,7 @@ export default function InvoicesList() {
                           <button
                             onClick={() => handleDownload(invoice.invoiceId, invoice.invoiceNumber)}
                             aria-label="Download invoice PDF"
-                            className="p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-gold hover:border-brand-gold transition-all rounded-lg"
+                            className="p-3 border border-brand-navy/10 text-[#6B7080] hover:text-brand-gold hover:border-brand-gold transition-all rounded-lg"
                           >
                             <Download size={16} aria-hidden="true" />
                           </button>

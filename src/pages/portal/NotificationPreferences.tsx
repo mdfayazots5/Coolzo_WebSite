@@ -125,7 +125,7 @@ export default function NotificationPreferences() {
     <div className="max-w-5xl mx-auto">
       <div className="mb-8 lg:mb-12">
         <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">Notification Preferences</h1>
-        <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Control how we communicate with you</p>
+        <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Control how we communicate with you</p>
       </div>
 
       {showToast && (
@@ -136,7 +136,7 @@ export default function NotificationPreferences() {
           className="fixed bottom-4 left-4 right-4 sm:bottom-12 sm:left-auto sm:right-12 z-50 bg-brand-navy text-white px-6 sm:px-8 py-4 rounded-xl shadow-2xl flex items-center justify-center sm:justify-start gap-4"
         >
           <CheckCircle2 size={20} className="text-brand-gold" />
-          <span className="text-[10px] uppercase tracking-widest font-bold">Preferences Saved Successfully</span>
+          <span className="text-xs uppercase tracking-widest font-bold">Preferences Saved Successfully</span>
         </motion.div>
       )}
 
@@ -144,13 +144,13 @@ export default function NotificationPreferences() {
         {/* Desktop Header */}
         <div className="hidden md:grid p-8 bg-brand-navy/5 border-b border-brand-navy/5 grid-cols-12 gap-4 items-center">
           <div className="col-span-6">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Communication Category</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Communication Category</p>
           </div>
           <div className="col-span-6 grid grid-cols-4 gap-4 text-center">
             {CHANNELS.map((chan) => (
               <div key={chan.id} className="flex flex-col items-center gap-2">
-                <div className="text-brand-navy/40">{chan.icon}</div>
-                <p className="text-[8px] uppercase tracking-widest font-bold text-brand-navy/40">{chan.label}</p>
+                <div className="text-[#6B7080]">{chan.icon}</div>
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">{chan.label}</p>
               </div>
             ))}
           </div>
@@ -166,12 +166,12 @@ export default function NotificationPreferences() {
                 <div className="flex items-center gap-3 mb-1">
                   <h3 className="text-sm font-bold text-brand-navy">{cat.label}</h3>
                   {cat.mandatory && (
-                    <span className="flex items-center gap-1 text-[8px] uppercase tracking-widest font-bold text-brand-gold">
+                    <span className="flex items-center gap-1 text-xs uppercase tracking-widest font-bold text-brand-gold">
                       <Lock size={10} /> Required
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-brand-navy/40">{cat.desc}</p>
+                <p className="text-xs text-[#6B7080]">{cat.desc}</p>
               </div>
 
               {/* Channel Toggles */}
@@ -181,7 +181,7 @@ export default function NotificationPreferences() {
                     key={chan.id}
                     className="flex flex-col md:flex-row items-center justify-between md:justify-center gap-2 bg-brand-navy/[0.02] md:bg-transparent p-3 md:p-0 rounded-xl"
                   >
-                    <span className="md:hidden text-[8px] uppercase tracking-widest font-bold text-brand-navy/40 flex items-center gap-2">
+                    <span className="md:hidden text-xs uppercase tracking-widest font-bold text-[#6B7080] flex items-center gap-2">
                       {chan.icon} {chan.label}
                     </span>
                     <button
@@ -208,16 +208,16 @@ export default function NotificationPreferences() {
         </div>
 
         <div className="p-6 sm:p-8 bg-brand-navy/5 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex items-center gap-4 text-brand-navy/40">
+          <div className="flex items-center gap-4 text-[#6B7080]">
             <ShieldCheck size={20} className="text-brand-gold shrink-0" />
-            <p className="text-[10px] uppercase tracking-widest font-bold text-center sm:text-left">
+            <p className="text-xs uppercase tracking-widest font-bold text-center sm:text-left">
               We only send relevant updates — no spam, ever.
             </p>
           </div>
           <button
             onClick={handleSave}
             disabled={saving}
-            className="w-full md:w-auto bg-brand-navy text-white px-12 py-5 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl disabled:opacity-70 flex items-center justify-center gap-3"
+            className="w-full md:w-auto bg-brand-navy text-white px-12 py-5 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl disabled:opacity-70 flex items-center justify-center gap-3"
           >
             {saving ? (
               <>
@@ -232,7 +232,7 @@ export default function NotificationPreferences() {
 
       <div className="mt-12 p-8 bg-white rounded-xl border border-brand-navy/5 shadow-sm flex gap-6">
         <Info size={24} className="text-brand-gold shrink-0" />
-        <p className="text-xs text-brand-navy/60 leading-relaxed">
+        <p className="text-xs text-[#6B7080] leading-relaxed">
           Note: Certain critical communications such as security OTPs, account recovery links, and legal notices are
           mandatory and will be sent via Email and SMS regardless of these settings.
         </p>

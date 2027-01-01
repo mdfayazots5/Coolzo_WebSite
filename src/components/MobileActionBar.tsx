@@ -29,13 +29,13 @@ export default function MobileActionBar() {
         <a
           href={`tel:+91${telDigits}`}
           aria-label="Call Coolzo"
-          className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-brand-navy/15 text-brand-navy text-[11px] uppercase tracking-widest font-bold min-h-[48px] active:bg-brand-navy/5 transition-colors"
+          className="flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-brand-navy/15 text-brand-navy text-xs uppercase tracking-widest font-bold min-h-[48px] active:bg-brand-navy/5 transition-colors"
         >
           <Phone size={16} /> Call
         </a>
         <Link
           to={bookingPath}
-          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-brand-gold text-brand-navy text-[11px] uppercase tracking-widest font-bold min-h-[48px] shadow-md hover:bg-brand-gold/90 transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-brand-gold text-brand-navy text-xs uppercase tracking-widest font-bold min-h-[48px] shadow-md hover:bg-brand-gold/90 transition-colors"
         >
           <Plus size={16} strokeWidth={2.5} /> Book Service
         </Link>

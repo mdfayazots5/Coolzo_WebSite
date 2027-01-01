@@ -40,7 +40,7 @@ export default function BlogDetail() {
         {/* Breadcrumb */}
         <Link
           to="/blog"
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold mb-12 transition-colors group"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold mb-12 transition-colors group"
         >
           <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
           Back to Registry
@@ -53,10 +53,10 @@ export default function BlogDetail() {
         ) : !post ? (
           <div className="py-32 text-center">
             <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-            <p className="text-brand-navy/40 text-sm">Article not found.</p>
+            <p className="text-[#6B7080] text-sm">Article not found.</p>
             <Link
               to="/blog"
-              className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+              className="mt-6 inline-block text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
             >
               Return to Blog
             </Link>
@@ -66,7 +66,7 @@ export default function BlogDetail() {
             {/* Header */}
             <div className="max-w-4xl mx-auto mb-12 lg:mb-16">
               {meta(post, "category") && (
-                <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-6 block">
+                <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-6 block">
                   {meta(post, "category")}
                 </span>
               )}
@@ -81,12 +81,12 @@ export default function BlogDetail() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-brand-navy">{meta(post, "author") || "Coolzo Team"}</p>
-                      <p className="text-[9px] uppercase tracking-widest text-brand-navy/40">
+                      <p className="text-xs uppercase tracking-widest text-[#6B7080]">
                         {meta(post, "authorTitle") || "Content Team"}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-8 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  <div className="flex items-center gap-8 text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                     {meta(post, "readTime") && (
                       <div className="flex items-center gap-2">
                         <Clock size={14} /> {meta(post, "readTime")}
@@ -99,21 +99,21 @@ export default function BlogDetail() {
                   <button
                     onClick={() => handleShare("facebook")}
                     aria-label="Share on Facebook"
-                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-brand-navy/40 hover:text-brand-gold"
+                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-[#6B7080] hover:text-brand-gold"
                   >
                     <Facebook size={18} aria-hidden="true" />
                   </button>
                   <button
                     onClick={() => handleShare("twitter")}
                     aria-label="Share on Twitter"
-                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-brand-navy/40 hover:text-brand-gold"
+                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-[#6B7080] hover:text-brand-gold"
                   >
                     <Twitter size={18} aria-hidden="true" />
                   </button>
                   <button
                     onClick={() => handleShare("native")}
                     aria-label="Share article"
-                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-brand-navy/40 hover:text-brand-gold"
+                    className="w-11 h-11 flex items-center justify-center border border-brand-navy/10 rounded-lg hover:border-brand-gold transition-colors text-[#6B7080] hover:text-brand-gold"
                   >
                     <Share2 size={18} aria-hidden="true" />
                   </button>
@@ -133,18 +133,18 @@ export default function BlogDetail() {
                 /* Render as HTML if content has tags, else as plain text */
                 post.content.startsWith("<") ? (
                   <div
-                    className="prose prose-brand max-w-none space-y-8 text-brand-navy/60 text-lg leading-relaxed font-light"
+                    className="prose prose-brand max-w-none space-y-8 text-[#6B7080] text-lg leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: post.content }}
                   />
                 ) : (
-                  <div className="space-y-8 text-brand-navy/60 text-lg leading-relaxed font-light">
+                  <div className="space-y-8 text-[#6B7080] text-lg leading-relaxed">
                     {post.content.split("\n\n").map((para, i) => (
                       <p key={i}>{para}</p>
                     ))}
                   </div>
                 )
               ) : (
-                <p className="text-brand-navy/40 text-sm">Content coming soon.</p>
+                <p className="text-[#6B7080] text-sm">Content coming soon.</p>
               )}
             </div>
 
@@ -152,7 +152,7 @@ export default function BlogDetail() {
             <div className="border-t border-brand-navy/5 pt-24 text-center">
               <Link
                 to="/blog"
-                className="text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+                className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
               >
                 ← Back to All Articles
               </Link>

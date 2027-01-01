@@ -77,7 +77,7 @@ export default function AMC() {
             <div className="py-16 text-center">
               <ShieldCheck size={44} className="text-brand-navy/20 mx-auto mb-5" />
               <h2 className="text-2xl font-serif text-brand-navy mb-3">Plans coming soon</h2>
-              <p className="text-brand-navy/70 text-sm max-w-sm mx-auto">
+              <p className="text-brand-navy/70 text-base max-w-sm mx-auto">
                 Our AMC plans are being finalised. Please WhatsApp us for a personalised quote in the meantime.
               </p>
             </div>

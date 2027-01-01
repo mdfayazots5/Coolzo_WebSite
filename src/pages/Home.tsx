@@ -104,7 +104,7 @@ function PromoBanner({ banner }: { banner: SnapshotBanner }) {
           <h2 className="font-serif text-white text-2xl sm:text-3xl leading-tight">{banner.title}</h2>
         </div>
         {banner.redirectUrl?.trim() && (
-          <span className="inline-flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto bg-brand-gold text-brand-navy px-7 py-3.5 rounded-lg text-[11px] uppercase tracking-[0.15em] font-bold group-hover:bg-white transition-all min-h-[44px]">
+          <span className="inline-flex items-center justify-center gap-2 shrink-0 self-start sm:self-auto bg-brand-gold text-brand-navy px-7 py-3.5 rounded-lg text-xs uppercase tracking-[0.15em] font-bold group-hover:bg-white transition-all min-h-[44px]">
             {leadsToBooking ? "Book a slot" : "Learn more"} <ArrowRight size={15} />
           </span>
         )}
@@ -249,7 +249,7 @@ export default function Home() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="max-w-3xl"
           >
-            <span className="text-brand-gold text-[11px] uppercase tracking-[0.3em] font-bold mb-5 block">
+            <span className="text-brand-gold text-xs uppercase tracking-[0.3em] font-bold mb-5 block">
               AC Repair · Service · Installation · Gas Refill
             </span>
             <h1 className="font-serif text-white leading-[1.05] mb-6">
@@ -296,7 +296,7 @@ export default function Home() {
                 <div className="flex items-center gap-1 text-brand-gold">
                   {[1, 2, 3, 4, 5].map((i) => <Star key={i} size={14} className="fill-brand-gold" />)}
                 </div>
-                <p className="text-[11px] uppercase tracking-widest font-bold text-brand-navy">{ratingStat.value} {ratingStat.label}</p>
+                <p className="text-xs uppercase tracking-widest font-bold text-brand-navy">{ratingStat.value} {ratingStat.label}</p>
               </div>
             )}
             <div className="grid grid-cols-3 gap-3 border-t border-brand-navy/5 pt-5 sm:flex sm:gap-12 sm:border-t-0 sm:pt-0">
@@ -332,7 +332,7 @@ export default function Home() {
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-3 block">What we do</span>
             <h2 className="font-serif text-brand-navy mb-4">Every AC need, one trusted team</h2>
-            <p className="text-brand-navy/70 text-sm md:text-base leading-relaxed">
+            <p className="text-brand-navy/70 text-base leading-relaxed">
               Pick a service and book a slot — or let our technician diagnose on-site. No hidden charges.
             </p>
           </div>
@@ -366,7 +366,7 @@ export default function Home() {
                   )}
                   <div className="min-w-0 flex-1 flex flex-col">
                     <h3 className="!text-lg font-serif text-brand-navy mb-1 sm:mb-2">{service.title}</h3>
-                    <p className="text-sm sm:text-base text-brand-navy/70 leading-relaxed mb-2 sm:mb-5 flex-grow line-clamp-3 sm:line-clamp-none">{service.desc}</p>
+                    <p className="text-base text-brand-navy/70 leading-relaxed mb-2 sm:mb-5 flex-grow line-clamp-3 sm:line-clamp-none">{service.desc}</p>
                     {service.split ? (
                       <p className="font-serif text-brand-navy text-lg mb-3 sm:mb-4 leading-snug">
                         <span className="block">Install from ₹{service.split.install.toLocaleString("en-IN")}</span>
@@ -453,7 +453,7 @@ export default function Home() {
             <div>
               <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-bold mb-3 block">How it works</span>
               <h2 className="font-serif mb-3">Four simple steps</h2>
-              <p className="text-white/75 text-sm md:text-base leading-relaxed max-w-md">
+              <p className="text-white/75 text-base leading-relaxed max-w-md">
                 From booking to a comfortable room — handled by certified professionals.
               </p>
             </div>
@@ -475,7 +475,7 @@ export default function Home() {
                   <span className="text-2xl font-serif text-brand-gold/40 group-hover:text-brand-gold transition-colors shrink-0">{item.step}</span>
                   <div>
                     <h4 className="text-lg font-serif mb-1">{item.title}</h4>
-                    <p className="text-white/75 text-sm leading-relaxed max-w-sm">{item.desc}</p>
+                    <p className="text-white/75 text-base leading-relaxed max-w-sm">{item.desc}</p>
                   </div>
                 </motion.div>
               ))}

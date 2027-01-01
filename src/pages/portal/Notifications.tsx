@@ -76,7 +76,7 @@ export default function Notifications() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 lg:mb-12">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">Notifications</h1>
-          <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">
+          <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">
             Stay updated on your curation
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function Notifications() {
           <button
             onClick={handleMarkAllRead}
             disabled={markingAll}
-            className="w-full sm:w-auto text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors text-left sm:text-right disabled:opacity-50"
+            className="w-full sm:w-auto text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors text-left sm:text-right disabled:opacity-50"
           >
             {markingAll ? 'Marking...' : 'Mark all as read'}
           </button>
@@ -117,18 +117,18 @@ export default function Notifications() {
                     }`}>
                       {notif.title}
                     </h3>
-                    <span className="text-[9px] uppercase tracking-widest text-brand-navy/30 font-bold whitespace-nowrap">
+                    <span className="text-xs uppercase tracking-widest text-[#6B7080] font-bold whitespace-nowrap">
                       {new Date(notif.createdAt).toLocaleDateString('en-IN', {
                         day: 'numeric', month: 'short', year: 'numeric',
                       })}
                     </span>
                   </div>
-                  <p className="text-xs text-brand-navy/50 leading-relaxed mb-4">{notif.message}</p>
+                  <p className="text-xs text-[#6B7080] leading-relaxed mb-4">{notif.message}</p>
                   <div className="flex items-center gap-6">
                     {!notif.isRead && (
                       <button
                         onClick={() => handleMarkAsRead(notif.notificationId)}
-                        className="text-[9px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+                        className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
                       >
                         Mark as read
                       </button>
@@ -136,7 +136,7 @@ export default function Notifications() {
                     {notif.actionUrl && (
                       <a
                         href={notif.actionUrl}
-                        className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-gold transition-colors"
+                        className="text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-gold transition-colors"
                       >
                         View →
                       </a>
@@ -148,11 +148,11 @@ export default function Notifications() {
           </div>
         ) : (
           <div className="py-24 text-center">
-            <div className="w-20 h-20 bg-brand-navy/5 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-navy/20">
+            <div className="w-20 h-20 bg-brand-navy/5 rounded-full flex items-center justify-center mx-auto mb-6 text-[#6B7080]">
               <Inbox size={40} />
             </div>
             <h3 className="text-xl font-serif text-brand-navy mb-2">Zero Notifications</h3>
-            <p className="text-brand-navy/40 text-sm max-w-xs mx-auto">
+            <p className="text-[#6B7080] text-sm max-w-xs mx-auto">
               You're all caught up! When something important happens, we'll let you know here.
             </p>
           </div>

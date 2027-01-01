@@ -237,7 +237,7 @@ export default function NewTicket() {
         <Info size={24} className="text-brand-gold shrink-0" />
         <div>
           <h4 className="text-sm font-bold text-brand-navy mb-2">Urgent Issue?</h4>
-          <p className="text-xs text-brand-navy/60 leading-relaxed">
+          <p className="text-xs text-[#6B7080] leading-relaxed">
             For fire or smoke, switch off the power and call the fire service (101) first. For an urgent
             cooling or water leak problem, call us.
           </p>

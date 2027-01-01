@@ -102,7 +102,7 @@ export default function Reviews() {
                   <Star key={i} size={18} className={i <= Math.round(avgRating) ? "fill-brand-gold" : "text-brand-navy/15"} />
                 ))}
               </div>
-              <p className="text-brand-navy/70 text-sm mb-6">Based on {reviews.length} verified reviews</p>
+              <p className="text-brand-navy/70 text-base mb-6">Based on {reviews.length} verified reviews</p>
               <div className="space-y-2.5 max-w-xs mx-auto">
                 {[5, 4, 3, 2, 1].map((star) => {
                   const pct = Math.round((dist[star] / reviews.length) * 100);

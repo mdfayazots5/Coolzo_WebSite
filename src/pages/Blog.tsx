@@ -56,9 +56,9 @@ export default function Blog() {
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-          <span className="text-brand-gold-deep text-[10px] uppercase tracking-[0.4em] font-bold mb-4 block">Knowledge Center</span>
+          <span className="text-brand-gold-deep text-xs uppercase tracking-[0.4em] font-bold mb-4 block">Knowledge Center</span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-brand-navy mb-8">Professional Insights.</h1>
-          <p className="text-brand-navy/50 text-xl font-light leading-relaxed">
+          <p className="text-[#6B7080] text-xl leading-relaxed">
             Guides, perspectives, and expert advice on the art of climate care.
           </p>
         </div>
@@ -71,10 +71,10 @@ export default function Blog() {
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-6 py-2 rounded-lg text-[10px] uppercase tracking-widest font-bold transition-all cursor-pointer ${
+                className={`px-6 py-2 rounded-lg text-xs uppercase tracking-widest font-bold transition-all cursor-pointer ${
                   activeCategory === cat
                     ? "bg-brand-navy text-white shadow-md"
-                    : "bg-white text-brand-navy/60 hover:text-brand-navy border border-brand-navy/5"
+                    : "bg-white text-[#6B7080] hover:text-brand-navy border border-brand-navy/5"
                 }`}
               >
                 {cat}
@@ -109,14 +109,14 @@ export default function Blog() {
                     <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/80 via-transparent to-transparent" />
                     <div className="absolute bottom-12 left-12 right-12 text-white">
                       {postCategory(featuredPost) && (
-                        <span className="text-brand-gold text-[10px] uppercase tracking-widest font-bold mb-4 block">
+                        <span className="text-brand-gold text-xs uppercase tracking-widest font-bold mb-4 block">
                           {postCategory(featuredPost)}
                         </span>
                       )}
                       <h2 className="text-5xl font-serif mb-6 max-w-3xl leading-tight group-hover:text-brand-gold transition-colors">
                         {featuredPost.title ?? "Featured Article"}
                       </h2>
-                      <div className="flex items-center gap-8 text-[10px] uppercase tracking-widest font-bold opacity-60">
+                      <div className="flex items-center gap-8 text-xs uppercase tracking-widest font-bold opacity-60">
                         <div className="flex items-center gap-2">
                           <User size={14} /> {postAuthor(featuredPost)}
                         </div>
@@ -153,18 +153,18 @@ export default function Blog() {
                           />
                         </div>
                         {postCategory(post) && (
-                          <span className="text-brand-gold-deep text-[9px] uppercase tracking-widest font-bold mb-4 block">
+                          <span className="text-brand-gold-deep text-xs uppercase tracking-widest font-bold mb-4 block">
                             {postCategory(post)}
                           </span>
                         )}
                         <h3 className="text-2xl font-serif text-brand-navy mb-4 group-hover:text-brand-gold transition-colors leading-tight">
                           {post.title ?? "Article"}
                         </h3>
-                        <p className="text-brand-navy/50 text-sm leading-relaxed mb-8 line-clamp-2 font-light">
+                        <p className="text-[#6B7080] text-sm leading-relaxed mb-8 line-clamp-2">
                           {postExcerpt(post)}
                         </p>
                         <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-4 text-[9px] uppercase tracking-widest font-bold text-brand-navy/30">
+                          <div className="flex items-center gap-4 text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                             {postDate(post) && <span>{postDate(post)}</span>}
                             {postReadTime(post) && <span>{postReadTime(post)}</span>}
                           </div>
@@ -178,7 +178,7 @@ export default function Blog() {
 
               {!loading && filteredPosts.length === 0 && (
                 <div className="py-32 text-center">
-                  <p className="text-brand-navy/40 text-sm">No articles found.</p>
+                  <p className="text-[#6B7080] text-sm">No articles found.</p>
                 </div>
               )}
             </motion.div>
@@ -189,9 +189,9 @@ export default function Blog() {
         <div className="mt-32 bg-brand-navy p-12 md:p-24 rounded-xl text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-gold/5 skew-x-12 translate-x-1/4" />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-brand-gold text-[10px] uppercase tracking-[0.4em] font-bold mb-6 block">Stay Informed</span>
+            <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-bold mb-6 block">Stay Informed</span>
             <h2 className="text-4xl font-serif text-white mb-8">The Professional Newsletter.</h2>
-            <p className="text-white/40 text-sm leading-relaxed mb-12">
+            <p className="text-white/70 text-sm leading-relaxed mb-12">
               Receive curated insights on climate care and modern home management directly in your inbox.
             </p>
             <form className="flex flex-col md:flex-row gap-4">
@@ -204,7 +204,7 @@ export default function Blog() {
               />
               <button
                 type="submit"
-                className="bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all"
+                className="bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-white transition-all"
               >
                 Subscribe
               </button>

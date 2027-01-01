@@ -97,7 +97,7 @@ export default function ServiceDetail() {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen pt-28 gap-3">
         <Loader2 className="animate-spin text-brand-gold" size={40} />
-        <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Loading service…</p>
+        <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Loading service…</p>
       </div>
     );
   }
@@ -107,7 +107,7 @@ export default function ServiceDetail() {
       <div className="flex flex-col items-center justify-center min-h-screen pt-28 px-6">
         <AlertCircle className="text-brand-gold mb-5" size={44} />
         <h2 className="text-3xl font-serif text-brand-navy mb-3">Service not found</h2>
-        <p className="text-brand-navy/50 text-center mb-8 max-w-md text-sm">
+        <p className="text-[#6B7080] text-center mb-8 max-w-md text-sm">
           {error === "Service not found"
             ? "This service isn’t in our catalog. It may have been renamed or removed."
             : "We couldn’t load this service right now. Please try again in a moment."}
@@ -134,7 +134,7 @@ export default function ServiceDetail() {
         {/* Breadcrumb */}
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold mb-8 transition-colors group min-h-[44px]"
+          className="inline-flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold mb-8 transition-colors group min-h-[44px]"
         >
           <ChevronLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
           Back to services
@@ -147,21 +147,21 @@ export default function ServiceDetail() {
               {iconForName(service.serviceName, 28)}
             </div>
             <h1 className="font-serif text-brand-navy mb-5 leading-tight">{service.serviceName}</h1>
-            <p className="text-brand-navy/60 text-base md:text-lg font-light leading-relaxed mb-8 max-w-lg">
+            <p className="text-[#6B7080] text-base md:text-lg leading-relaxed mb-8 max-w-lg">
               {service.summary ?? "Professional AC service by certified technicians."}
             </p>
             <div className="flex flex-wrap gap-8 mb-8">
               <div className="flex items-center gap-3">
                 <Clock size={20} className="text-brand-gold" />
                 <div>
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">Typical duration</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Typical duration</p>
                   <p className="text-sm font-bold text-brand-navy">60 – 90 min</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <IndianRupee size={20} className="text-brand-gold" />
                 <div>
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">Starting price</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Starting price</p>
                   <p className="text-sm font-bold text-brand-navy">{displayPrice}</p>
                 </div>
               </div>
@@ -192,7 +192,7 @@ export default function ServiceDetail() {
             <h2 className="text-2xl font-serif text-brand-navy mb-6 border-b border-brand-navy/5 pb-3">What’s included</h2>
             <ul className="space-y-4">
               {TYPICAL_INCLUSIONS.map((item) => (
-                <li key={item} className="flex gap-3 text-brand-navy/60 text-sm leading-relaxed">
+                <li key={item} className="flex gap-3 text-[#6B7080] text-base leading-relaxed">
                   <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5" />
                   {item}
                 </li>
@@ -206,7 +206,7 @@ export default function ServiceDetail() {
                 <div key={step.title}>
                   <span className="text-brand-gold/40 text-2xl font-serif mb-2 block">0{i + 1}</span>
                   <h3 className="text-lg font-serif text-brand-navy mb-1.5">{step.title}</h3>
-                  <p className="text-brand-navy/50 text-sm leading-relaxed">{step.desc}</p>
+                  <p className="text-[#6B7080] text-base leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>
@@ -218,7 +218,7 @@ export default function ServiceDetail() {
           <div className="flex justify-between items-end mb-8 border-b border-brand-navy/5 pb-5">
             <div>
               <h2 className="text-3xl font-serif text-brand-navy mb-1">What customers say</h2>
-              <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.2em] font-bold">Verified service reviews</p>
+              <p className="text-[#6B7080] text-xs uppercase tracking-[0.2em] font-bold">Verified service reviews</p>
             </div>
             {avgRating && (
               <div className="flex items-center gap-3 shrink-0">
@@ -241,7 +241,7 @@ export default function ServiceDetail() {
                       </div>
                       <div>
                         <p className="text-sm font-bold text-brand-navy">{review.customerName}</p>
-                        <p className="text-[9px] uppercase tracking-widest text-brand-navy/40 font-bold">{formatDate(review.dateCreated)}</p>
+                        <p className="text-xs uppercase tracking-widest text-[#6B7080] font-bold">{formatDate(review.dateCreated)}</p>
                       </div>
                     </div>
                     <div className="flex gap-0.5 text-brand-gold">
@@ -251,14 +251,14 @@ export default function ServiceDetail() {
                     </div>
                   </div>
                   <div className="md:col-span-3">
-                    <p className="text-brand-navy/60 text-base font-light leading-relaxed italic">“{review.comment}”</p>
+                    <p className="text-[#6B7080] text-base leading-relaxed italic">“{review.comment}”</p>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
             <div className="text-center py-10 bg-white/60 rounded-xl border border-dashed border-brand-navy/10">
-              <p className="text-brand-navy/40 text-sm">No reviews yet for this service — be the first after your visit.</p>
+              <p className="text-[#6B7080] text-sm">No reviews yet for this service — be the first after your visit.</p>
             </div>
           )}
         </div>
@@ -284,7 +284,7 @@ export default function ServiceDetail() {
                 <AnimatePresence>
                   {activeFaq === i && (
                     <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-                      <div className="px-6 pb-6 text-brand-navy/50 text-sm leading-relaxed">{faq.a}</div>
+                      <div className="px-6 pb-6 text-[#6B7080] text-base leading-relaxed">{faq.a}</div>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -298,7 +298,7 @@ export default function ServiceDetail() {
           <div className="border-t border-brand-navy/5 pt-16">
             <div className="flex justify-between items-end mb-8">
               <h2 className="text-2xl font-serif text-brand-navy">Related services</h2>
-              <Link to="/services" className="text-[10px] uppercase tracking-widest font-bold text-brand-gold flex items-center gap-2 hover:text-brand-navy transition-colors min-h-[44px]">
+              <Link to="/services" className="text-xs uppercase tracking-widest font-bold text-brand-gold flex items-center gap-2 hover:text-brand-navy transition-colors min-h-[44px]">
                 View all <ArrowRight size={14} />
               </Link>
             </div>
@@ -313,10 +313,10 @@ export default function ServiceDetail() {
                     {iconForName(s.serviceName)}
                   </div>
                   <h3 className="text-lg font-serif text-brand-navy mb-2">{s.serviceName}</h3>
-                  <p className="text-brand-navy/50 text-sm leading-relaxed mb-4 flex-grow line-clamp-2">
+                  <p className="text-[#6B7080] text-base leading-relaxed mb-4 flex-grow line-clamp-2">
                     {s.summary ?? "Professional AC service by certified technicians."}
                   </p>
-                  <span className="text-[10px] uppercase tracking-widest font-bold text-brand-navy group-hover:text-brand-gold transition-colors flex items-center gap-2">
+                  <span className="text-xs uppercase tracking-widest font-bold text-brand-navy group-hover:text-brand-gold transition-colors flex items-center gap-2">
                     Learn more <ArrowRight size={12} />
                   </span>
                 </Link>

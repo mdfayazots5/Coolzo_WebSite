@@ -163,11 +163,11 @@ export default function Addresses() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-8 mb-12">
         <div>
           <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">My Addresses</h1>
-          <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Manage your service locations</p>
+          <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Manage your service locations</p>
         </div>
         <button
           onClick={(e) => { e.stopPropagation(); openAdd(); }}
-          className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl"
+          className="w-full sm:w-auto flex items-center justify-center gap-3 bg-brand-navy text-white px-8 py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl"
         >
           <Plus size={16} /> Add New Address
         </button>
@@ -199,14 +199,14 @@ export default function Addresses() {
                   </div>
                   <div className="flex items-center gap-2 relative" onClick={(e) => e.stopPropagation()}>
                     {addr.isDefault && (
-                      <span className="bg-brand-gold/10 text-brand-gold px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold flex items-center gap-1">
+                      <span className="bg-brand-gold/10 text-brand-gold px-3 py-1 rounded-full text-xs uppercase tracking-widest font-bold flex items-center gap-1">
                         <Star size={8} className="fill-brand-gold" /> Default
                       </span>
                     )}
                     <button
                       onClick={() => setMenuOpenId(menuOpenId === addr.addressId ? null : addr.addressId)}
                       aria-label="Address options"
-                      className="p-2 text-brand-navy/20 hover:text-brand-navy transition-colors"
+                      className="p-2 text-[#6B7080] hover:text-brand-navy transition-colors"
                     >
                       <MoreVertical size={18} aria-hidden="true" />
                     </button>
@@ -214,14 +214,14 @@ export default function Addresses() {
                       <div className="absolute right-0 top-8 bg-white border border-brand-navy/10 rounded-xl shadow-xl z-10 min-w-[140px]">
                         <button
                           onClick={() => openEdit(addr)}
-                          className="w-full text-left px-4 py-3 text-[10px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy/5 transition-colors"
+                          className="w-full text-left px-4 py-3 text-xs uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy/5 transition-colors"
                         >
                           Edit
                         </button>
                         {!addr.isDefault && (
                           <button
                             onClick={() => handleDelete(addr.addressId)}
-                            className="w-full text-left px-4 py-3 text-[10px] uppercase tracking-widest font-bold text-red-500 hover:bg-red-50 transition-colors flex items-center gap-2"
+                            className="w-full text-left px-4 py-3 text-xs uppercase tracking-widest font-bold text-red-500 hover:bg-red-50 transition-colors flex items-center gap-2"
                           >
                             <Trash2 size={12} /> Delete
                           </button>
@@ -232,17 +232,17 @@ export default function Addresses() {
                 </div>
 
                 <h3 className="text-xl font-serif text-brand-navy mb-4">{addr.addressLabel}</h3>
-                <p className="text-sm text-brand-navy/60 leading-relaxed mb-6 h-12 overflow-hidden">
+                <p className="text-sm text-[#6B7080] leading-relaxed mb-6 h-12 overflow-hidden">
                   {[addr.addressLine1, addr.addressLine2].filter(Boolean).join(', ')}
                 </p>
 
                 <div className="flex items-center gap-4 mb-8">
                   {addr.zoneName && (
-                    <div className="flex items-center gap-2 text-[9px] uppercase tracking-widest font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full">
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-green-600 bg-green-50 px-3 py-1 rounded-full">
                       <CheckCircle2 size={10} /> {addr.zoneName}
                     </div>
                   )}
-                  <span className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  <span className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                     {addr.pincode}
                   </span>
                 </div>
@@ -250,14 +250,14 @@ export default function Addresses() {
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     onClick={() => openEdit(addr)}
-                    className="text-center py-3 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
+                    className="text-center py-3 border border-brand-navy/10 rounded-lg text-xs uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
                   >
                     Edit
                   </button>
                   {!addr.isDefault && (
                     <button
                       onClick={() => handleSetDefault(addr.addressId)}
-                      className="text-center py-3 bg-brand-navy/5 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-gold transition-all"
+                      className="text-center py-3 bg-brand-navy/5 rounded-lg text-xs uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-gold transition-all"
                     >
                       Set Default
                     </button>
@@ -272,13 +272,13 @@ export default function Addresses() {
             onClick={openAdd}
             className="bg-brand-navy/5 border-2 border-dashed border-brand-navy/10 rounded-lg p-8 flex flex-col items-center justify-center text-center group hover:border-brand-gold transition-all"
           >
-            <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-brand-navy/20 group-hover:text-brand-gold transition-colors mb-4 shadow-sm">
+            <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center text-[#6B7080] group-hover:text-brand-gold transition-colors mb-4 shadow-sm">
               <Plus size={32} />
             </div>
-            <h3 className="text-xl font-serif text-brand-navy/40 group-hover:text-brand-navy transition-colors">
+            <h3 className="text-xl font-serif text-[#6B7080] group-hover:text-brand-navy transition-colors">
               Add New Address
             </h3>
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/20 mt-2">
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mt-2">
               Faster bookings await
             </p>
           </button>
@@ -309,7 +309,7 @@ export default function Addresses() {
                 <button
                   onClick={() => setIsModalOpen(false)}
                   aria-label="Close"
-                  className="text-brand-navy/40 hover:text-brand-navy transition-colors"
+                  className="text-[#6B7080] hover:text-brand-navy transition-colors"
                 >
                   <X size={24} aria-hidden="true" />
                 </button>
@@ -317,7 +317,7 @@ export default function Addresses() {
 
               <form className="space-y-6 sm:space-y-8" onSubmit={handleSave}>
                 <div className="space-y-2">
-                  <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  <label className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                     Address Label
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -326,7 +326,7 @@ export default function Addresses() {
                         key={lbl}
                         type="button"
                         onClick={() => setForm((f) => ({ ...f, label: lbl }))}
-                        className={`py-3 border rounded-lg text-[9px] uppercase tracking-widest font-bold transition-all ${
+                        className={`py-3 border rounded-lg text-xs uppercase tracking-widest font-bold transition-all ${
                           form.label === lbl
                             ? 'bg-brand-navy text-white border-brand-navy'
                             : 'border-brand-navy/10 text-brand-navy hover:bg-brand-navy hover:text-white'
@@ -339,7 +339,7 @@ export default function Addresses() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="addr-line1" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  <label htmlFor="addr-line1" className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                     Address Line 1
                   </label>
                   <input
@@ -354,7 +354,7 @@ export default function Addresses() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="addr-line2" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                  <label htmlFor="addr-line2" className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                     Address Line 2
                   </label>
                   <input
@@ -369,7 +369,7 @@ export default function Addresses() {
 
                 <div className="grid grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label htmlFor="addr-city" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">City</label>
+                    <label htmlFor="addr-city" className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">City</label>
                     <input
                       id="addr-city"
                       type="text"
@@ -379,7 +379,7 @@ export default function Addresses() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="addr-pin" className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+                    <label htmlFor="addr-pin" className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                       PIN Code
                     </label>
                     <input
@@ -405,7 +405,7 @@ export default function Addresses() {
                     }`}
                   >
                     {isZoneValid ? <CheckCircle2 size={16} /> : <Info size={16} />}
-                    <span className="text-[10px] uppercase tracking-widest font-bold">
+                    <span className="text-xs uppercase tracking-widest font-bold">
                       {isZoneValid
                         ? `Service Available — ${zoneName}`
                         : 'Service not yet available here'}

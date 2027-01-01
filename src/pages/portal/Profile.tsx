@@ -144,7 +144,7 @@ export default function Profile() {
                 Verified Account
               </span>
             </div>
-            <span className="text-white/20 text-xs">·</span>
+            <span className="text-white/70 text-xs">·</span>
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
               <span className="text-xs font-semibold text-green-400">Active</span>
@@ -290,7 +290,7 @@ export default function Profile() {
             to="/portal/addresses"
             className="group bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-gold/25 transition-all duration-200 flex items-center gap-4"
           >
-            <div className="w-10 h-10 bg-slate-50 group-hover:bg-brand-gold/10 rounded-lg flex items-center justify-center text-brand-navy/30 group-hover:text-brand-gold transition-all shrink-0">
+            <div className="w-10 h-10 bg-slate-50 group-hover:bg-brand-gold/10 rounded-lg flex items-center justify-center text-[#6B7080] group-hover:text-brand-gold transition-all shrink-0">
               <MapPin size={17} strokeWidth={1.75} />
             </div>
             <div className="flex-1 min-w-0">
@@ -299,7 +299,7 @@ export default function Profile() {
             </div>
             <ChevronRight
               size={14}
-              className="text-brand-navy/20 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all shrink-0"
+              className="text-[#6B7080] group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all shrink-0"
             />
           </Link>
 
@@ -307,7 +307,7 @@ export default function Profile() {
             to="/portal/support"
             className="group bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:border-brand-gold/25 transition-all duration-200 flex items-center gap-4"
           >
-            <div className="w-10 h-10 bg-slate-50 group-hover:bg-brand-gold/10 rounded-lg flex items-center justify-center text-brand-navy/30 group-hover:text-brand-gold transition-all shrink-0">
+            <div className="w-10 h-10 bg-slate-50 group-hover:bg-brand-gold/10 rounded-lg flex items-center justify-center text-[#6B7080] group-hover:text-brand-gold transition-all shrink-0">
               <HelpCircle size={17} strokeWidth={1.75} />
             </div>
             <div className="flex-1 min-w-0">
@@ -316,7 +316,7 @@ export default function Profile() {
             </div>
             <ChevronRight
               size={14}
-              className="text-brand-navy/20 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all shrink-0"
+              className="text-[#6B7080] group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all shrink-0"
             />
           </Link>
 
@@ -333,7 +333,7 @@ export default function Profile() {
           onClick={handleLogout}
           className="group w-full bg-white p-5 rounded-xl border border-slate-100 shadow-sm hover:shadow-md hover:border-red-100 transition-all duration-200 flex items-center gap-4 text-left"
         >
-          <div className="w-10 h-10 bg-slate-50 group-hover:bg-red-50 rounded-lg flex items-center justify-center text-brand-navy/30 group-hover:text-red-400 transition-all shrink-0">
+          <div className="w-10 h-10 bg-slate-50 group-hover:bg-red-50 rounded-lg flex items-center justify-center text-[#6B7080] group-hover:text-red-400 transition-all shrink-0">
             <LogOut size={17} strokeWidth={1.75} />
           </div>
           <div className="flex-1 min-w-0">
@@ -346,7 +346,7 @@ export default function Profile() {
           </div>
           <ChevronRight
             size={14}
-            className="text-brand-navy/20 group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0"
+            className="text-[#6B7080] group-hover:text-red-400 group-hover:translate-x-0.5 transition-all shrink-0"
           />
         </button>
       </div>

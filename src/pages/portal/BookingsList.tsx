@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Search,
-  Filter,
   Calendar,
   ChevronRight,
   Clock,
@@ -27,7 +26,7 @@ function statusColor(status: string): string {
   if (s.includes('scheduled') || s.includes('assigned')) return 'text-brand-gold bg-brand-gold/10';
   if (s.includes('complete') || s.includes('closed')) return 'text-green-600 bg-green-50';
   if (s.includes('cancel')) return 'text-red-600 bg-red-50';
-  return 'text-brand-navy/40 bg-brand-navy/5';
+  return 'text-[#6B7080] bg-brand-navy/5';
 }
 
 function formatDate(dateStr: string): string {
@@ -75,6 +74,22 @@ export default function BookingsList() {
 
   useEffect(() => { fetchBookings(page); }, [page]);
 
+  const [downloadError, setDownloadError] = useState('');
+
+  const downloadReport = async (booking: BookingListItemResponse) => {
+    setDownloadError('');
+    try {
+      const url = URL.createObjectURL(await BookingService.downloadServiceReportPdf(booking.bookingId));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `service-report-${booking.bookingReference}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setDownloadError(`The service report for ${booking.bookingReference} is not available yet.`);
+    }
+  };
+
   const filtered = bookings.filter((b) => {
     const matchTab =
       activeTab === 'All' ||
@@ -108,9 +123,9 @@ export default function BookingsList() {
         </div>
       </PageHeader>
 
-      {/* Search and Filters */}
-      <div className="bg-white p-4 sm:p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
-        <div className="flex-grow relative">
+      {/* Search */}
+      <div className="bg-white p-4 sm:p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8">
+        <div className="relative">
           <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
           <input
             type="text"
@@ -121,15 +136,9 @@ export default function BookingsList() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <div className="flex gap-4">
-          <button className="flex-1 md:flex-initial px-6 sm:px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
-            <Filter size={16} /> Filters
-          </button>
-          <button className="flex-1 md:flex-initial px-6 sm:px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
-            <Calendar size={16} /> Dates
-          </button>
-        </div>
       </div>
+
+      {downloadError && <p role="alert" className="mb-4 text-sm text-red-600">{downloadError}</p>}
 
       {/* Loading */}
       {loading && (
@@ -214,7 +223,7 @@ export default function BookingsList() {
                       )}
 
                       {/* Status & Actions */}
-                      <div className="flex items-center justify-between lg:justify-end gap-6 lg:w-1/3 col-span-2 lg:col-auto">
+                      <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3 lg:gap-4 lg:w-1/3 col-span-2 lg:col-auto">
                         <span className={`text-xs font-semibold px-4 py-1.5 rounded-full ${statusColor(booking.currentStatus)}`}>
                           {booking.currentStatus}
                         </span>
@@ -237,14 +246,26 @@ export default function BookingsList() {
                             </Link>
                           )}
                           {isCompleted(booking.currentStatus) && (
-                            <button aria-label="Download report" className="p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-navy hover:border-brand-navy transition-all rounded-lg">
+                            <button
+                              type="button"
+                              onClick={() => downloadReport(booking)}
+                              aria-label="Download service report"
+                              title="Download service report"
+                              className="w-11 h-11 flex items-center justify-center border border-brand-navy/20 text-brand-navy hover:text-brand-gold hover:border-brand-gold transition-all rounded-lg"
+                            >
                               <Download size={16} aria-hidden="true" />
                             </button>
                           )}
                           {booking.currentStatus?.toLowerCase().includes('scheduled') && (
-                            <button aria-label="Cancel booking" className="p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-red-500 hover:border-red-200 transition-all rounded-lg">
-                              <X size={16} aria-hidden="true" />
-                            </button>
+                            // There is no customer cancel API, so this raises a support request.
+                            <Link
+                              to={`/portal/support/new?subject=${encodeURIComponent(`Cancel booking ${booking.bookingReference}`)}`}
+                              aria-label="Request cancellation"
+                              title="Request cancellation"
+                              className="inline-flex items-center gap-1 min-h-[44px] px-3 border border-red-200 text-red-600 hover:bg-red-50 transition-all rounded-lg text-sm font-semibold whitespace-nowrap"
+                            >
+                              <X size={16} aria-hidden="true" /> Cancel
+                            </Link>
                           )}
                           <Link
                             to={`/portal/bookings/${booking.bookingId}`}

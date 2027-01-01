@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10 md:gap-12 mb-12 md:mb-20">
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="text-3xl font-serif font-bold tracking-tighter mb-5 block">Coolzo</Link>
-            <p className="text-white/70 text-sm leading-relaxed mb-6 max-w-xs">
+            <p className="text-white/70 text-base leading-relaxed mb-6 max-w-xs">
               The trusted destination for professional air conditioning services and modern climate solutions. Reliable service for modern homes.
             </p>
             {socials.length > 0 && (

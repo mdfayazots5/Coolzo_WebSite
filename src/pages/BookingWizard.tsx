@@ -1090,7 +1090,7 @@ function Step2({ data, isLoggedIn, myAddresses, onUpdate }: Step2Props) {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-brand-navy/60 mt-0.5 truncate">{addr.addressLine1}</p>
+                    <p className="text-xs text-[#6B7080] mt-0.5 truncate">{addr.addressLine1}</p>
                     <p className="text-xs text-brand-navy/70 mt-0.5">{addr.cityName} · {addr.pincode}</p>
                     {isSelected && isValidating && (
                       <p className="text-xs text-brand-gold flex items-center gap-1 mt-1">
@@ -1620,7 +1620,7 @@ function Step4({ data, isLoggedIn, myMobile, onUpdate }: Step4Props) {
           <div>
             <label htmlFor="bw-guest-mobile" className={labelBase}>Mobile Number <span className="text-red-400">*</span></label>
             <div className="flex gap-2">
-              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 text-sm font-semibold text-brand-navy/60 shrink-0">
+              <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 text-sm font-semibold text-[#6B7080] shrink-0">
                 +91
               </div>
               <div className="relative flex-1">

@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Search,
-  Filter,
   Plus,
   ChevronRight,
   HelpCircle,
@@ -24,8 +23,8 @@ function statusColor(status: string): string {
     case 'inprogress':
     case 'in progress': return 'text-blue-600 bg-blue-50';
     case 'resolved': return 'text-green-600 bg-green-50';
-    case 'closed': return 'text-brand-navy/40 bg-brand-navy/5';
-    default: return 'text-brand-navy/40 bg-brand-navy/5';
+    case 'closed': return 'text-[#6B7080] bg-brand-navy/5';
+    default: return 'text-[#6B7080] bg-brand-navy/5';
   }
 }
 
@@ -120,8 +119,8 @@ export default function TicketsList() {
 
       {/* Search and Filters */}
       {hasRecords && (
-        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8 flex flex-col md:flex-row gap-4">
-          <div className="flex-grow relative">
+        <div className="bg-white p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-8">
+          <div className="relative">
             <Search size={18} className="absolute left-6 top-1/2 -translate-y-1/2 text-[#6B7080]" />
             <input
               type="text"
@@ -132,9 +131,6 @@ export default function TicketsList() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <button className="px-8 py-4 border border-brand-navy/20 rounded-lg flex items-center justify-center gap-3 text-sm font-semibold text-brand-navy hover:bg-brand-navy/5 transition-all">
-            <Filter size={16} /> Category
-          </button>
         </div>
       )}
 
@@ -227,7 +223,7 @@ export default function TicketsList() {
                         <Link
                           to={`/portal/support/${ticket.supportTicketId}`}
                           aria-label="View ticket details"
-                          className="p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-navy hover:border-brand-navy transition-all rounded-lg"
+                          className="p-3 border border-brand-navy/10 text-[#6B7080] hover:text-brand-navy hover:border-brand-navy transition-all rounded-lg"
                         >
                           <ChevronRight size={16} aria-hidden="true" />
                         </Link>

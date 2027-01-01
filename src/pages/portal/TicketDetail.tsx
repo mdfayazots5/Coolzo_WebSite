@@ -1,15 +1,9 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
-import { motion } from "motion/react";
 import {
   ChevronLeft,
   Send,
-  Paperclip,
-  CheckCircle2,
   AlertCircle,
-  MoreVertical,
-  Star,
-  X,
   Loader2,
 } from "lucide-react";
 import { TicketService } from "../../services/ticketService";
@@ -33,8 +27,6 @@ export default function TicketDetail() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
-  const [showRating, setShowRating] = useState(false);
-  const [rating, setRating] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const loadTicket = useCallback(async () => {
@@ -75,7 +67,6 @@ export default function TicketDetail() {
     if (!ticket) return;
     try {
       await TicketService.closeTicket(ticketId);
-      setShowRating(true);
       await loadTicket();
     } catch {
       /* silent */
@@ -98,10 +89,10 @@ export default function TicketDetail() {
     return (
       <div className="max-w-5xl mx-auto text-center py-24">
         <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-        <p className="text-brand-navy/40 text-sm">Ticket not found.</p>
+        <p className="text-[#6B7080] text-sm">Ticket not found.</p>
         <Link
           to="/portal/support"
-          className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+          className="mt-6 inline-block text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
         >
           Back to Support
         </Link>
@@ -115,7 +106,7 @@ export default function TicketDetail() {
       <div className="flex items-center justify-between mb-6 sm:mb-8 shrink-0">
         <Link
           to="/portal/support"
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors"
         >
           <ChevronLeft size={14} /> Back to Support
         </Link>
@@ -123,7 +114,7 @@ export default function TicketDetail() {
           {ticket.canClose && !isResolved && (
             <button
               onClick={handleClose}
-              className="px-4 sm:px-6 py-2 border border-green-100 rounded-lg text-[8px] sm:text-[9px] uppercase tracking-widest font-bold text-green-600 hover:bg-green-600 hover:text-white transition-all whitespace-nowrap"
+              className="px-4 sm:px-6 py-2 border border-green-100 rounded-lg text-xs sm:text-xs uppercase tracking-widest font-bold text-green-600 hover:bg-green-600 hover:text-white transition-all whitespace-nowrap"
             >
               Mark Resolved
             </button>
@@ -131,14 +122,11 @@ export default function TicketDetail() {
           {ticket.canReopen && isResolved && (
             <button
               onClick={async () => { await TicketService.reopenTicket(ticketId); await loadTicket(); }}
-              className="px-4 sm:px-6 py-2 border border-amber-100 rounded-lg text-[8px] sm:text-[9px] uppercase tracking-widest font-bold text-amber-600 hover:bg-amber-600 hover:text-white transition-all whitespace-nowrap"
+              className="px-4 sm:px-6 py-2 border border-amber-100 rounded-lg text-xs sm:text-xs uppercase tracking-widest font-bold text-amber-600 hover:bg-amber-600 hover:text-white transition-all whitespace-nowrap"
             >
               Reopen
             </button>
           )}
-          <button className="p-2 text-brand-navy/40 hover:text-brand-navy transition-colors">
-            <MoreVertical size={20} />
-          </button>
         </div>
       </div>
 
@@ -146,7 +134,7 @@ export default function TicketDetail() {
       <div className="bg-white p-5 sm:p-6 rounded-xl border border-brand-navy/5 shadow-sm mb-6 shrink-0 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4 sm:gap-6">
           <div>
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">
               {ticket.ticketNumber}
             </p>
             <h1 className="text-lg sm:text-xl font-serif text-brand-navy leading-tight">
@@ -154,13 +142,13 @@ export default function TicketDetail() {
             </h1>
           </div>
           <div className="flex flex-col sm:flex-row gap-1 sm:gap-2 shrink-0">
-            <span className={`text-[8px] uppercase tracking-widest font-bold px-3 py-1 rounded-full text-center ${
+            <span className={`text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full text-center ${
               isResolved ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600'
             }`}>
               {ticket.currentStatus}
             </span>
             {ticket.priorityName && (
-              <span className="bg-red-50 text-red-500 px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold text-center">
+              <span className="bg-red-50 text-red-500 px-3 py-1 rounded-full text-xs uppercase tracking-widest font-bold text-center">
                 {ticket.priorityName}
               </span>
             )}
@@ -168,12 +156,12 @@ export default function TicketDetail() {
         </div>
         <div className="flex items-center justify-between md:justify-end gap-6 sm:gap-8 border-t md:border-t-0 border-brand-navy/5 pt-4 md:pt-0">
           <div className="sm:text-right">
-            <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Created</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Created</p>
             <p className="text-sm font-bold text-brand-navy">{formatDate(ticket.dateCreated)}</p>
           </div>
           {ticket.assignedTo && (
             <div className="sm:text-right">
-              <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Assigned To</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Assigned To</p>
               <p className="text-sm font-bold text-brand-navy">{ticket.assignedTo}</p>
             </div>
           )}
@@ -182,50 +170,6 @@ export default function TicketDetail() {
 
       {/* Chat Area */}
       <div className="flex-grow bg-white border border-brand-navy/5 rounded-xl shadow-sm flex flex-col overflow-hidden relative mb-6">
-        {showRating && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 z-50 bg-brand-navy/90 backdrop-blur-sm flex items-center justify-center p-6"
-          >
-            <div className="bg-white p-8 sm:p-12 rounded-xl max-w-sm w-full text-center shadow-2xl relative">
-              <button
-                onClick={() => setShowRating(false)}
-                className="absolute top-4 right-4 text-brand-navy/20 hover:text-brand-navy transition-colors"
-              >
-                <X size={20} />
-              </button>
-              <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                <CheckCircle2 size={32} className="text-green-600" />
-              </div>
-              <h3 className="text-2xl font-serif text-brand-navy mb-2">Issue Resolved</h3>
-              <p className="text-brand-navy/40 text-[10px] uppercase tracking-widest font-bold mb-8">
-                How was our support?
-              </p>
-              <div className="flex justify-center gap-2 mb-10">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <button key={i} onClick={() => setRating(i)} className="group p-1">
-                    <Star
-                      size={32}
-                      className={`transition-all ${
-                        i <= rating
-                          ? 'text-brand-gold fill-brand-gold'
-                          : 'text-brand-navy/10 group-hover:text-brand-gold group-hover:fill-brand-gold'
-                      }`}
-                    />
-                  </button>
-                ))}
-              </div>
-              <button
-                onClick={() => setShowRating(false)}
-                className="w-full bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-navy transition-all shadow-xl"
-              >
-                Submit Feedback
-              </button>
-            </div>
-          </motion.div>
-        )}
-
         {/* Messages Scroll */}
         <div
           ref={scrollRef}
@@ -236,7 +180,7 @@ export default function TicketDetail() {
             <div className="max-w-[95%] sm:max-w-[85%] lg:max-w-[70%] p-5 sm:p-8 rounded-xl shadow-sm bg-brand-navy text-white">
               <p className="text-sm leading-relaxed">{ticket.description}</p>
             </div>
-            <p className="mt-2 text-[8px] uppercase tracking-widest font-bold text-brand-navy/20 font-mono">
+            <p className="mt-2 text-xs uppercase tracking-widest font-bold text-[#6B7080] font-mono">
               {formatTime(ticket.dateCreated)}
             </p>
           </div>
@@ -252,13 +196,13 @@ export default function TicketDetail() {
                   : 'bg-brand-navy text-white'
               }`}>
                 {reply.isStaff && (
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-gold mb-2">
+                  <p className="text-xs uppercase tracking-widest font-bold text-brand-gold mb-2">
                     {reply.senderName} • Support Agent
                   </p>
                 )}
                 <p className="text-sm leading-relaxed">{reply.message}</p>
               </div>
-              <p className="mt-2 text-[8px] uppercase tracking-widest font-bold text-brand-navy/20 font-mono">
+              <p className="mt-2 text-xs uppercase tracking-widest font-bold text-[#6B7080] font-mono">
                 {formatTime(reply.dateCreated)}
               </p>
             </div>
@@ -278,13 +222,6 @@ export default function TicketDetail() {
             />
             <div className="absolute right-2 sm:right-4 bottom-2 sm:bottom-4 flex items-center">
               <button
-                type="button"
-                aria-label="Attach file"
-                className="p-2 sm:p-3 text-brand-navy/30 hover:text-brand-gold transition-colors hidden sm:block"
-              >
-                <Paperclip size={18} aria-hidden="true" />
-              </button>
-              <button
                 type="submit"
                 aria-label="Send message"
                 disabled={isResolved || !message.trim() || sending}
@@ -301,7 +238,7 @@ export default function TicketDetail() {
       {ticket.assignedTo && (
         <div className="p-4 sm:p-6 bg-blue-50/50 border border-blue-100 rounded-xl flex items-start gap-4 shrink-0">
           <AlertCircle size={18} className="text-blue-600 shrink-0 mt-0.5" />
-          <p className="text-[10px] uppercase tracking-widest font-bold text-blue-700/60 leading-relaxed md:leading-normal">
+          <p className="text-xs uppercase tracking-widest font-bold text-blue-700/60 leading-relaxed md:leading-normal">
             Assigned to {ticket.assignedTo} • {ticket.categoryName ?? 'Support Team'}
           </p>
         </div>

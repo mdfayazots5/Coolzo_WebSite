@@ -100,10 +100,10 @@ export default function BookingDetail() {
     return (
       <div className="max-w-5xl mx-auto text-center py-24">
         <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-        <p className="text-brand-navy/40 text-sm">Booking not found.</p>
+        <p className="text-[#6B7080] text-sm">Booking not found.</p>
         <Link
           to="/portal/bookings"
-          className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+          className="mt-6 inline-block text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
         >
           Back to Bookings
         </Link>
@@ -131,18 +131,18 @@ export default function BookingDetail() {
       <div className="flex items-center justify-between mb-12">
         <Link
           to="/portal/bookings"
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors"
         >
           <ChevronLeft size={14} /> Back to Bookings
         </Link>
         <div className="flex gap-4">
           {isActive && (
-            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Reschedule booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all">
+            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Reschedule booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-brand-navy/10 rounded-lg text-xs uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all">
               Request Reschedule
             </Link>
           )}
           {isActive && (
-            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Cancel booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-red-100 rounded-lg text-[9px] uppercase tracking-widest font-bold text-red-500 hover:bg-red-500 hover:text-white transition-all">
+            <Link to={`/portal/support/new?subject=${encodeURIComponent(`Cancel booking ${booking.bookingReference}`)}`} className="px-6 py-2 border border-red-100 rounded-lg text-xs uppercase tracking-widest font-bold text-red-500 hover:bg-red-500 hover:text-white transition-all">
               Request Cancellation
             </Link>
           )}
@@ -154,11 +154,11 @@ export default function BookingDetail() {
         <div className="flex flex-col md:flex-row justify-between items-start gap-6 sm:gap-8">
           <div>
             <div className="flex items-center gap-4 mb-4">
-              <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold">
+              <span className="text-xs uppercase tracking-[0.3em] font-bold text-brand-gold">
                 Service Request
               </span>
               {booking.currentStatus && (
-                <span className="bg-brand-navy text-white px-3 py-1 rounded-full text-[8px] uppercase tracking-widest font-bold">
+                <span className="bg-brand-navy text-white px-3 py-1 rounded-full text-xs uppercase tracking-widest font-bold">
                   {booking.currentStatus}
                 </span>
               )}
@@ -166,12 +166,12 @@ export default function BookingDetail() {
             <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">
               {booking.bookingReference}
             </h1>
-            <p className="text-lg sm:text-xl font-serif text-brand-navy/60 italic">
+            <p className="text-lg sm:text-xl font-serif text-[#6B7080] italic">
               {booking.serviceName}
             </p>
           </div>
           <div className="md:text-right">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">
               Created On
             </p>
             <p className="text-sm font-bold text-brand-navy">{formatDateTime(booking.dateCreated)}</p>
@@ -198,20 +198,20 @@ export default function BookingDetail() {
                       ? 'bg-brand-gold border-brand-gold text-brand-navy'
                       : step.status === 'current'
                         ? 'bg-brand-navy border-brand-gold text-brand-gold sm:scale-125 shadow-[0_0_20px_rgba(212,175,55,0.4)]'
-                        : 'bg-brand-navy border-white/10 text-white/20'
+                        : 'bg-brand-navy border-white/10 text-white/70'
                   }`}>
                     {step.status === 'completed' ? (
                       <CheckCircle2 size={18} />
                     ) : (
-                      <div className="text-[10px] font-bold">{i + 1}</div>
+                      <div className="text-xs font-bold">{i + 1}</div>
                     )}
                   </div>
-                  <p className={`text-[9px] uppercase tracking-widest font-bold mb-1 ${
-                    step.status === 'upcoming' ? 'text-white/20' : 'text-white'
+                  <p className={`text-xs uppercase tracking-widest font-bold mb-1 ${
+                    step.status === 'upcoming' ? 'text-white/70' : 'text-white'
                   }`}>
                     {step.label}
                   </p>
-                  <p className="text-[8px] uppercase tracking-widest font-bold text-white/40 h-3">
+                  <p className="text-xs uppercase tracking-widest font-bold text-white/70 h-3">
                     {step.time}
                   </p>
                 </div>
@@ -226,7 +226,7 @@ export default function BookingDetail() {
                   {booking.technicianName.charAt(0)}
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mb-1">
+                  <p className="text-xs uppercase tracking-widest font-bold text-brand-gold mb-1">
                     Assigned Technician
                   </p>
                   <p className="text-lg font-serif">{booking.technicianName}</p>
@@ -241,7 +241,7 @@ export default function BookingDetail() {
                           />
                         ))}
                       </div>
-                      <span className="text-[9px] uppercase tracking-widest font-bold text-white/40">
+                      <span className="text-xs uppercase tracking-widest font-bold text-white/70">
                         {booking.technicianRating.toFixed(1)} Rating
                       </span>
                     </div>
@@ -250,7 +250,7 @@ export default function BookingDetail() {
               </div>
               {booking.technicianPhone && (
                 <div className="flex gap-3">
-                  <a href={`tel:${booking.technicianPhone}`} className="px-8 py-4 bg-brand-gold text-brand-navy rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all flex items-center gap-3">
+                  <a href={`tel:${booking.technicianPhone}`} className="px-8 py-4 bg-brand-gold text-brand-navy rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-white transition-all flex items-center gap-3">
                     <Phone size={16} aria-hidden="true" /> Call Technician
                   </a>
                 </div>
@@ -283,19 +283,19 @@ export default function BookingDetail() {
           <div className="grid md:grid-cols-2 gap-8">
             <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
               <Smartphone className="text-brand-gold mb-4" size={20} />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">
                 Equipment Info
               </p>
               <p className="text-lg font-serif text-brand-navy">
                 {[booking.brandName, booking.acTypeName].filter(Boolean).join(' ') || 'AC Unit'}
               </p>
               {booking.tonnageName && (
-                <p className="text-xs text-brand-navy/60 mt-1">{booking.tonnageName}</p>
+                <p className="text-xs text-[#6B7080] mt-1">{booking.tonnageName}</p>
               )}
             </div>
             <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
               <MapPin className="text-brand-gold mb-4" size={20} />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">
                 Service Address
               </p>
               <p className="text-sm font-serif text-brand-navy leading-relaxed">
@@ -310,7 +310,7 @@ export default function BookingDetail() {
           <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm flex items-center gap-6">
             <Calendar className="text-brand-gold shrink-0" size={24} />
             <div>
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">
                 Scheduled
               </p>
               <p className="text-lg font-serif text-brand-navy">
@@ -329,7 +329,7 @@ export default function BookingDetail() {
               <button type="button" onClick={downloadReport} className="w-full flex items-center justify-between p-4 bg-brand-navy/5 rounded-lg group hover:bg-brand-navy hover:text-white transition-all">
                 <div className="flex items-center gap-3">
                   <Download size={18} className="text-brand-gold" />
-                  <span className="text-[10px] uppercase tracking-widest font-bold">Service Report</span>
+                  <span className="text-xs uppercase tracking-widest font-bold">Service Report</span>
                 </div>
                 <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
@@ -340,7 +340,7 @@ export default function BookingDetail() {
               >
                 <div className="flex items-center gap-3">
                   <AlertCircle size={18} className="text-brand-gold" />
-                  <span className="text-[10px] uppercase tracking-widest font-bold">Raise a Concern</span>
+                  <span className="text-xs uppercase tracking-widest font-bold">Raise a Concern</span>
                 </div>
                 <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
@@ -350,13 +350,13 @@ export default function BookingDetail() {
           <div className="bg-brand-gold/10 p-8 rounded-xl border border-brand-gold/20">
             <ShieldCheck className="text-brand-gold mb-4" size={24} />
             <h4 className="text-sm font-bold text-brand-navy mb-2">Coolzo Protection</h4>
-            <p className="text-xs text-brand-navy/60 leading-relaxed mb-6">
+            <p className="text-xs text-[#6B7080] leading-relaxed mb-6">
               This service is covered by our 30-day workmanship guarantee. If the issue persists, we'll
               fix it for free.
             </p>
             <Link
               to="/why-coolzo"
-              className="text-[9px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors flex items-center gap-2"
+              className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors flex items-center gap-2"
             >
               Learn More <ArrowRight size={12} />
             </Link>
@@ -364,7 +364,7 @@ export default function BookingDetail() {
 
           {booking.totalAmount != null && (
             <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">
                 Total Amount
               </p>
               <p className="text-3xl font-serif text-brand-navy">

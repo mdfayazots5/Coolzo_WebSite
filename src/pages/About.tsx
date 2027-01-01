@@ -78,7 +78,7 @@ export default function About() {
               "We promise to treat your home with professional care, and your time as our highest priority."
             </h2>
             <div className="w-20 h-px bg-brand-gold mx-auto mb-6" />
-            <p className="text-white/75 text-sm">The founding principles of Coolzo</p>
+            <p className="text-white/75 text-base">The founding principles of Coolzo</p>
           </div>
         </div>
 

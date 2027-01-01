@@ -245,7 +245,7 @@ export default function Dashboard() {
                       </span>
                       <ChevronRight
                         size={16}
-                        className="text-brand-navy/40 group-hover:text-brand-gold transition-colors hidden sm:block"
+                        className="text-[#6B7080] group-hover:text-brand-gold transition-colors hidden sm:block"
                       />
                     </div>
                   </Link>

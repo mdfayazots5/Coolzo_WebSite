@@ -103,7 +103,7 @@ export default function Referral() {
     <div className="max-w-7xl mx-auto">
       <div className="mb-8 lg:mb-12 text-center sm:text-left">
         <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2 grayscale-0">Refer & Earn</h1>
-        <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Grow the elite circle</p>
+        <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Grow the elite circle</p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-12">
@@ -116,7 +116,7 @@ export default function Referral() {
                 <div className="p-4 bg-brand-gold rounded-xl shrink-0">
                   <Gift className="text-brand-navy" size={28} />
                 </div>
-                <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-brand-gold animate-pulse tracking-wide">
+                <p className="text-xs uppercase tracking-[0.4em] font-bold text-brand-gold animate-pulse tracking-wide">
                   Limited Time Professional Engagement
                 </p>
               </div>
@@ -130,14 +130,14 @@ export default function Referral() {
               </p>
 
               <div className="bg-white/5 p-6 sm:p-10 rounded-xl border border-white/10 max-w-2xl mx-auto lg:mx-0">
-                <p className="text-[10px] uppercase tracking-widest font-bold text-white/40 mb-4">
+                <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-4">
                   Your Professional Referral Code
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <div className="flex-grow bg-white/10 border border-white/20 px-6 py-4 rounded-xl text-lg sm:text-xl font-serif tracking-widest flex items-center justify-between overflow-hidden">
                     <span className="truncate">{referralCode}</span>
                     {copied && (
-                      <span className="text-brand-gold text-[8px] uppercase animate-in fade-in shrink-0 ml-4">
+                      <span className="text-brand-gold text-xs uppercase animate-in fade-in shrink-0 ml-4">
                         Copied!
                       </span>
                     )}
@@ -146,7 +146,7 @@ export default function Referral() {
                     <button
                       onClick={handleCopy}
                       disabled={referralCode === "—"}
-                      className="flex-grow sm:flex-none bg-brand-gold text-brand-navy px-8 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all whitespace-nowrap flex items-center justify-center gap-3 shadow-lg disabled:opacity-50"
+                      className="flex-grow sm:flex-none bg-brand-gold text-brand-navy px-8 py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-white transition-all whitespace-nowrap flex items-center justify-center gap-3 shadow-lg disabled:opacity-50"
                     >
                       {copied ? <CheckCircle2 size={16} /> : <Copy size={16} />}
                       {copied ? "Copied" : "Copy"}
@@ -179,7 +179,7 @@ export default function Referral() {
                   </span>
                   <div className="relative z-10">
                     <h4 className="text-sm font-bold text-brand-navy mb-3">{item.title}</h4>
-                    <p className="text-xs text-brand-navy/40 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-[#6B7080] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -192,7 +192,7 @@ export default function Referral() {
             {referrals.length === 0 ? (
               <div className="py-12 text-center">
                 <Users size={40} className="text-brand-navy/10 mx-auto mb-4" />
-                <p className="text-brand-navy/40 text-sm">No referrals yet. Share your code to get started!</p>
+                <p className="text-[#6B7080] text-sm">No referrals yet. Share your code to get started!</p>
               </div>
             ) : (
               <div className="space-y-4">
@@ -204,23 +204,23 @@ export default function Referral() {
                       className="flex flex-col sm:flex-row sm:items-center justify-between p-5 sm:p-6 rounded-xl border border-brand-navy/5 hover:bg-brand-navy/5 transition-colors gap-4"
                     >
                       <div className="flex items-center gap-4 sm:gap-6">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-navy/5 flex items-center justify-center text-brand-navy/40 shrink-0">
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-brand-navy/5 flex items-center justify-center text-[#6B7080] shrink-0">
                           <Users size={18} />
                         </div>
                         <div>
                           <p className="text-sm font-bold text-brand-navy">{ref.name}</p>
-                          <p className="text-[9px] uppercase tracking-widest text-brand-navy/40">
+                          <p className="text-xs uppercase tracking-widest text-[#6B7080]">
                             {ref.date ? formatDate(ref.date) : "—"}
                           </p>
                         </div>
                       </div>
                       <div className="text-left sm:text-right flex sm:flex-col justify-between items-center sm:items-end w-full sm:w-auto">
-                        <span className={`text-[8px] uppercase tracking-widest font-bold px-3 py-1 rounded-full sm:mb-1 ${
+                        <span className={`text-xs uppercase tracking-widest font-bold px-3 py-1 rounded-full sm:mb-1 ${
                           isEarned ? "bg-green-50 text-green-600" : "bg-amber-50 text-amber-600"
                         }`}>
                           {ref.status}
                         </span>
-                        <p className="text-[10px] font-bold text-brand-navy">
+                        <p className="text-xs font-bold text-brand-navy">
                           {ref.reward != null ? `₹${ref.reward.toLocaleString()} Earned` : "Pending"}
                         </p>
                       </div>
@@ -236,33 +236,33 @@ export default function Referral() {
         <div className="space-y-8">
           <div className="bg-white p-8 rounded-xl border border-brand-navy/5 shadow-sm">
             <TrendingUp className="text-brand-gold mb-6" size={24} />
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Total Credits Earned</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Total Credits Earned</p>
             <h3 className="text-4xl font-serif text-brand-navy mb-8">
               ₹{(stats?.totalRewardsEarned ?? 0).toLocaleString()}
             </h3>
 
             <div className="space-y-4 pt-8 border-t border-brand-navy/5">
               <div className="flex justify-between text-xs">
-                <span className="text-brand-navy/40">Successful Referrals</span>
+                <span className="text-[#6B7080]">Successful Referrals</span>
                 <span className="text-brand-navy font-bold">{stats?.successfulReferrals ?? 0}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-brand-navy/40">Pending Invites</span>
+                <span className="text-[#6B7080]">Pending Invites</span>
                 <span className="text-brand-navy font-bold">{stats?.pendingReferrals ?? 0}</span>
               </div>
               <div className="flex justify-between text-xs">
-                <span className="text-brand-navy/40">Loyalty Points</span>
+                <span className="text-[#6B7080]">Loyalty Points</span>
                 <span className="text-brand-navy font-bold">{(loyalty?.totalPoints ?? 0).toLocaleString()}</span>
               </div>
               {loyalty?.tier && (
                 <div className="flex justify-between text-xs">
-                  <span className="text-brand-navy/40">Membership Tier</span>
+                  <span className="text-[#6B7080]">Membership Tier</span>
                   <span className="text-brand-navy font-bold">{loyalty.tier}</span>
                 </div>
               )}
               {(loyalty?.expiringPoints ?? 0) > 0 && (
                 <div className="flex justify-between text-xs">
-                  <span className="text-brand-navy/40">Expiring Soon</span>
+                  <span className="text-[#6B7080]">Expiring Soon</span>
                   <span className="text-brand-navy font-bold">
                     {loyalty?.expiringPoints?.toLocaleString()}
                     {loyalty?.expiryDate ? ` by ${formatDate(loyalty.expiryDate)}` : ""}
@@ -270,16 +270,12 @@ export default function Referral() {
                 </div>
               )}
             </div>
-
-            <button className="w-full mt-8 bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all">
-              Redeem Credits
-            </button>
           </div>
 
           <div className="bg-brand-gold/10 p-8 rounded-xl border border-brand-gold/20">
             <Award className="text-brand-gold mb-4" size={24} />
             <h4 className="text-sm font-bold text-brand-navy mb-2">Elite Ambassador</h4>
-            <p className="text-xs text-brand-navy/60 leading-relaxed mb-6">
+            <p className="text-xs text-[#6B7080] leading-relaxed mb-6">
               Refer {AMBASSADOR_GOAL} friends to unlock the "Elite Ambassador" badge and get a free Luxury
               Jet Wash for your entire home.
             </p>
@@ -291,7 +287,7 @@ export default function Referral() {
                 transition={{ duration: 0.8, ease: "easeOut" }}
               />
             </div>
-            <p className="text-[8px] uppercase tracking-widest font-bold text-brand-navy/40 text-right">
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] text-right">
               {successfulReferrals}/{AMBASSADOR_GOAL} Referrals
             </p>
           </div>
@@ -303,7 +299,7 @@ export default function Referral() {
             </div>
 
             {featuredOffers.length === 0 ? (
-              <p className="text-xs text-brand-navy/40 leading-relaxed">
+              <p className="text-xs text-[#6B7080] leading-relaxed">
                 No live promotional offers are available right now.
               </p>
             ) : (
@@ -312,16 +308,16 @@ export default function Referral() {
                   <div key={offer.offerId} className="rounded-xl border border-brand-navy/5 p-4">
                     <p className="text-sm font-bold text-brand-navy">{offer.title}</p>
                     {offer.description && (
-                      <p className="mt-2 text-xs leading-relaxed text-brand-navy/50">
+                      <p className="mt-2 text-xs leading-relaxed text-[#6B7080]">
                         {offer.description}
                       </p>
                     )}
                     <div className="mt-3 flex items-center justify-between gap-4">
-                      <span className="text-[8px] uppercase tracking-widest font-bold text-brand-gold">
+                      <span className="text-xs uppercase tracking-widest font-bold text-brand-gold">
                         {offer.couponCode || "Live Offer"}
                       </span>
                       {offer.validUntil && (
-                        <span className="text-[8px] uppercase tracking-widest font-bold text-brand-navy/40">
+                        <span className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                           Ends {formatDate(offer.validUntil)}
                         </span>
                       )}

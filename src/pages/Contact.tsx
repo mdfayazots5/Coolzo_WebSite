@@ -169,7 +169,7 @@ export default function Contact() {
                     className="w-full bg-brand-gold text-brand-navy py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-navy hover:text-white transition-all shadow-xl min-h-[44px] flex items-center justify-center gap-2 disabled:cursor-wait">
                     {status === "submitting" ? <><Loader2 size={15} className="animate-spin" /> Sending…</> : "Submit inquiry"}
                   </button>
-                  <p className="text-sm text-brand-navy/70 text-center">We'll only use your details to respond to this inquiry.</p>
+                  <p className="text-base text-brand-navy/70 text-center">We'll only use your details to respond to this inquiry.</p>
                 </form>
               </>
             )}
@@ -180,7 +180,7 @@ export default function Contact() {
               <h2 className="!text-xl font-serif text-brand-navy mb-5">{areasTitle}</h2>
               <ul className="grid grid-cols-2 gap-3">
                 {areas.map((c) => (
-                  <li key={c} className="flex items-center gap-2.5 text-brand-navy/80 text-sm">
+                  <li key={c} className="flex items-center gap-2.5 text-brand-navy/80 text-base">
                     <MapPin size={14} className="text-brand-gold shrink-0" /> {c}
                   </li>
                 ))}

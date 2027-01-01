@@ -26,27 +26,27 @@ export default function Maintenance() {
           <h1 className="text-4xl sm:text-6xl md:text-8xl font-serif text-white mb-8">Enhancing Experience.</h1>
           <h2 className="text-2xl font-serif text-brand-gold mb-12 italic">Our digital platform is undergoing scheduled maintenance.</h2>
           
-          <p className="text-white/40 text-lg mb-16 leading-relaxed max-w-xl mx-auto font-light">
+          <p className="text-white/70 text-lg mb-16 leading-relaxed max-w-xl mx-auto">
             We are currently enhancing our platform to serve you better. We expect to be back online shortly. Thank you for your patience.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-lg mx-auto mb-24">
             <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
               <Clock size={24} className="text-brand-gold mx-auto mb-4" />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-white/40 mb-1">Expected Back By</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-1">Expected Back By</p>
               <p className="text-lg font-serif text-white">06:00 AM IST</p>
             </div>
             <div className="p-8 bg-white/5 border border-white/10 rounded-xl">
               <Mail size={24} className="text-brand-gold mx-auto mb-4" />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-white/40 mb-1">Urgent Inquiries</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-white/70 mb-1">Urgent Inquiries</p>
               <p className="text-lg font-serif text-white">support@coolzo.com</p>
             </div>
           </div>
 
           <div className="flex justify-center gap-12">
-            <div className="flex items-center gap-3 text-white/20">
+            <div className="flex items-center gap-3 text-white/70">
               <MessageSquare size={16} />
-              <span className="text-[9px] uppercase tracking-widest font-bold">24/7 Priority Support Active</span>
+              <span className="text-xs uppercase tracking-widest font-bold">24/7 Priority Support Active</span>
             </div>
           </div>
         </motion.div>

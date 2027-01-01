@@ -69,7 +69,7 @@ export default function Terms() {
         <p className="text-white/75 text-base mb-10 max-w-md mx-auto">
           Our legal team is available to clarify any points regarding our service agreement.
         </p>
-        <Link to="/contact" className="inline-flex items-center gap-3 bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-white transition-all">
+        <Link to="/contact" className="inline-flex items-center gap-3 bg-brand-gold text-brand-navy px-10 py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-white transition-all">
           Contact Legal Team
         </Link>
       </div>

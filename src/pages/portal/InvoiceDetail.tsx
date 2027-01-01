@@ -100,10 +100,10 @@ export default function InvoiceDetail() {
     return (
       <div className="max-w-5xl mx-auto text-center py-24">
         <AlertCircle size={40} className="text-brand-navy/20 mx-auto mb-4" />
-        <p className="text-brand-navy/40 text-sm">Invoice not found.</p>
+        <p className="text-[#6B7080] text-sm">Invoice not found.</p>
         <Link
           to="/portal/invoices"
-          className="mt-6 inline-block text-[10px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
+          className="mt-6 inline-block text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors"
         >
           Back to Invoices
         </Link>
@@ -132,19 +132,19 @@ export default function InvoiceDetail() {
                 <CheckCircle2 size={40} className="text-green-600" />
               </div>
               <h2 className="text-3xl font-serif text-brand-navy mb-4">Payment Successful.</h2>
-              <p className="text-brand-navy/50 text-sm mb-10 leading-relaxed">
+              <p className="text-[#6B7080] text-sm mb-10 leading-relaxed">
                 Thank you for your payment. Your receipt has been generated and sent to your email.
               </p>
               <div className="space-y-4">
                 <button
                   onClick={handleDownload}
-                  className="w-full bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3"
+                  className="w-full bg-brand-navy text-white py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3"
                 >
                   <Download size={16} /> Download Receipt
                 </button>
                 <button
                   onClick={() => navigate("/portal/invoices")}
-                  className="w-full py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-navy transition-colors"
+                  className="w-full py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-navy transition-colors"
                 >
                   Return to My Invoices
                 </button>
@@ -157,24 +157,24 @@ export default function InvoiceDetail() {
       <div className="flex flex-col sm:flex-row items-center justify-between mb-8 sm:mb-12 gap-6 sm:gap-0">
         <Link
           to="/portal/invoices"
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors"
         >
           <ChevronLeft size={14} /> Back to Invoices
         </Link>
         <div className="flex gap-4 w-full sm:w-auto">
           <button
             onClick={() => window.print()}
-            className="flex-1 sm:flex-initial p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-navy transition-all rounded-lg flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial p-3 border border-brand-navy/10 text-[#6B7080] hover:text-brand-navy transition-all rounded-lg flex items-center justify-center gap-2"
           >
             <Printer size={18} />
-            <span className="sm:hidden text-[9px] uppercase tracking-widest font-bold">Print</span>
+            <span className="sm:hidden text-xs uppercase tracking-widest font-bold">Print</span>
           </button>
           <button
             onClick={handleDownload}
-            className="flex-1 sm:flex-initial p-3 border border-brand-navy/10 text-brand-navy/40 hover:text-brand-navy transition-all rounded-lg flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial p-3 border border-brand-navy/10 text-[#6B7080] hover:text-brand-navy transition-all rounded-lg flex items-center justify-center gap-2"
           >
             <Download size={18} />
-            <span className="sm:hidden text-[9px] uppercase tracking-widest font-bold">Download</span>
+            <span className="sm:hidden text-xs uppercase tracking-widest font-bold">Download</span>
           </button>
         </div>
       </div>
@@ -193,20 +193,20 @@ export default function InvoiceDetail() {
           <div className="flex flex-col sm:flex-row justify-between items-start mb-12 sm:mb-16 relative z-10 gap-8 sm:gap-0">
             <div>
               <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-4">Invoice</h1>
-              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-brand-gold mb-1">Number</p>
+              <p className="text-xs uppercase tracking-[0.3em] font-bold text-brand-gold mb-1">Number</p>
               <p className="text-lg font-serif text-brand-navy">{invoice.invoiceNumber}</p>
             </div>
             <div className="sm:text-right flex sm:flex-col justify-between sm:justify-start w-full sm:w-auto">
               <div className="mb-0 sm:mb-6">
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Status</p>
-                <span className={`text-[9px] uppercase tracking-widest font-bold px-4 py-1.5 rounded-full inline-block ${
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Status</p>
+                <span className={`text-xs uppercase tracking-widest font-bold px-4 py-1.5 rounded-full inline-block ${
                   isPaid ? "bg-green-50 text-green-600" : "bg-amber-50 text-amber-600"
                 }`}>
                   {invoice.status}
                 </span>
               </div>
               <div>
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-1">Issue Date</p>
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-1">Issue Date</p>
                 <p className="text-sm font-bold text-brand-navy">{formatDate(invoice.invoiceDate)}</p>
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function InvoiceDetail() {
           {/* Service Reference */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 p-6 sm:p-8 bg-brand-navy/5 rounded-xl mb-12 sm:mb-16">
             <div>
-              <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">Booking Reference</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">Booking Reference</p>
               {invoice.bookingReference ? (
                 <Link
                   to={`/portal/bookings`}
@@ -228,23 +228,23 @@ export default function InvoiceDetail() {
               )}
             </div>
             <div>
-              <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">Invoice Date</p>
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">Invoice Date</p>
               <p className="text-sm font-bold text-brand-navy">{formatDate(invoice.invoiceDate)}</p>
             </div>
             <div>
               {isPaid && invoice.paidAt ? (
                 <>
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">Paid On</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">Paid On</p>
                   <p className="text-sm font-bold text-brand-navy">{formatDate(invoice.paidAt)}</p>
                 </>
               ) : invoice.dueDate ? (
                 <>
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">Due Date</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">Due Date</p>
                   <p className="text-sm font-bold text-brand-navy">{formatDate(invoice.dueDate)}</p>
                 </>
               ) : (
                 <>
-                  <p className="text-[9px] uppercase tracking-widest font-bold text-brand-navy/40 mb-2">Customer</p>
+                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-2">Customer</p>
                   <p className="text-sm font-bold text-brand-navy">{invoice.customerName}</p>
                 </>
               )}
@@ -256,18 +256,18 @@ export default function InvoiceDetail() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-brand-navy/5">
-                  <th className="text-left py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Description</th>
-                  <th className="text-center py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Qty</th>
-                  <th className="text-right py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Unit Price</th>
-                  <th className="text-right py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Total</th>
+                  <th className="text-left py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080]">Description</th>
+                  <th className="text-center py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080]">Qty</th>
+                  <th className="text-right py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080]">Unit Price</th>
+                  <th className="text-right py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080]">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-brand-navy/5">
                 {invoice.lines.map((line) => (
                   <tr key={line.lineId}>
                     <td className="py-6 text-sm text-brand-navy font-serif">{line.description}</td>
-                    <td className="py-6 text-center text-sm text-brand-navy/60">{line.quantity}</td>
-                    <td className="py-6 text-right text-sm text-brand-navy/60">₹{line.unitPrice.toLocaleString()}</td>
+                    <td className="py-6 text-center text-sm text-[#6B7080]">{line.quantity}</td>
+                    <td className="py-6 text-right text-sm text-[#6B7080]">₹{line.unitPrice.toLocaleString()}</td>
                     <td className="py-6 text-right text-sm font-bold text-brand-navy">₹{line.lineTotal.toLocaleString()}</td>
                   </tr>
                 ))}
@@ -277,12 +277,12 @@ export default function InvoiceDetail() {
 
           {/* Billing List - Mobile */}
           <div className="mb-12 space-y-6 sm:hidden">
-            <h4 className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 border-b border-brand-navy/5 pb-4">Line Items</h4>
+            <h4 className="text-xs uppercase tracking-widest font-bold text-[#6B7080] border-b border-brand-navy/5 pb-4">Line Items</h4>
             {invoice.lines.map((line) => (
               <div key={line.lineId} className="flex justify-between items-start gap-4">
                 <div>
                   <p className="text-sm text-brand-navy font-serif mb-1">{line.description}</p>
-                  <p className="text-[10px] text-brand-navy/40 uppercase tracking-widest font-bold">
+                  <p className="text-xs text-[#6B7080] uppercase tracking-widest font-bold">
                     Qty: {line.quantity} × ₹{line.unitPrice.toLocaleString()}
                   </p>
                 </div>
@@ -295,17 +295,17 @@ export default function InvoiceDetail() {
           <div className="flex justify-end">
             <div className="w-full sm:max-w-xs space-y-4">
               <div className="flex justify-between text-sm">
-                <span className="text-brand-navy/40">Subtotal</span>
+                <span className="text-[#6B7080]">Subtotal</span>
                 <span className="text-brand-navy font-bold">₹{invoice.subtotal.toLocaleString()}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-brand-navy/40">
+                <span className="text-[#6B7080]">
                   GST{effectiveTaxRate > 0 ? ` (${effectiveTaxRate}%)` : ""}
                 </span>
                 <span className="text-brand-navy font-bold">₹{invoice.taxAmount.toLocaleString()}</span>
               </div>
               <div className="pt-4 border-t border-brand-navy/5 flex justify-between items-end">
-                <span className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">Net Payable</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Net Payable</span>
                 <span className="text-3xl sm:text-4xl font-serif text-brand-navy">₹{invoice.totalAmount.toLocaleString()}</span>
               </div>
             </div>
@@ -315,7 +315,7 @@ export default function InvoiceDetail() {
           {isPaid && invoice.paymentMethod && (
             <div className="mt-10 pt-8 border-t border-brand-navy/5 flex items-center gap-3">
               <CheckCircle2 size={16} className="text-green-500" />
-              <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+              <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
                 Paid via {invoice.paymentMethod}
                 {invoice.paidAt ? ` on ${formatDate(invoice.paidAt)}` : ""}
               </p>
@@ -330,7 +330,7 @@ export default function InvoiceDetail() {
               <div className="absolute top-0 right-0 w-full h-full bg-brand-gold/5 skew-x-12 translate-x-1/4" />
               <div className="relative z-10">
                 <h3 className="text-xl font-serif mb-8">Secure Payment</h3>
-                <p className="text-white/40 text-xs leading-relaxed mb-10">
+                <p className="text-white/70 text-xs leading-relaxed mb-10">
                   Select your preferred payment method to settle this invoice securely.
                 </p>
 
@@ -348,7 +348,7 @@ export default function InvoiceDetail() {
                         onChange={() => setSelectedMethod(method.value)}
                         className="accent-brand-gold"
                       />
-                      <span className="text-[10px] uppercase tracking-widest font-bold text-white/60 group-hover:text-white transition-colors">
+                      <span className="text-xs uppercase tracking-widest font-bold text-white/60 group-hover:text-white transition-colors">
                         {method.label}
                       </span>
                     </label>
@@ -378,13 +378,13 @@ export default function InvoiceDetail() {
             <div className="space-y-6">
               <div className="flex gap-4">
                 <AlertCircle size={18} className="text-brand-gold shrink-0" />
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 leading-relaxed">
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] leading-relaxed">
                   Invoices are due within 7 days of issue. Overdue payments may incur a late fee.
                 </p>
               </div>
               <div className="flex gap-4">
                 <ShieldCheck size={18} className="text-brand-gold shrink-0" />
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 leading-relaxed">
+                <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] leading-relaxed">
                   All transactions are encrypted with 256-bit SSL security.
                 </p>
               </div>
@@ -394,12 +394,12 @@ export default function InvoiceDetail() {
           <div className="bg-brand-gold/10 p-8 rounded-xl border border-brand-gold/20">
             <Info size={24} className="text-brand-gold mb-4" />
             <h4 className="text-sm font-bold text-brand-navy mb-2">Need Help?</h4>
-            <p className="text-xs text-brand-navy/60 leading-relaxed mb-6">
+            <p className="text-xs text-[#6B7080] leading-relaxed mb-6">
               If you have any questions regarding this invoice, please raise a support ticket.
             </p>
             <Link
               to="/portal/support"
-              className="text-[9px] uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors flex items-center gap-2"
+              className="text-xs uppercase tracking-widest font-bold text-brand-gold hover:text-brand-navy transition-colors flex items-center gap-2"
             >
               Raise Ticket <ArrowRight size={12} />
             </Link>

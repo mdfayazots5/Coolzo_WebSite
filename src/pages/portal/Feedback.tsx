@@ -4,9 +4,6 @@ import {
   Star,
   CheckCircle2,
   ArrowRight,
-  User,
-  Calendar,
-  Smartphone,
   ChevronLeft,
   Loader2,
 } from "lucide-react";
@@ -91,20 +88,20 @@ export default function Feedback() {
             <CheckCircle2 size={40} className="text-green-600" />
           </div>
           <h2 className="text-3xl font-serif text-brand-navy mb-4">Thank You.</h2>
-          <p className="text-brand-navy/50 text-sm mb-10 leading-relaxed">
+          <p className="text-[#6B7080] text-sm mb-10 leading-relaxed">
             Your feedback helps us maintain the highest standards of premium service.
             We've shared your appreciation with {techName}.
           </p>
           <div className="space-y-4">
             <Link
               to="/book"
-              className="w-full bg-brand-navy text-white py-4 rounded-lg text-[10px] uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3 shadow-xl"
+              className="w-full bg-brand-navy text-white py-4 rounded-lg text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3 shadow-xl"
             >
               Book Next Service <ArrowRight size={16} />
             </Link>
             <button
               onClick={() => navigate("/portal")}
-              className="w-full py-4 text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 hover:text-brand-navy transition-colors"
+              className="w-full py-4 text-xs uppercase tracking-widest font-bold text-[#6B7080] hover:text-brand-navy transition-colors"
             >
               Return to Dashboard
             </button>
@@ -119,12 +116,12 @@ export default function Feedback() {
       <div className="mb-8 lg:mb-12">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-brand-navy/40 hover:text-brand-navy text-[10px] uppercase tracking-widest font-bold transition-colors mb-6 sm:mb-8"
+          className="flex items-center gap-2 text-[#6B7080] hover:text-brand-navy text-xs uppercase tracking-widest font-bold transition-colors mb-6 sm:mb-8"
         >
           <ChevronLeft size={14} /> Back
         </button>
         <h1 className="text-3xl sm:text-4xl font-serif text-brand-navy mb-2">Service Feedback</h1>
-        <p className="text-brand-navy/40 text-[10px] uppercase tracking-[0.3em] font-bold">Rate your experience</p>
+        <p className="text-[#6B7080] text-xs uppercase tracking-[0.3em] font-bold">Rate your experience</p>
       </div>
 
       <div className="bg-white p-6 sm:p-10 md:p-12 rounded-xl border border-brand-navy/5 shadow-sm">
@@ -139,13 +136,13 @@ export default function Feedback() {
             />
           </div>
           <div className="text-center sm:text-left">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-gold mb-1">
+            <p className="text-xs uppercase tracking-widest font-bold text-brand-gold mb-1">
               {booking?.bookingReference ?? `SR-${bookingId}`}
             </p>
             <h3 className="text-lg sm:text-xl font-serif text-brand-navy">
               {booking?.serviceName ?? "AC Service"}
             </h3>
-            <p className="text-xs text-brand-navy/40 mt-1">
+            <p className="text-xs text-[#6B7080] mt-1">
               Performed by {techName}
               {booking?.scheduledDate ? ` on ${formatDate(booking.scheduledDate)}` : ""}
             </p>
@@ -155,7 +152,7 @@ export default function Feedback() {
         <form onSubmit={handleSubmit} className="space-y-12">
           {/* Main Star Rating */}
           <div className="text-center">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40 mb-6">Overall Experience</p>
+            <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080] mb-6">Overall Experience</p>
             <div className="flex justify-center gap-2 sm:gap-4">
               {[1, 2, 3, 4, 5].map((i) => (
                 <button
@@ -178,35 +175,9 @@ export default function Feedback() {
             </div>
           </div>
 
-          {/* Sub-ratings */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-10 pt-12 border-t border-brand-navy/5">
-            {[
-              { label: "Punctuality",     icon: <Calendar size={18} /> },
-              { label: "Professionalism", icon: <User size={18} /> },
-              { label: "Work Quality",    icon: <Smartphone size={18} /> },
-            ].map((dim, i) => (
-              <div
-                key={i}
-                className="bg-brand-navy/[0.02] p-8 rounded-xl text-center border border-brand-navy/5 group hover:border-brand-gold/30 transition-all"
-              >
-                <div className="text-brand-gold mb-4 flex justify-center group-hover:scale-110 transition-transform">
-                  {dim.icon}
-                </div>
-                <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/60 mb-6">{dim.label}</p>
-                <div className="flex justify-center gap-1.5 px-4">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <button key={star} type="button" className="text-brand-navy/10 hover:text-brand-gold transition-colors">
-                      <Star size={16} className="fill-current" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Written Review */}
           <div className="space-y-4">
-            <label className="text-[10px] uppercase tracking-widest font-bold text-brand-navy/40">
+            <label className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">
               Your Comments (Optional)
             </label>
             <textarea
@@ -215,27 +186,6 @@ export default function Feedback() {
               placeholder="Tell us what you loved or how we can improve..."
               className="w-full bg-brand-navy/5 border border-transparent rounded-lg px-6 py-4 text-sm text-brand-navy focus:outline-none focus:border-brand-gold transition-colors h-32 resize-none"
             />
-          </div>
-
-          {/* Recommendation Toggle */}
-          <div className="flex flex-col sm:flex-row items-center justify-between p-6 bg-brand-navy/5 rounded-xl gap-4">
-            <p className="text-[10px] uppercase tracking-widest font-bold text-brand-navy text-center sm:text-left">
-              Would you recommend Coolzo to others?
-            </p>
-            <div className="flex gap-4 w-full sm:w-auto">
-              <button
-                type="button"
-                className="flex-1 sm:flex-none px-6 py-3 bg-white border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                className="flex-1 sm:flex-none px-6 py-3 bg-white border border-brand-navy/10 rounded-lg text-[9px] uppercase tracking-widest font-bold text-brand-navy hover:bg-brand-navy hover:text-white transition-all"
-              >
-                No
-              </button>
-            </div>
           </div>
 
           <button
