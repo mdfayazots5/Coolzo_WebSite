@@ -35,7 +35,6 @@ function iconForName(name: string, size = 22) {
 const TYPICAL_INCLUSIONS = [
   "On-site diagnosis by a certified technician",
   "Transparent estimate before any work begins",
-  "Genuine parts where replacement is needed",
   "Functional test and cooling check after service",
   "Digital service report shared with you",
 ];
@@ -43,12 +42,11 @@ const TYPICAL_INCLUSIONS = [
 const VISIT_STEPS = [
   { title: "Arrival & inspection", desc: "Your technician arrives within the booked window and inspects the unit." },
   { title: "Diagnosis & estimate", desc: "The fault is identified and a clear estimate is shared for your approval." },
-  { title: "Service & fix", desc: "Work is carried out with genuine components and care for your space." },
+  { title: "Service & fix", desc: "Work is carried out with care for your space." },
   { title: "Check & report", desc: "Cooling is verified and a digital report of the visit is shared with you." },
 ];
 
 const GENERIC_FAQS = [
-  { q: "How long does a typical visit take?", a: "Most AC services are completed within 60 to 90 minutes, depending on the issue." },
   { q: "Is there a warranty on the work?", a: "Repair work carries a 30-day warranty and replaced parts a 90-day warranty. Revisits in this window are free." },
   { q: "How is pricing decided?", a: "You see an estimate before any work starts. Final charges, plus applicable GST, appear on your invoice — no surprises." },
 ];
@@ -151,13 +149,6 @@ export default function ServiceDetail() {
               {service.summary ?? "Professional AC service by certified technicians."}
             </p>
             <div className="flex flex-wrap gap-8 mb-8">
-              <div className="flex items-center gap-3">
-                <Clock size={20} className="text-brand-gold" />
-                <div>
-                  <p className="text-xs uppercase tracking-widest font-bold text-[#6B7080]">Typical duration</p>
-                  <p className="text-sm font-bold text-brand-navy">60 – 90 min</p>
-                </div>
-              </div>
               <div className="flex items-center gap-3">
                 <IndianRupee size={20} className="text-brand-gold" />
                 <div>

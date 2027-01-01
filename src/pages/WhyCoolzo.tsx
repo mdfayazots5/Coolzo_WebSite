@@ -1,14 +1,7 @@
 import { motion } from "motion/react";
-import { ShieldCheck, Clock, Gem, UserCheck, Smartphone, Check, X, ArrowRight } from "lucide-react";
+import { ShieldCheck, Clock, UserCheck, Smartphone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
-
-const comparison = [
-  { feature: "Technician Training", market: "General Experience", coolzo: "Brand-Specific Certification" },
-  { feature: "Spare Parts", market: "Generic/Compatible", coolzo: "100% OEM Genuine Only" },
-  { feature: "Cleanliness", market: "Basic Cleanup", coolzo: "Professional Protocol" },
-  { feature: "Digital Integration", market: "Paper Receipts", coolzo: "Real-Time Web Tracking" },
-];
 
 export default function WhyCoolzo() {
   return (
@@ -20,55 +13,10 @@ export default function WhyCoolzo() {
           intro="In a market of generic services, we offer professional climate care. Here is how we redefine the standard of reliability."
         />
 
-        {/* Comparison Table */}
-        <ul className="sm:hidden mb-20 space-y-4">
-          {comparison.map((row) => (
-            <li key={row.feature} className="bg-white rounded-xl border border-brand-navy/10 overflow-hidden">
-              <h3 className="px-4 pt-4 pb-3 font-serif text-lg text-brand-navy">{row.feature}</h3>
-              <p className="bg-brand-navy text-white px-4 py-3 text-sm font-bold">
-                <span className="block text-xs text-brand-gold">Coolzo</span>
-                {row.coolzo}
-              </p>
-              <p className="px-4 py-3 text-base text-brand-navy/70">
-                <span className="block text-xs">Standard market</span>
-                {row.market}
-              </p>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden sm:block mb-32 overflow-x-auto no-scrollbar">
-          <table className="w-full border-collapse min-w-[600px] lg:min-w-0">
-            <thead>
-              <tr>
-                <th className="p-4 sm:p-8 text-left bg-transparent border-b border-brand-navy/5 w-1/3"></th>
-                <th className="p-4 sm:p-8 text-center bg-brand-navy/5 border-b border-brand-navy/5 rounded-t-sm">
-                  <span className="text-xs uppercase tracking-widest font-bold text-brand-navy/70">Standard Market</span>
-                </th>
-                <th className="p-4 sm:p-8 text-center bg-brand-navy border-b border-white/10 rounded-t-sm">
-                  <span className="text-xs uppercase tracking-widest font-bold text-brand-gold">Coolzo Standard</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody className="text-xs sm:text-sm">
-              {comparison.map((row, i) => (
-                <tr key={i}>
-                  <td className="p-4 sm:p-8 border-b border-brand-navy/5 font-serif text-sm sm:text-lg text-brand-navy">{row.feature}</td>
-                  <td className="p-4 sm:p-8 border-b border-brand-navy/5 text-center text-brand-navy/70 bg-brand-navy/5 italic sm:not-italic">{row.market}</td>
-                  <td className="p-4 sm:p-8 border-b border-white/5 text-center text-white bg-brand-navy font-bold sm:font-black sm:uppercase sm:tracking-widest">{row.coolzo}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
         {/* Differentiation Points */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-32">
+        <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto mb-32">
           {[
-            { title: "Technician Network", icon: <UserCheck className="text-brand-gold" size={32} />, desc: "We don't hire 'handymen'. Every Coolzo technician is a professional engineer with brand-specific training." },
-            { title: "Professional Protocol", icon: <ShieldCheck className="text-brand-gold" size={32} />, desc: "Our technicians use floor protectors, wear shoe covers, and perform a 5-point sanitization after every service." },
-            { title: "Digital Portal", icon: <Smartphone className="text-brand-gold" size={32} />, desc: "From real-time GPS tracking to digital health reports, your entire service history is managed in our modern web portal." },
-            { title: "OEM Integrity", icon: <Gem className="text-brand-gold" size={32} />, desc: "We maintain direct supply lines with manufacturers to ensure every capacitor and fuse is 100% genuine." },
+            { title: "Digital Portal", icon: <Smartphone className="text-brand-gold" size={32} />, desc: "Digital health reports and your entire service history are managed in our modern web portal." },
             { title: "Warranty", icon: <ShieldCheck className="text-brand-gold" size={32} />, desc: "30 days on repair and 90 days on parts. Revisits within this time are free." }
           ].map((point, i) => (
             <motion.div 

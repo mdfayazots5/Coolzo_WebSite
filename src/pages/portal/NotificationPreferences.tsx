@@ -19,7 +19,7 @@ type LocalMatrix = Record<CategoryId, Record<ChannelId, boolean>>;
 
 const CATEGORIES: { id: CategoryId; label: string; desc: string; mandatory?: boolean }[] = [
   { id: "booking",    label: "Booking Confirmations",    desc: "Instant confirmation of your service requests", mandatory: true },
-  { id: "technician", label: "Technician Updates & ETA", desc: "Live tracking and technician arrival notices" },
+  { id: "technician", label: "Technician Updates & ETA", desc: "Technician arrival notices" },
   { id: "status",     label: "Job Status Changes",       desc: "Updates as your service progresses" },
   { id: "payment",    label: "Invoice & Payment",        desc: "Payment receipts and billing updates", mandatory: true },
   { id: "amc",        label: "AMC Reminders",            desc: "Proactive maintenance schedule notices" },

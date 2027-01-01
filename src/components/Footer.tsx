@@ -156,10 +156,6 @@ export default function Footer() {
           <p className="text-white/70 text-xs uppercase tracking-[0.2em] font-medium">
             © 2026 Coolzo Professional AC Services. All Rights Reserved.
           </p>
-          <div className="flex items-center gap-3">
-            <div className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-pulse" />
-            <p className="text-brand-gold text-xs uppercase tracking-[0.2em] font-bold">Authorized Professional Service Network</p>
-          </div>
         </div>
       </div>
     </footer>

@@ -30,7 +30,7 @@ export default function About() {
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center mb-16 lg:mb-24">
           <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}>
             <p className="text-brand-navy/80 text-base lg:text-lg leading-relaxed mb-6">
-              Founded in 2018, Coolzo was born from a simple observation: while air conditioning is a necessity in modern living, the service industry surrounding it remained stuck in the past.
+              Coolzo was born from a simple observation: while air conditioning is a necessity in modern living, the service industry surrounding it remained stuck in the past.
             </p>
             <p className="text-brand-navy/80 text-base lg:text-lg leading-relaxed">
               We set out to bridge the gap between architectural excellence and technical maintenance. Today, Coolzo is the trusted climate partner for Hyderabad's most modern homes, offices, and private residences.
@@ -52,7 +52,6 @@ export default function About() {
           <div className="mb-16 lg:mb-24">
             <div className="text-center mb-10">
               <span className="text-brand-gold-deep text-xs uppercase tracking-[0.2em] font-bold mb-3 block">Our credentials</span>
-              <h2 className="font-serif text-brand-navy">Authorized quality</h2>
             </div>
             <div className="flex flex-wrap justify-center gap-10 text-center">
               {credentials.map((item, i) => {

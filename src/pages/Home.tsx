@@ -452,7 +452,7 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
               <span className="text-brand-gold text-xs uppercase tracking-[0.4em] font-bold mb-3 block">How it works</span>
-              <h2 className="font-serif mb-3">Four simple steps</h2>
+              <h2 className="font-serif mb-3">Three simple steps</h2>
               <p className="text-white/75 text-base leading-relaxed max-w-md">
                 From booking to a comfortable room — handled by certified professionals.
               </p>
@@ -461,8 +461,7 @@ export default function Home() {
               {[
                 { step: "01", title: "Book online", desc: "Pick your service and a time window in under a minute." },
                 { step: "02", title: "Technician assigned", desc: "We match a specialist certified for your AC type." },
-                { step: "03", title: "Track arrival", desc: "Get real-time updates as your technician heads over." },
-                { step: "04", title: "Comfort restored", desc: "Enjoy cool air plus a digital report of the work done." },
+                { step: "03", title: "Comfort restored", desc: "Enjoy cool air plus a digital report of the work done." },
               ].map((item, i) => (
                 <motion.div
                   key={item.step}
